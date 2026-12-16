@@ -175,10 +175,10 @@ input, textarea { font: inherit; }
 }
 .site_header.is_scrolled {
     height: 66px;
-    background: rgba(255, 255, 255, 0.72);
-    backdrop-filter: blur(18px) saturate(130%);
-    -webkit-backdrop-filter: blur(18px) saturate(130%);
-    border-bottom-color: rgba(0, 0, 0, 0.07);
+    background: rgba(255, 255, 255, 0.5);
+    backdrop-filter: blur(24px) saturate(140%);
+    -webkit-backdrop-filter: blur(24px) saturate(140%);
+    border-bottom-color: rgba(0, 0, 0, 0.06);
 }
 /* Пока «крутятся» слайды первого экрана — шапка в минимальном виде: виден только
    логотип (как на самом верху), всё остальное скрыто. Идёт после .is_scrolled,
@@ -226,8 +226,10 @@ input, textarea { font: inherit; }
     display: flex;
     align-items: center;
 }
-.brand { flex: 1 1 0; display: flex; align-items: center; }
-.brand_logo { height: 30px; width: auto; transition: filter .3s, height .3s; }
+.brand { flex: 0 0 auto; display: flex; align-items: center; }
+/* логотип фиксированной ширины: не сужается, когда в шапке не хватает места
+   (вместо него в 2 строки переносится меню). max-width:none перебивает глобальный img{max-width:100%} */
+.brand_logo { height: 30px; width: auto; max-width: none; flex: none; transition: filter .3s, height .3s; }
 .site_header:not(.is_scrolled) .brand_logo { height: 44px; }
 
 /* Первый экран: шапка показывает только логотип. Меню, языки, телефон, соцсети и кнопка появляются при скролле. */
@@ -250,7 +252,7 @@ input, textarea { font: inherit; }
     }
 }
 
-.main_nav { flex: none; display: flex; align-items: center; justify-content: center; }
+.main_nav { flex: 1 1 auto; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; }
 .main_nav_link {
     color: var(--ink);
     font-weight: 500;
@@ -260,7 +262,7 @@ input, textarea { font: inherit; }
 .main_nav_link + .main_nav_link { margin-left: 30px; }
 .main_nav_link:hover { color: var(--blue); }
 
-.header_tools { flex: 1 1 0; display: flex; align-items: center; justify-content: flex-end; }
+.header_tools { flex: 0 0 auto; display: flex; align-items: center; justify-content: flex-end; }
 .header_tools > * + * { margin-left: 20px; }
 
 .lang_switch { position: relative; }
@@ -827,14 +829,18 @@ input, textarea { font: inherit; }
 .clients_text .lede { margin-top: 32px; }
 .clients_tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .client_tile {
-    background: var(--tile);
+    /* матовое «стекло»: полупрозрачный фон + блюр + тонкая рамка */
+    background: rgba(236, 236, 238, 0.4);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--line);
     border-radius: var(--radius_sm);
     aspect-ratio: 16 / 10;
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 24px;
-    transition: background-color .25s, transform .25s;
+    transition: background-color .25s, border-color .25s, box-shadow .25s;
 }
 .client_tile img {
     max-width: 82%;
@@ -1279,7 +1285,62 @@ input, textarea { font: inherit; }
 /* ============================================================
    АДАПТИВ
    ============================================================ */
+/* Ниже 1300px секционные заголовки .xhead крупноваты для средних экранов —
+   уменьшаем их и перестраиваем часть сеток. Hero сохраняет крупный размер
+   (переопределяем ниже). Блок ≤850px идёт позже и перебивает нужное для мобилки. */
+@media (max-width: 1300px) {
+    .xhead_thin { font-size: clamp(30px, 4.6vw, 56px); }
+    .xhead_bold { font-size: clamp(34px, 5.6vw, 70px); }
+    /* hero остаётся крупным, как и был */
+    .hero_title .xhead_thin { font-size: clamp(34px, 6vw, 74px); }
+    .hero_title .xhead_bold { font-size: clamp(40px, 7.4vw, 96px); }
+
+    /* «Почему мы» — 2 колонки вместо 4 */
+    .why_grid { grid-template-columns: repeat(2, 1fr); }
+
+    /* Клиенты: плитки с лого — в 3 колонки, карточки компактные
+       (меньше паддинг и размер лого), чтобы не вылезали за правый край. */
+    .clients_tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .client_tile { aspect-ratio: 16 / 9; padding: 14px; }
+    .client_tile img { max-height: 32px; max-width: 78%; }
+
+    /* Гарантии: 4 колонки дают слишком узкие карточки (текст рвётся по словам).
+       3 колонки, сброс спец-спанов, чуть меньше внутренние отступы. */
+    .guar_grid { grid-template-columns: repeat(3, 1fr); }
+    .guar_card { padding: 26px; }
+    .guar_card:first-child { grid-column: auto; }
+    .guar_card:last-child { grid-column: auto; grid-row: auto; }
+
+    /* Письма: стопка миниатюр не должна сжиматься и наезжать на текст.
+       Контейнер не сжимаем, сами миниатюры делаем компактнее. */
+    .letters_left { flex: 0 0 auto; }
+    .letter_thumb { flex-basis: 210px; margin-right: -82px; }
+    .letters_detail { padding-left: 36px; }
+
+    /* Переключатель языка: оставляем только флаг и стрелку (без RU/UZ/EN) */
+    .lang_current .lang_code { display: none; }
+
+    /* Форма заявки — компактнее: меньше внутренние отступы и элементы */
+    .contact_form { padding: 28px; }
+    .contact_form_head { margin-bottom: 16px; }
+    .form_field + .form_field { margin-top: 13px; }
+    .form_label { margin-bottom: 6px; }
+    .form_field input[type=text],
+    .form_field input[type=tel],
+    .form_field textarea { padding: 11px 14px; }
+    .form_field textarea { min-height: 52px; }
+    .form_file { margin-top: 13px; }
+    .form_file_btn { padding: 12px 14px; }
+    .form_actions { margin-top: 16px; }
+    .form_submit { height: 50px; }
+}
+
 @media (max-width: 1100px) {
+    /* в шапке прячем телефон и соцсети, чтобы меню оставалось не длиннее 2 строк
+       (логотип фиксирован и не сужается). Остаются логотип, меню, язык и кнопка. */
+    .header_tools > .header_phone,
+    .header_tools > .header_socials { display: none; }
+
     [class$="_inner"] { padding: 0 28px; }
     .clients_grid { grid-template-columns: 1fr; gap: 36px; }
     .contact_grid { grid-template-columns: 1fr; gap: 40px; }
@@ -1315,6 +1376,9 @@ input, textarea { font: inherit; }
     .header_tools > .header_phone,
     .header_tools > .header_socials,
     .header_cta { display: none; }
+    /* меню уходит в position:fixed, поэтому прижимаем язык+бургер к правому краю
+       (на десктопе это не нужно — растущее .main_nav само занимает середину) */
+    .header_tools { margin-left: auto; }
     .burger { display: block; }
 
     .sec { padding: 64px 0; }
