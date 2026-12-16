@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SAYS — выставочный стенд в срок. 3D-проект и смета за 48 часов</title>
+    <meta name="description" content="SAYS — проектирование и застройка выставочных стендов «под ключ». Собственный цех 1500 м² в Ташкенте, 1500+ стендов за 11 лет. 3D-проект и смета за 48 часов. Работаем по Узбекистану, СНГ и Европе.">
+
+    <link rel="icon" type="image/png" href="img1/android-chrome-512x512.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+
+    <script>
+        /* до разбивки прячем крупные заголовки — место уже занято, но текст не мелькает.
+           страховка: если main.js не отработал, снимаем скрытие через 4с */
+        (function () {
+            try {
+                if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+                if (!('IntersectionObserver' in window)) return;
+                document.documentElement.classList.add('typing_on');
+                setTimeout(function () { document.documentElement.classList.remove('typing_on'); }, 4000);
+            } catch (e) {}
+        })();
+    </script>
+</head>
+<body>
+
+    <header class="site_header" id="top">
+        <div class="site_header_inner">
+            <a class="brand" href="#top" aria-label="SAYS, на главную">
+                <img class="brand_logo" src="img1/sayslogo_blue.png" alt="SAYS" width="112" height="30">
+            </a>
+
+            <nav class="main_nav" id="main_nav" aria-label="Основная навигация">
+                <a class="main_nav_link" href="#services">Услуги</a>
+                <a class="main_nav_link" href="#projects">Проекты</a>
+                <a class="main_nav_link" href="#why">Почему мы</a>
+                <a class="main_nav_link" href="#process">Как работаем</a>
+                <a class="main_nav_link" href="#faq">Вопросы</a>
+                <a class="main_nav_link" href="#contacts">Контакты</a>
+            </nav>
+
+            <div class="header_tools">
+                <div class="lang_switch" id="lang_switch">
+                    <button class="lang_current" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Выбор языка сайта">
+                        <span class="lang_flag"><svg viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#fff"/><rect y="5" width="21" height="5" fill="#0039A6"/><rect y="10" width="21" height="5" fill="#D52B1E"/></svg></span>
+                        <span class="lang_code">RU</span>
+                        <svg class="lang_caret" viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg>
+                    </button>
+                    <ul class="lang_menu" role="listbox" aria-label="Язык сайта">
+                        <li role="option" aria-selected="true">
+                            <button class="lang_opt is_active" type="button" data-lang="ru">
+                                <span class="lang_flag"><svg viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#fff"/><rect y="5" width="21" height="5" fill="#0039A6"/><rect y="10" width="21" height="5" fill="#D52B1E"/></svg></span>
+                                <span class="lang_code">RU</span>
+                                <span class="lang_name">Русский</span>
+                            </button>
+                        </li>
+                        <li role="option" aria-selected="false">
+                            <button class="lang_opt" type="button" data-lang="en">
+                                <span class="lang_flag"><svg viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#012169"/><path d="M0 0L21 15M21 0L0 15" stroke="#fff" stroke-width="3"/><path d="M0 0L21 15M21 0L0 15" stroke="#C8102E" stroke-width="1.6"/><rect x="8.1" width="4.8" height="15" fill="#fff"/><rect y="5.1" width="21" height="4.8" fill="#fff"/><rect x="9.3" width="2.4" height="15" fill="#C8102E"/><rect y="6.3" width="21" height="2.4" fill="#C8102E"/></svg></span>
+                                <span class="lang_code">EN</span>
+                                <span class="lang_name">English</span>
+                            </button>
+                        </li>
+                        <li role="option" aria-selected="false">
+                            <button class="lang_opt" type="button" data-lang="uz">
+                                <span class="lang_flag"><svg viewBox="0 0 21 15" aria-hidden="true"><rect width="21" height="15" fill="#fff"/><rect width="21" height="4.6" fill="#0099B5"/><rect y="10.4" width="21" height="4.6" fill="#1EB53A"/><rect y="4.6" width="21" height="0.5" fill="#CE1126"/><rect y="9.9" width="21" height="0.5" fill="#CE1126"/><circle cx="3.6" cy="2.3" r="1.5" fill="#fff"/><circle cx="4.4" cy="2.3" r="1.5" fill="#0099B5"/><circle cx="6" cy="1.3" r="0.35" fill="#fff"/><circle cx="6" cy="2.4" r="0.35" fill="#fff"/><circle cx="7.1" cy="1.3" r="0.35" fill="#fff"/><circle cx="7.1" cy="2.4" r="0.35" fill="#fff"/></svg></span>
+                                <span class="lang_code">UZ</span>
+                                <span class="lang_name">Oʻzbek</span>
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+                <a class="header_phone" href="tel:+998917851632">+998 91 785 16 32</a>
+                <div class="header_socials">
+                    <a class="header_social" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg>
+                    </a>
+                    <a class="header_social" href="https://wa.me/998917851632" target="_blank" rel="noopener" aria-label="WhatsApp">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.17c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.15-.19-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.03.89 2.18.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.68-.17 1.36z"/></svg>
+                    </a>
+                </div>
+                <a class="btn btn_primary header_cta" href="#contacts">Рассчитать проект</a>
+                <button class="burger" id="burger" type="button" aria-label="Меню" aria-controls="main_nav" aria-expanded="false">
+                    <span class="burger_bar"></span>
+                    <span class="burger_bar"></span>
+                    <span class="burger_bar"></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero_sec" data-hero>
+            <!-- .hero_sec — высокий «пин-трек»; .hero_stage залипает на экране, пока его проматывают.
+                 Фон (.hero_slide) и заголовки (.hero_frame) независимы: их может быть разное число,
+                 каждый меняется своим равномерным шагом по прогрессу скролла (js/main.js).
+                 Добавить фото — ещё .hero_slide с data-bg по порядку; добавить заголовок — ещё .hero_frame. -->
+            <div class="hero_stage">
+                <div class="hero_slider" aria-hidden="true">
+                    <div class="hero_slide is_active" data-bg="0"><img src="img1/кейс1.1.jpg" alt="" width="1280" height="853"></div>
+                    <div class="hero_slide" data-bg="1"><img src="img1/кейс1.7.jpg" alt="" width="1920" height="1440"></div>
+                    <div class="hero_slide" data-bg="2"><img src="img1/кейс1.6.jpg" alt="" width="1920" height="1280"></div>
+                </div>
+
+                <div class="hero_sec_inner">
+                    <div class="hero_content">
+                        <h1 class="hero_title hero_frame xhead is_active" data-frame="0">
+                            <span class="xhead_thin">Застройка выставочных</span>
+                            <span class="xhead_bold">стендов под&nbsp;ключ</span>
+                        </h1>
+                        <div class="hero_title hero_frame xhead" data-frame="1" aria-hidden="true">
+                            <span class="xhead_thin">Полный цикл&nbsp;—</span>
+                            <span class="xhead_bold">от&nbsp;эскиза до&nbsp;монтажа</span>
+                        </div>
+                        <div class="hero_title hero_frame xhead" data-frame="2" aria-hidden="true">
+                            <span class="xhead_thin">Сдаём точно</span>
+                            <span class="xhead_bold">в&nbsp;срок по&nbsp;договору</span>
+                        </div>
+                    </div>
+
+                    <div class="stats_strip reveal">
+                    <div class="stat_cell">
+                        <div class="stat_num" data-count="1500" data-suffix="+">1500+</div>
+                        <div class="stat_label">стендов за 11 лет</div>
+                    </div>
+                    <div class="stat_cell">
+                        <div class="stat_num" data-count="1500" data-suffix=" м²">1500 м²</div>
+                        <div class="stat_label">собственный цех в Ташкенте</div>
+                    </div>
+                    <div class="stat_cell">
+                        <div class="stat_num" data-count="1000" data-suffix="+">1000+</div>
+                        <div class="stat_label">единиц мебели и оборудования</div>
+                    </div>
+                    <div class="stat_cell">
+                        <div class="stat_num" data-count="48" data-suffix=" ч">48 ч</div>
+                        <div class="stat_label">3D-визуализация и смета</div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec services_sec" id="services">
+            <div class="services_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Наши</span>
+                        <span class="xhead_bold">услуги</span>
+                    </h2>
+                    <p class="lede" style="margin-top:32px">Застройка выставочных стендов, аренда выставочного оборудования и&nbsp;брендированные пространства&nbsp;— под ключ и&nbsp;из&nbsp;одних рук.</p>
+                </div>
+                <div class="services_grid">
+                    <a class="service_card is_lead reveal" href="#projects">
+                        <svg class="service_card_orn" viewBox="0 0 100 100" aria-hidden="true"><path class="orn_ln" style="--i:0" pathLength="1" d="M22 22H78V78H22Z"/><path class="orn_ln" style="--i:1" pathLength="1" d="M50 10L90 50L50 90L10 50Z"/></svg>
+                        <h3 class="service_card_title">Застройка стендов</h3>
+                        <p class="service_card_text">Проектирование, производство и&nbsp;монтаж выставочных стендов под ключ&nbsp;— от&nbsp;эскиза до&nbsp;сдачи. Собственный цех, бригады до&nbsp;40&nbsp;человек, сроки в&nbsp;договоре.</p>
+                        <span class="service_card_more">Подробнее →</span>
+                    </a>
+                    <a class="service_card reveal" href="#contacts">
+                        <svg class="service_card_orn" viewBox="0 0 100 100" aria-hidden="true"><circle class="orn_ln" style="--i:0" pathLength="1" cx="50" cy="50" r="20"/><circle class="orn_ln" style="--i:1" pathLength="1" cx="50" cy="30" r="20"/><circle class="orn_ln" style="--i:2" pathLength="1" cx="70" cy="50" r="20"/><circle class="orn_ln" style="--i:3" pathLength="1" cx="50" cy="70" r="20"/><circle class="orn_ln" style="--i:4" pathLength="1" cx="30" cy="50" r="20"/></svg>
+                        <h3 class="service_card_title">Аренда стендов и&nbsp;оборудования</h3>
+                        <p class="service_card_text">Готовые стенды, мебель, техника, LED-экраны и&nbsp;фермы в&nbsp;аренду. 1000+&nbsp;единиц на&nbsp;складе, комплект под задачу. Цены «от».</p>
+                        <span class="service_card_more">Подробнее →</span>
+                    </a>
+                    <a class="service_card reveal" href="#contacts">
+                        <svg class="service_card_orn" viewBox="0 0 100 100" aria-hidden="true"><path class="orn_ln" style="--i:0" pathLength="1" d="M50 8L92 50L50 92L8 50Z"/><path class="orn_ln" style="--i:1" pathLength="1" d="M50 26L74 50L50 74L26 50Z"/><path class="orn_ln" style="--i:2" pathLength="1" d="M50 42L58 50L50 58L42 50Z"/></svg>
+                        <h3 class="service_card_title">Брендированные пространства</h3>
+                        <p class="service_card_text">Шоурумы, отделы продаж и&nbsp;торговые точки в&nbsp;ТЦ, отделы продаж для застройщиков&nbsp;— брендирование и&nbsp;оснащение под ключ.</p>
+                        <span class="service_card_more">Подробнее →</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec projects_sec" id="projects">
+            <div class="projects_sec_inner">
+                <div class="projects_top reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Реализованные</span>
+                        <span class="xhead_bold">проекты</span>
+                    </h2>
+                    <div class="projects_top_right">
+                        <p class="projects_note">Мы любим своё дело<br>и нам есть, чем гордиться</p>
+                        <a class="circle_link" href="#contacts">
+                            <span class="cap">Смотреть все</span>
+                            <span class="circle_btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+                        </a>
+                    </div>
+                </div>
+                <p class="lede reveal">От&nbsp;корпоративных стендов до&nbsp;национальных павильонов. 1500+&nbsp;проектов в&nbsp;10&nbsp;странах&nbsp;— Узбекистан, Россия, ОАЭ, Германия, Франция и&nbsp;другие. География постоянно расширяется.</p>
+
+                <div class="roulette reveal">
+                    <div class="roulette_viewport">
+                        <ul class="roulette_track" id="roulette_track">
+                            <li class="roulette_item" data-proj><img src="img1/proj_centrum.webp" alt="Стенд Centrum на TransLogistica Uzbekistan"><div class="roulette_item_cap"><div class="roulette_item_name">Centrum</div><div class="roulette_item_meta">TransLogistica · 100 м² · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_rrpk.webp" alt="Стенд Русской Рыбопромышленной Компании на UzFood"><div class="roulette_item_cap"><div class="roulette_item_name">РРПК</div><div class="roulette_item_meta">UzFood 2025 · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_yandex.webp" alt="Стенд Yandex Uzbekistan"><div class="roulette_item_cap"><div class="roulette_item_name">Yandex</div><div class="roulette_item_meta">TIF 2025 · Ташкент</div></div></li>
+                            <li class="roulette_item has_gallery" data-proj><div class="rgal"><div class="rgal_track"><img src="img1/кейс1.1.jpg" alt="Проект — фото 1"><img src="img1/кейс1.2.jpg" alt="Проект — фото 2"><img src="img1/кейс1.3.jpg" alt="Проект — фото 3"><img src="img1/кейс1.4.jpg" alt="Проект — фото 4"></div><div class="rgal_dots" aria-label="Фотографии проекта"></div></div><div class="roulette_item_cap"><div class="roulette_item_name">Кейс</div><div class="roulette_item_meta">Галерея · 4 фото · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_huawei.webp" alt="Стенд HUAWEI на ICTWeek"><div class="roulette_item_cap"><div class="roulette_item_name">HUAWEI</div><div class="roulette_item_meta">ICTWeek 2025 · 140 м² · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_koc.webp" alt="Стенд KOC Construction на TIIF"><div class="roulette_item_cap"><div class="roulette_item_name">KOC Construction</div><div class="roulette_item_meta">TIIF · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_wildberries.webp" alt="Двухэтажный стенд"><div class="roulette_item_cap"><div class="roulette_item_name">Wildberries</div><div class="roulette_item_meta">Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_easybooking.webp" alt="Стенд EasyBooking на TITF"><div class="roulette_item_cap"><div class="roulette_item_name">EasyBooking</div><div class="roulette_item_meta">TITF · 156 м² · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_nord.webp" alt="Стенд Nord Minerals на MiningMetals"><div class="roulette_item_cap"><div class="roulette_item_name">Nord Minerals</div><div class="roulette_item_meta">MiningMetals · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_tmh.webp" alt="Стенд ТМХ на Иннопром"><div class="roulette_item_cap"><div class="roulette_item_name">ТМХ</div><div class="roulette_item_meta">Иннопром 2025</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_belneftehim.webp" alt="Павильон Белнефтехим"><div class="roulette_item_cap"><div class="roulette_item_name">Белнефтехим</div><div class="roulette_item_meta">Иннопром · Беларусь</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_spb.webp" alt="Стенд Санкт-Петербурга на TITF"><div class="roulette_item_cap"><div class="roulette_item_name">Санкт-Петербург</div><div class="roulette_item_meta">TITF 2023 · Ташкент</div></div></li>
+                            <li class="roulette_item" data-proj><img src="img1/proj_chorbog.webp" alt="Стенд Chorbog на Eco Expo"><div class="roulette_item_cap"><div class="roulette_item_name">Chorbog</div><div class="roulette_item_meta">Eco Expo CA · Ташкент</div></div></li>
+                        </ul>
+                    </div>
+                    <div class="roulette_desc" id="roulette_desc" aria-live="polite">
+                        <div class="roulette_desc_name"></div>
+                        <div class="roulette_desc_meta"></div>
+                        <p class="roulette_desc_text"></p>
+                        <a class="roulette_desc_more" href="#projects">Подробнее<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                    </div>
+                    <div class="roulette_arrows">
+                        <button class="roulette_arrow" type="button" data-roll="prev" aria-label="Предыдущий проект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+                        <button class="roulette_arrow" type="button" data-roll="next" aria-label="Следующий проект"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec pains_sec">
+            <div class="pains_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead pains_title">
+                        <span class="xhead_thin">80% наших клиентов&nbsp;— те, кто</span>
+                        <span class="xhead_bold">уже&nbsp;обжёгся на&nbsp;других подрядчиках</span>
+                    </h2>
+                </div>
+                <div class="pains_grid">
+                    <span class="pains_head is_bad reveal">Было</span>
+                    <span class="pains_head_gap"></span>
+                    <span class="pains_head is_good reveal"><img class="pains_head_logo" src="img1/says.svg" alt="SAYS"></span>
+
+                    <div class="pain_plate is_was reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><p class="pain_was_txt">Обещали успеть, а&nbsp;доделывали стенд в&nbsp;ночь перед открытием</p></div>
+                    <div class="pain_arrow reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                    <div class="pain_plate is_now reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><p class="pain_now_txt">Сроки <b class="pain_hl">фиксируем в&nbsp;договоре</b>. Сдаём минимум за&nbsp;день до&nbsp;открытия</p></div>
+
+                    <div class="pain_plate is_was reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><p class="pain_was_txt">Смета одной строкой, непонятно, за&nbsp;что платить</p></div>
+                    <div class="pain_arrow reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                    <div class="pain_plate is_now reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><p class="pain_now_txt"><b class="pain_hl">Детализация</b> по&nbsp;каждой позиции: конструкция, материал, монтаж, логистика</p></div>
+
+                    <div class="pain_plate is_was reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><p class="pain_was_txt">Рендер красивый, а&nbsp;в&nbsp;реальности собрали другое</p></div>
+                    <div class="pain_arrow reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                    <div class="pain_plate is_now reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><p class="pain_now_txt">Образцы материалов до&nbsp;старта. Готовый стенд <b class="pain_hl">как на&nbsp;рендере</b></p></div>
+
+                    <div class="pain_plate is_was reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><p class="pain_was_txt">До&nbsp;выставки 10&nbsp;дней, все говорят «нереально»</p></div>
+                    <div class="pain_arrow reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                    <div class="pain_plate is_now reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><p class="pain_now_txt">Поднимали <b class="pain_hl">300&nbsp;м² за&nbsp;6&nbsp;дней</b>. Своё производство и&nbsp;бригады</p></div>
+
+                    <div class="pain_plate is_was reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M18 6 6 18M6 6l12 12"/></svg><p class="pain_was_txt">После выставки бросили, разбирайся сам с&nbsp;вывозом</p></div>
+                    <div class="pain_arrow reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
+                    <div class="pain_plate is_now reveal"><svg class="pain_plate_ic" viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><p class="pain_now_txt">Вывоз, утилизация или хранение <b class="pain_hl">входит в&nbsp;работу</b></p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec why_sec" id="why">
+            <div class="why_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Вовремя и&nbsp;как</span>
+                        <span class="xhead_bold is_ink">на&nbsp;рендере</span>
+                    </h2>
+                    <p class="lede" style="margin-top:32px">Не&nbsp;потому что мы «очень стараемся», а&nbsp;потому что выстроили систему, в&nbsp;которой по-другому не&nbsp;получится.</p>
+                </div>
+                <div class="why_grid">
+                    <div class="why_card reveal">
+                        <div class="why_card_num">25 <span class="why_card_unit">человек</span></div>
+                        <h3 class="why_card_title">Команда с опытом</h3>
+                        <p class="why_card_text">25&nbsp;человек в&nbsp;штате, на&nbsp;крупных проектах&nbsp;— до&nbsp;150&nbsp;специалистов. Работали в&nbsp;10&nbsp;странах, знаем требования европейских и&nbsp;российских заказчиков.</p>
+                    </div>
+                    <div class="why_card reveal">
+                        <div class="why_card_num">1500 м²</div>
+                        <h3 class="why_card_title">Собственное производство</h3>
+                        <p class="why_card_text">Цех в&nbsp;Ташкенте: станки для распила, фрезеровки, сварки, покрасочная камера. Не&nbsp;ждём подрядчиков&nbsp;— делаем сами и&nbsp;работаем в&nbsp;ночные смены, когда сроки горят.</p>
+                        <div class="why_card_tags"><span class="why_tag">Распил</span><span class="why_tag">Фрезеровка</span><span class="why_tag">Сварка</span><span class="why_tag">Покраска</span></div>
+                    </div>
+                    <div class="why_card reveal">
+                        <div class="why_card_num">1000+ <span class="why_card_unit">единиц</span></div>
+                        <h3 class="why_card_title">Своё оборудование</h3>
+                        <p class="why_card_text">1000+&nbsp;единиц в&nbsp;наличии. Не&nbsp;арендуем и&nbsp;не&nbsp;ищем в&nbsp;последний момент.</p>
+                        <div class="why_card_tags"><span class="why_tag">Мягкая мебель</span><span class="why_tag">Ресепшн · столы</span><span class="why_tag">LED-экраны · фермы</span><span class="why_tag">Техника</span></div>
+                    </div>
+                    <div class="why_card reveal">
+                        <div class="why_card_num">1 <span class="why_card_unit">менеджер</span></div>
+                        <h3 class="why_card_title">Контроль на каждом этапе</h3>
+                        <p class="why_card_text">Проверяем каждый чертёж до&nbsp;запуска&nbsp;— ошибки отслеживаем на&nbsp;бумаге, а&nbsp;не&nbsp;на&nbsp;площадке. Один персональный менеджер от&nbsp;брифинга до&nbsp;демонтажа.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec production_sec" id="production">
+            <svg class="production_orn reveal" viewBox="0 0 100 100" aria-hidden="true"><path class="orn_ln" style="--i:0" pathLength="1" d="M50 8L92 50L50 92L8 50Z"/><path class="orn_ln" style="--i:1" pathLength="1" d="M50 26L74 50L50 74L26 50Z"/><path class="orn_ln" style="--i:2" pathLength="1" d="M50 42L58 50L50 58L42 50Z"/></svg>
+            <div class="production_sec_inner">
+                <div class="production_grid">
+                    <div class="production_text reveal">
+                        <h2 class="xhead">
+                            <span class="xhead_thin">Собственный</span>
+                            <span class="xhead_bold">цех</span>
+                        </h2>
+                        <p class="lede" style="margin-top:32px;color:rgba(255,255,255,0.72)">Полный цикл на&nbsp;своём производстве 1500&nbsp;м²&nbsp;— распил, фрезеровка, сварка, покраска. Не&nbsp;зависим от&nbsp;подрядчиков и&nbsp;работаем в&nbsp;ночные смены, когда горят сроки.</p>
+                        <div class="production_tags">
+                            <span class="production_tag">Распил</span>
+                            <span class="production_tag">Фрезеровка</span>
+                            <span class="production_tag">Сварка</span>
+                            <span class="production_tag">Покраска</span>
+                        </div>
+                        <a class="btn btn_light" href="#process" style="margin-top:30px">Как мы работаем →</a>
+                    </div>
+                    <div class="production_media reveal">
+                        <figure class="production_photo is_big is_ph"><span class="production_ph_label">Фото цеха · 16:9</span></figure>
+                        <figure class="production_photo is_ph"><span class="production_ph_label">Фото · 4:3</span></figure>
+                        <figure class="production_photo is_ph"><span class="production_ph_label">Фото · 4:3</span></figure>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec clients_sec">
+            <div class="clients_sec_inner">
+                <div class="clients_grid">
+                    <div class="clients_text reveal">
+                        <span class="cap clients_kicker">Наши клиенты</span>
+                        <h2 class="xhead">
+                            <span class="xhead_thin">Нас&nbsp;выбирают</span>
+                            <span class="xhead_bold">лидеры<br>рынка</span>
+                        </h2>
+                        <p class="lede">Корпорации, государственные структуры и&nbsp;национальные делегации. Создавали стенды для&nbsp;Yandex, Uztelecom, SQB, Wildberries, KOC и&nbsp;других. С&nbsp;частью заказчиков работаем из&nbsp;года в&nbsp;год.</p>
+                    </div>
+                    <ul class="clients_tiles reveal" aria-label="Логотипы клиентов">
+                        <li class="client_tile"><img src="img1/sqb_logo.png" alt="SQB банк"></li>
+                        <li class="client_tile"><img src="img1/rosatom_logo.png" alt="Росатом"></li>
+                        <li class="client_tile"><img src="img1/heinemann_logo.png" alt="Heinemann"></li>
+                        <li class="client_tile"><img src="img1/tatneft.png" alt="Татнефть"></li>
+                        <li class="client_tile"><img src="img1/severstal.png" alt="Северсталь"></li>
+                        <li class="client_tile"><img src="img1/bosch_logo.png" alt="Bosch"></li>
+                        <li class="client_tile"><img src="img1/uzauto.png" alt="UzAuto"></li>
+                        <li class="client_tile"><img src="img1/uzbekistan-airways.png" alt="Uzbekistan Airways"></li>
+                        <li class="client_tile"><img src="img1/tatarstan_logo.png" alt="Татарстан"></li>
+                        <li class="client_tile"><img src="img1/uzbeneftegaz.png" alt="Узбекнефтегаз"></li>
+                        <li class="client_tile"><img src="img1/uzbekturizm.png" alt="Узбектуризм"></li>
+                        <li class="client_tile"><img src="img1/uzbekistan-india_logo.png" alt="Uz Expo Centre"></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec geo_sec">
+            <svg class="geo_orn geo_orn_br reveal" viewBox="0 0 100 100" aria-hidden="true"><circle class="orn_ln" style="--i:0" pathLength="1" cx="50" cy="50" r="20"/><circle class="orn_ln" style="--i:1" pathLength="1" cx="50" cy="30" r="20"/><circle class="orn_ln" style="--i:2" pathLength="1" cx="70" cy="50" r="20"/><circle class="orn_ln" style="--i:3" pathLength="1" cx="50" cy="70" r="20"/><circle class="orn_ln" style="--i:4" pathLength="1" cx="30" cy="50" r="20"/></svg>
+            <div class="geo_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">География проектов&nbsp;—</span>
+                        <span class="xhead_bold">Узбекистан, Казахстан, Россия и&nbsp;дальнее зарубежье</span>
+                    </h2>
+                    <p class="geo_lede">Офисы и&nbsp;собственное производство в&nbsp;Узбекистане,<br>офис в&nbsp;России.</p>
+                </div>
+                <div class="geo_map reveal"><svg class="geomap_svg" viewBox="0 0 1022 364" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Карта географии проектов SAYS: хаб в Ташкенте и города реализованных стендов"><defs><radialGradient id="geomap_glow"><stop offset="0%" stop-color="#5A9BFF" stop-opacity="0.55"/><stop offset="100%" stop-color="#5A9BFF" stop-opacity="0"/></radialGradient></defs><g class="geomap_land"><path d="M321.3,440.7L322.5,441.4L347.9,455.7L348.4,459.7L358.4,466.7L355.2,475.4L355.6,479.3L360.1,481.9L360.3,483.7L358.4,487.9L358.8,490.1L358.3,493.4L360.8,497.8L363.6,504.7L366.2,506.2L360.6,510.3L353.0,513.0L348.8,512.9L346.3,515.0L341.4,515.2L339.6,516.0L331.2,514.1L325.9,514.6L324.0,505.1L321.6,501.9L320.2,499.9L313.3,498.6L309.3,496.5L304.9,495.3L302.1,494.2L299.2,492.4L295.4,483.6L291.3,479.6L289.9,475.6L290.6,471.9L289.4,465.5L292.3,465.2L294.8,462.6L297.5,459.0L299.3,457.5L299.2,455.2L297.7,453.7L297.3,450.9L299.3,450.0L299.7,445.9L296.9,441.9L299.4,441.1L307.1,441.2L321.3,440.7Z M23.3,240.4L23.3,240.9L23.2,242.2L23.2,252.8L0.2,252.5L0.4,270.4L-6.1,271.0L-7.8,274.6L-6.5,284.7L-33.9,284.7L-35.4,287.0L-35.1,284.0L-35.0,284.1L-19.3,283.5L-18.4,281.0L-15.5,277.8L-13.2,268.2L-3.5,260.6L-0.2,251.8L2.0,251.3L4.3,245.8L10.1,245.1L12.7,246.0L15.9,246.0L18.1,244.4L22.4,244.2L22.3,240.4L23.3,240.4Z M695.5,89.5L690.2,94.2L684.4,94.8L684.0,101.8L680.2,105.0L666.3,102.7L661.2,115.2L657.6,116.8L643.8,119.6L650.1,131.7L645.3,133.6L645.8,137.6L641.5,136.5L638.0,134.0L627.6,133.3L616.0,133.1L613.5,133.9L603.5,130.9L599.5,132.4L598.4,136.5L586.9,134.1L582.3,135.1L580.7,138.1L576.7,139.4L567.5,144.3L564.4,149.3L561.8,149.4L559.9,146.0L551.0,145.8L549.6,140.1L546.2,140.0L546.7,133.0L538.3,127.9L526.3,128.4L518.1,129.5L511.4,123.2L505.7,120.5L494.8,115.5L493.5,114.9L475.5,119.0L475.8,144.8L472.2,145.2L467.3,139.7L462.6,137.7L454.6,139.2L451.5,141.5L451.1,139.8L452.8,136.9L451.5,134.5L443.4,132.1L440.2,125.8L436.4,124.0L436.1,121.7L442.9,122.4L443.2,117.3L449.2,116.1L455.3,117.2L456.5,110.4L455.3,106.0L448.3,106.4L442.3,104.7L434.2,107.7L427.7,109.2L424.2,108.1L424.9,104.5L420.4,99.8L415.2,100.0L409.3,95.2L413.3,89.9L411.3,88.5L416.8,80.8L424.0,84.9L424.9,79.8L439.4,72.2L450.3,72.0L465.7,76.8L474.0,79.6L481.4,76.7L492.5,76.6L501.5,80.2L503.5,78.1L513.4,78.4L515.1,75.1L503.8,70.3L510.5,66.9L509.2,65.0L515.9,63.1L510.8,58.3L514.1,56.0L540.2,53.5L543.7,51.8L561.2,49.2L567.5,46.3L580.1,47.8L582.3,55.1L589.6,53.4L598.6,55.8L598.0,59.6L604.7,59.2L622.2,52.6L619.7,54.8L628.6,60.2L644.2,77.9L648.0,74.3L657.6,78.3L667.7,76.5L671.5,77.8L674.9,81.8L679.8,83.2L682.8,86.1L691.8,85.2L695.5,89.5Z M475.8,144.8L475.5,119.0L493.5,114.9L494.8,115.5L505.7,120.5L511.4,123.2L518.1,129.5L526.3,128.4L538.3,127.9L546.7,133.0L546.2,140.0L549.6,140.1L551.0,145.8L559.9,146.0L561.8,149.4L564.4,149.3L567.5,144.3L576.7,139.4L580.7,138.1L582.8,138.8L576.9,143.4L582.1,146.0L587.1,144.2L595.4,147.9L586.4,153.0L581.1,152.3L578.2,152.5L577.2,150.5L578.7,147.3L569.3,148.9L567.1,153.4L563.8,157.3L557.9,156.9L556.1,160.0L561.2,161.7L562.7,166.9L558.8,174.0L553.5,172.5L549.6,172.5L549.8,168.2L540.5,165.2L533.2,161.8L528.6,158.5L520.6,153.6L517.2,146.4L514.8,145.1L507.3,145.5L504.6,144.0L503.8,138.4L494.4,134.7L488.5,138.8L482.5,141.2L483.7,144.7L475.8,144.8Z M1071.0,452.2L1083.1,457.0L1096.1,461.0L1100.9,464.6L1104.8,468.1L1105.9,472.3L1117.5,476.6L1119.2,480.3L1112.8,481.1L1114.3,485.7L1120.6,490.3L1125.1,497.7L1129.1,497.5L1128.9,500.6L1134.3,501.8L1132.2,503.1L1139.6,506.1L1138.8,508.1L1134.2,508.6L1132.5,506.8L1126.5,506.0L1119.4,504.9L1113.9,500.4L1110.0,496.6L1106.3,490.5L1097.2,487.4L1091.3,489.4L1087.0,491.7L1087.9,496.9L1082.4,499.3L1078.5,498.1L1071.2,497.8L1071.1,475.0L1071.0,452.2Z M1152.5,459.6L1155.1,461.9L1156.0,465.5L1153.8,467.4L1152.5,463.2L1150.8,460.5L1147.7,458.2L1143.7,455.2L1138.6,453.2L1140.6,451.5L1144.4,453.5L1146.7,455.0L1149.7,456.7L1152.5,459.6Z M1143.1,474.9L1139.3,476.6L1135.7,478.2L1132.0,478.2L1126.2,476.2L1122.2,474.2L1122.8,472.1L1129.1,473.1L1132.9,472.5L1134.0,469.2L1135.0,469.0L1135.7,472.7L1139.7,472.2L1141.6,469.8L1145.5,467.3L1144.8,463.2L1149.0,463.0L1150.4,464.2L1150.2,468.1L1147.9,472.3L1144.2,472.9L1143.1,474.9Z M1071.0,452.2L1071.1,475.0L1071.2,497.8L1065.0,492.1L1057.9,490.7L1056.2,492.7L1047.3,492.9L1050.3,487.2L1054.7,485.2L1052.9,477.6L1049.5,471.8L1035.9,465.8L1030.2,465.2L1019.6,458.8L1017.6,462.2L1014.9,462.8L1013.3,460.2L1013.3,457.2L1007.9,453.7L1015.5,451.2L1020.5,451.4L1019.9,449.5L1009.6,449.5L1006.9,445.3L1000.6,444.0L997.6,440.6L1007.1,438.9L1010.7,436.6L1021.9,439.5L1023.0,442.1L1025.0,453.4L1032.2,457.6L1038.1,450.1L1046.1,445.9L1052.3,445.9L1058.3,448.4L1063.5,450.9L1071.0,452.2Z M958.8,496.2L959.5,497.6L959.6,499.8L955.1,505.0L949.1,506.5L948.2,505.7L948.9,503.3L951.9,499.0L958.8,496.2Z M1023.5,482.3L1022.8,477.0L1024.0,474.5L1025.5,472.1L1027.1,474.2L1027.1,477.5L1023.5,482.3Z M909.2,405.0L905.2,411.4L910.3,418.0L909.1,421.2L917.0,427.7L908.7,428.5L906.3,433.3L906.7,439.6L899.9,444.4L899.7,451.4L897.0,462.1L896.0,459.6L888.1,462.7L885.3,458.5L880.3,458.1L876.8,455.8L868.5,458.3L865.9,455.0L861.3,455.3L855.6,454.5L854.5,445.2L851.0,443.2L847.6,437.2L846.7,431.1L847.5,424.6L851.6,420.0L852.8,424.6L857.6,428.6L862.1,427.2L866.6,427.7L870.7,424.1L874.0,423.5L880.6,425.5L886.3,424.0L889.9,414.2L892.6,411.8L895.1,403.9L903.1,403.9L909.2,405.0Z M989.6,453.6L997.3,455.7L999.8,461.0L993.9,458.1L988.1,457.5L984.1,458.0L979.3,457.8L981.0,453.9L989.6,453.6Z M972.1,460.5L967.3,459.3L965.9,456.2L973.0,455.9L974.7,458.2L972.1,460.5Z M979.5,418.8L980.0,422.6L984.2,423.2L984.8,426.1L984.5,432.2L980.8,431.5L979.8,435.8L982.7,439.5L980.7,440.3L977.9,435.9L975.8,426.9L977.2,421.3L979.5,418.8Z M944.5,427.9L952.5,427.6L959.5,422.5L960.7,424.1L955.1,431.0L949.8,432.4L943.1,431.0L931.4,431.3L925.3,432.3L924.3,437.6L930.6,443.9L934.3,440.7L947.4,438.3L946.8,441.5L943.8,440.5L940.7,444.6L934.6,447.3L941.2,456.3L939.9,458.7L946.2,466.8L946.1,471.4L942.4,473.4L939.7,471.0L943.0,465.2L936.2,468.0L934.4,466.0L935.3,463.3L930.3,459.2L930.8,452.4L926.1,454.5L926.7,462.7L927.0,472.7L922.6,473.7L919.6,471.7L921.6,465.2L920.5,458.5L917.5,458.4L915.4,453.6L918.3,449.0L919.3,443.5L922.8,432.9L924.2,430.0L930.2,424.8L935.7,426.9L944.5,427.9Z M926.1,505.8L916.8,500.9L923.3,499.5L927.0,501.7L929.4,503.8L929.0,505.7L926.1,505.8Z M933.4,493.8L938.1,493.2L944.3,490.7L943.3,494.5L932.8,496.5L923.5,495.7L923.4,493.1L929.0,491.7L933.4,493.8Z M911.8,492.5L916.1,492.0L917.9,494.9L909.8,496.3L904.9,497.3L901.2,497.2L903.6,493.2L907.4,493.1L909.3,490.7L911.8,492.5Z M843.4,479.0L844.4,481.4L857.8,482.1L859.3,479.3L872.3,482.6L874.9,487.2L885.4,488.4L893.9,492.6L886.0,495.3L878.3,492.4L871.9,492.6L864.7,492.1L858.1,490.9L850.0,488.2L844.9,487.5L841.9,488.4L829.2,485.5L828.0,482.5L821.6,482.0L826.4,475.3L834.9,475.7L840.5,478.4L843.4,479.0Z M814.6,441.6L815.8,446.5L818.2,450.4L823.4,451.0L826.8,455.4L825.0,464.1L824.7,475.0L817.0,475.1L811.1,469.3L802.1,463.5L799.1,459.3L793.8,453.6L790.3,448.4L785.0,438.6L778.8,432.7L776.8,426.7L774.2,421.2L767.9,416.8L764.2,410.8L759.0,406.9L751.7,399.2L751.1,395.6L755.6,395.9L766.4,397.3L772.6,404.1L778.0,408.9L781.9,411.8L788.5,419.3L795.6,419.4L801.5,424.2L805.5,430.1L810.9,433.3L808.1,439.0L812.1,441.4L814.6,441.6Z M289.4,465.5L290.6,471.9L289.9,475.6L291.3,479.6L295.4,483.6L299.2,492.4L296.4,491.7L287.0,492.8L285.1,493.7L283.1,498.2L284.7,501.2L283.5,509.5L282.6,516.6L284.5,517.8L289.4,520.5L291.3,519.3L291.9,526.8L286.5,526.7L283.7,522.9L281.1,519.9L275.7,518.9L274.2,515.3L269.9,517.5L264.3,516.5L261.9,513.3L257.5,512.7L254.2,512.8L253.8,510.7L251.4,510.5L248.2,510.1L243.9,511.1L240.8,511.0L239.1,511.6L239.5,503.3L237.1,500.7L236.6,496.4L237.6,492.1L236.2,489.4L236.1,485.0L227.6,485.1L228.2,482.6L224.6,482.6L224.3,483.8L219.9,484.1L218.2,488.2L217.1,489.9L213.2,488.9L210.9,489.9L206.3,490.5L203.6,486.8L202.0,484.6L200.0,480.4L198.3,475.1L177.6,475.0L175.2,475.9L173.1,475.8L170.3,476.7L169.3,474.5L171.1,473.8L171.3,470.7L172.4,468.9L175.0,467.5L176.8,468.2L179.2,465.5L183.0,465.6L183.5,467.6L186.1,468.8L190.2,464.4L194.3,461.0L196.0,458.7L195.8,453.0L198.8,446.2L202.1,442.6L206.7,439.2L207.5,437.0L207.6,434.4L208.8,432.0L208.4,428.0L209.3,421.8L210.7,417.4L212.8,413.7L213.2,409.5L213.8,404.6L216.5,401.0L220.3,398.8L226.0,401.2L230.5,403.7L235.6,404.4L240.8,405.8L242.9,401.6L243.9,401.0L247.1,401.7L254.9,398.2L257.6,399.7L259.9,399.5L261.0,397.8L263.6,397.2L268.8,397.9L273.3,398.1L275.6,397.4L279.9,403.1L283.0,404.0L284.9,402.8L288.1,403.3L292.0,401.8L293.7,404.8L299.8,409.4L299.4,417.6L302.2,418.6L300.0,421.1L297.3,422.9L294.6,426.6L293.1,429.8L292.7,435.4L291.1,438.1L291.1,443.4L289.0,445.3L288.8,449.5L287.8,450.0L287.2,453.9L288.9,457.1L289.4,465.5Z M375.1,445.8L371.0,440.0L370.9,414.5L377.0,406.6L378.9,404.4L383.4,404.2L389.6,399.3L398.7,399.0L418.5,378.0L423.4,372.1L426.6,367.8L426.6,364.2L426.6,357.1L426.6,354.2L426.6,354.1L428.9,354.0L432.1,352.9L435.8,352.2L439.1,349.8L441.8,349.8L441.9,351.8L441.3,355.8L441.3,359.5L439.8,362.0L437.9,369.6L434.5,377.4L430.2,386.4L424.2,396.6L418.2,404.5L410.0,414.0L402.9,419.7L392.5,426.6L386.0,432.0L378.3,440.4L376.7,444.1L375.1,445.8Z M358.4,466.7L348.4,459.7L347.9,455.7L322.5,441.4L321.3,440.7L321.3,433.2L323.3,430.4L326.7,425.8L329.3,420.7L326.2,412.6L325.4,409.1L322.0,404.3L326.3,400.1L331.1,395.5L334.7,396.6L334.7,400.6L337.1,402.9L342.0,402.9L350.8,408.8L353.1,408.9L354.7,408.7L356.2,409.5L360.9,410.0L363.0,407.1L369.4,404.2L372.2,406.6L377.0,406.6L370.9,414.5L371.0,440.0L375.1,445.8L370.2,448.6L368.5,451.5L365.8,452.0L364.8,456.9L362.6,459.8L361.2,464.4L358.4,466.7Z M256.0,376.4L250.6,373.3L248.2,371.3L247.8,369.1L248.9,366.2L248.9,363.4L244.8,359.0L244.0,356.0L244.1,354.3L241.6,352.2L241.5,348.2L240.0,345.5L237.6,345.9L238.3,343.3L240.1,340.4L239.3,337.5L241.6,335.3L240.1,333.7L242.0,329.4L245.2,324.2L251.2,324.7L250.9,296.9L251.0,294.0L259.0,294.0L259.0,280.0L287.1,280.0L314.3,280.0L342.1,280.0L344.3,286.9L342.8,288.1L343.8,295.3L346.4,303.7L349.0,305.4L352.9,308.0L349.3,312.0L344.2,313.2L342.0,315.3L341.3,320.0L338.3,330.2L339.0,333.0L337.9,339.1L335.0,346.0L330.8,349.4L327.8,354.8L327.1,357.6L323.8,359.6L321.7,366.9L321.8,373.2L321.7,367.8L320.8,367.6L320.9,364.1L320.1,361.7L316.4,359.0L315.6,353.9L316.4,348.7L313.2,348.3L312.7,349.8L308.5,350.2L310.2,352.2L310.8,356.4L307.0,360.3L303.5,365.3L299.9,366.0L294.0,362.0L291.3,363.4L290.6,365.4L287.0,366.8L286.8,368.2L279.8,368.2L278.8,366.8L273.8,366.5L271.3,367.7L269.3,367.1L265.7,363.0L264.5,361.1L259.5,362.1L257.6,365.3L255.8,371.6L253.4,372.9L251.2,373.7L256.0,376.4Z M250.9,296.9L251.2,324.7L245.2,324.2L242.0,329.4L240.1,333.7L241.6,335.3L239.3,337.5L240.1,340.4L238.3,343.3L237.6,345.9L240.0,345.5L241.5,348.2L241.6,352.2L244.1,354.3L244.0,356.0L239.6,357.2L236.1,360.0L231.0,367.7L224.4,370.9L217.7,370.5L215.7,371.1L216.4,373.6L212.7,376.0L209.8,378.8L200.9,381.4L199.2,379.9L198.0,379.7L196.7,381.5L191.0,382.0L192.1,380.2L189.8,375.3L188.9,372.4L185.8,371.2L181.7,367.2L183.2,363.9L186.4,364.6L188.4,364.1L192.3,364.1L188.5,357.8L188.7,353.1L188.3,348.5L185.5,344.0L186.2,340.7L181.7,340.5L181.7,336.0L178.8,333.4L181.8,324.2L190.7,317.6L191.1,308.5L193.8,294.3L195.3,291.3L192.4,288.9L192.3,286.7L189.7,284.8L188.0,274.0L195.0,270.1L222.9,283.5L250.9,296.9Z M427.7,109.2L424.5,113.4L417.7,114.5L410.8,121.7L417.1,128.4L416.4,133.1L424.1,141.3L419.9,144.2L418.7,145.9L415.6,145.5L410.8,141.2L408.8,141.0L404.4,139.4L402.3,136.5L395.8,135.0L391.5,136.1L390.3,134.8L380.8,131.5L370.5,130.3L364.5,129.1L363.7,130.0L354.8,124.0L346.8,121.4L340.7,117.3L345.8,116.2L351.6,110.3L347.7,107.5L358.0,104.7L357.8,103.2L351.6,104.3L351.8,101.2L355.4,99.2L362.2,98.7L363.3,96.4L361.7,92.5L364.6,88.8L364.5,86.8L354.2,84.5L350.1,84.6L345.8,81.3L340.4,82.4L331.5,80.0L331.6,78.6L329.2,75.5L323.6,75.2L323.0,73.0L324.7,71.6L320.3,67.7L313.0,68.3L310.9,68.0L309.1,69.6L306.5,69.3L304.8,64.8L303.1,62.5L304.5,61.8L310.1,62.1L312.9,60.5L310.8,58.7L306.1,57.4L306.5,56.2L303.7,54.9L299.3,50.3L300.8,48.4L300.1,45.1L293.3,43.5L289.6,44.3L288.6,42.6L281.2,40.8L279.0,36.7L278.4,33.3L275.0,31.7L278.0,29.5L275.9,22.9L280.9,18.9L279.9,17.7L287.8,13.8L280.5,10.5L295.5,1.5L302.0,-2.5L304.6,-6.1L294.3,-10.9L297.1,-15.4L290.8,-20.6L295.5,-26.6L287.4,-34.6L293.8,-39.9L283.1,-44.6L284.1,-49.5L289.8,-50.1L301.7,-52.9L308.9,-55.3L320.4,-51.1L339.6,-49.4L366.0,-41.5L371.4,-38.2L371.9,-33.5L364.1,-29.9L352.7,-28.0L321.4,-33.3L316.3,-32.4L327.7,-27.3L328.2,-24.1L328.6,-16.9L337.6,-14.8L343.1,-12.9L344.0,-16.3L339.8,-19.4L344.2,-22.0L361.2,-17.6L367.0,-19.4L362.3,-24.5L378.7,-31.3L385.1,-30.9L391.6,-28.5L395.7,-33.3L389.9,-37.5L393.3,-41.7L388.2,-46.0L407.8,-43.8L411.7,-39.8L402.9,-39.0L402.9,-35.1L408.4,-32.7L419.3,-34.2L421.0,-38.7L435.6,-42.0L460.0,-48.0L465.3,-47.7L458.4,-43.4L467.1,-42.7L472.1,-45.1L485.2,-45.3L495.6,-48.2L503.6,-43.9L511.5,-48.6L504.2,-52.6L507.8,-54.9L528.5,-52.8L538.2,-50.6L563.6,-42.6L568.3,-46.3L561.2,-50.0L560.9,-51.5L552.5,-52.2L554.8,-55.5L551.1,-61.0L550.9,-63.2L563.8,-69.5L568.4,-75.9L573.6,-77.3L592.1,-75.4L593.6,-71.5L586.9,-65.9L591.3,-63.6L593.5,-58.7L592.0,-49.1L599.7,-44.9L596.7,-40.2L583.0,-30.2L591.0,-29.2L593.7,-31.7L601.4,-33.5L603.3,-37.0L609.4,-40.3L605.3,-44.3L608.6,-48.9L600.9,-49.5L599.2,-53.4L604.8,-60.4L595.7,-66.1L608.2,-70.8L606.6,-75.8L610.1,-76.0L613.8,-72.1L611.0,-65.3L618.5,-64.1L615.3,-69.1L627.0,-71.9L641.6,-72.2L654.5,-68.2L648.3,-74.1L647.6,-81.5L659.8,-82.9L676.6,-82.6L691.8,-83.6L686.1,-87.2L694.2,-91.8L702.2,-92.0L715.8,-95.5L734.3,-96.4L736.6,-98.3L755.0,-99.0L760.7,-97.4L776.5,-101.1L789.3,-101.0L791.2,-104.0L797.9,-107.0L814.5,-109.9L826.5,-107.6L816.9,-105.9L832.8,-104.8L834.7,-101.4L841.1,-103.1L861.5,-103.0L877.3,-99.6L882.9,-96.9L881.2,-93.3L873.5,-91.2L855.1,-87.3L849.8,-85.3L858.5,-84.3L868.8,-82.5L875.1,-83.8L878.7,-79.3L881.8,-81.2L893.0,-82.3L915.4,-81.1L917.1,-77.8L946.4,-76.8L946.8,-82.1L961.7,-80.9L972.8,-81.0L984.1,-77.3L987.4,-72.8L983.2,-69.9L992.0,-64.4L1003.0,-61.5L1009.8,-68.9L1021.0,-65.7L1032.9,-67.6L1046.5,-65.4L1051.6,-67.4L1063.1,-66.4L1058.0,-72.9L1067.3,-75.9L1130.5,-71.4L1136.5,-67.2L1154.8,-61.9L1183.0,-63.2L1197.0,-62.1L1202.8,-59.2L1202.0,-54.1L1210.6,-52.1L1220.0,-53.5L1232.4,-53.7L1245.6,-52.3L1258.8,-53.1L1271.0,-46.9L1279.7,-49.1L1274.1,-53.6L1277.2,-56.7L1299.5,-54.7L1314.1,-55.1L1334.2,-51.8L1344.0,-48.7L1344.0,-20.9L1343.9,-20.8L1335.0,-17.7L1325.9,-18.3L1332.2,-14.5L1336.4,-8.8L1339.6,-6.9L1340.4,-4.0L1338.6,-2.1L1325.6,-3.7L1306.0,1.6L1299.8,2.4L1289.0,7.3L1278.9,11.6L1276.3,14.8L1266.3,10.0L1248.1,15.5L1244.9,12.9L1238.1,15.9L1228.8,14.9L1226.5,19.5L1218.1,26.3L1218.4,29.1L1226.3,30.7L1225.4,40.9L1218.9,41.1L1215.9,47.0L1218.8,50.0L1206.6,53.6L1204.2,61.6L1193.7,63.3L1191.6,70.4L1181.5,76.9L1178.9,72.1L1175.9,61.9L1172.0,46.3L1175.4,36.6L1181.3,32.4L1181.7,29.2L1192.6,27.6L1205.1,18.8L1217.1,11.6L1229.7,6.0L1235.3,-3.9L1226.8,-3.3L1222.6,2.5L1204.9,10.2L1199.1,1.6L1181.0,4.0L1163.5,15.7L1169.3,20.0L1153.7,21.8L1142.9,22.5L1143.4,17.5L1132.5,16.4L1123.8,19.8L1102.4,18.6L1079.4,20.7L1056.7,34.4L1029.9,50.9L1040.9,51.8L1044.4,56.2L1051.2,57.7L1055.6,54.2L1063.3,54.7L1073.4,62.4L1073.7,68.3L1068.2,75.3L1067.6,83.7L1064.4,94.9L1053.9,105.0L1051.5,109.8L1042.0,118.0L1032.6,126.1L1028.1,130.2L1018.8,134.3L1014.3,134.4L1009.9,131.0L1000.6,136.1L999.5,138.5L998.5,137.2L998.4,133.7L1002.0,133.5L1003.0,125.2L1001.2,119.2L1007.2,116.8L1015.7,118.0L1020.4,111.2L1022.8,103.5L1025.5,101.0L1029.2,94.7L1017.6,96.7L1011.5,99.5L1000.9,99.5L998.1,92.9L989.8,87.9L977.6,85.7L975.0,78.8L972.6,74.5L970.0,71.5L965.6,64.5L959.5,61.9L949.0,59.8L939.7,60.0L931.0,61.2L925.2,64.7L929.1,66.4L929.2,70.3L925.3,72.5L919.0,79.9L919.0,83.0L909.2,87.4L900.8,84.8L892.4,85.4L888.7,83.0L884.5,82.3L874.3,87.2L865.1,88.4L858.6,90.1L849.8,88.9L843.3,89.0L839.1,85.4L832.2,82.1L825.2,81.2L816.4,82.1L809.7,83.4L799.8,80.4L798.5,75.2L790.2,73.4L783.9,72.6L776.0,69.7L768.8,76.9L771.6,81.0L764.8,85.9L754.7,84.2L747.7,83.9L743.0,80.6L735.7,80.5L729.6,78.4L719.0,81.7L705.6,87.7L698.3,88.9L695.5,89.5L691.8,85.2L682.8,86.1L679.8,83.2L674.9,81.8L671.5,77.8L667.7,76.5L657.6,78.3L648.0,74.3L644.2,77.9L628.6,60.2L619.7,54.8L622.2,52.6L604.7,59.2L598.0,59.6L598.6,55.8L589.6,53.4L582.3,55.1L580.1,47.8L567.5,46.3L561.2,49.2L543.7,51.8L540.2,53.5L514.1,56.0L510.8,58.3L515.9,63.1L509.2,65.0L510.5,66.9L503.8,70.3L515.1,75.1L513.4,78.4L503.5,78.1L501.5,80.2L492.5,76.6L481.4,76.7L474.0,79.6L465.7,76.8L450.3,72.0L439.4,72.2L424.9,79.8L424.0,84.9L416.8,80.8L411.3,88.5L413.3,89.9L409.3,95.2L415.2,100.0L420.4,99.8L424.9,104.5L424.2,108.1L427.7,109.2Z M740.4,-133.2L755.6,-134.8L769.2,-131.2L785.3,-124.5L783.6,-118.2L768.3,-117.3L748.8,-119.3L737.2,-122.0L731.8,-127.0L722.3,-128.4L740.4,-133.2Z M803.9,-121.0L821.6,-117.0L819.5,-114.1L780.1,-111.4L792.9,-120.6L798.6,-121.4L803.9,-121.0Z M1055.8,-99.0L1074.3,-98.7L1099.6,-94.9L1094.1,-89.7L1068.3,-89.9L1056.7,-88.3L1042.8,-92.8L1046.6,-97.6L1055.8,-99.0Z M1121.6,-93.4L1139.1,-91.6L1131.0,-88.8L1119.8,-89.4L1106.8,-92.2L1108.5,-94.5L1121.6,-93.4Z M1063.0,-79.6L1069.7,-82.4L1078.4,-83.0L1088.4,-80.3L1089.2,-78.5L1078.6,-78.4L1064.3,-79.2L1063.0,-79.6Z M397.9,-130.1L411.6,-131.4L422.2,-131.5L423.7,-129.6L427.7,-131.3L434.3,-132.4L444.7,-130.9L442.0,-129.8L432.6,-128.9L426.3,-128.4L425.3,-127.2L417.1,-126.1L409.5,-127.7L413.5,-129.9L397.9,-130.1Z M243.1,53.7L230.2,53.8L221.6,53.0L223.2,49.9L232.9,47.7L240.2,48.9L243.3,50.0L242.6,51.9L243.1,53.7Z M458.6,-82.2L475.3,-88.4L473.4,-91.6L489.1,-95.3L512.2,-99.8L535.5,-101.1L547.5,-103.7L561.1,-104.6L566.0,-101.8L561.3,-99.6L536.5,-96.2L515.1,-92.8L493.3,-86.2L482.9,-79.3L471.9,-72.6L473.4,-66.8L486.7,-61.0L482.6,-60.4L459.7,-61.3L457.9,-64.4L445.2,-66.3L444.2,-70.1L451.3,-71.6L451.1,-75.4L465.0,-81.4L458.6,-82.2Z M1084.4,58.1L1086.8,64.8L1086.6,71.7L1089.5,78.8L1096.6,91.2L1086.2,88.9L1081.9,99.0L1088.7,106.1L1088.5,111.0L1083.2,106.8L1078.6,112.2L1077.3,106.4L1078.1,99.5L1077.3,92.0L1079.0,86.7L1079.3,77.3L1075.2,70.5L1075.8,60.9L1082.2,57.7L1079.5,54.4L1082.6,53.4L1084.4,58.1Z M318.1,112.2L319.9,110.5L324.9,112.0L327.1,112.2L328.0,113.6L329.1,113.8L329.1,114.4L332.6,116.1L339.7,115.7L338.3,118.2L330.7,119.4L321.2,123.5L317.3,122.0L318.8,118.8L311.2,116.7L312.4,115.4L319.1,113.0L318.1,112.2Z M190.0,-123.7L192.7,-126.1L202.9,-126.4L211.8,-123.9L234.8,-118.7L217.2,-115.9L213.3,-110.8L207.2,-109.5L203.8,-103.7L195.4,-103.4L180.3,-107.7L186.7,-110.1L176.2,-112.2L162.6,-118.1L157.1,-123.6L176.2,-126.1L180.0,-123.6L190.0,-123.7Z M301.7,-52.9L289.8,-50.1L284.1,-49.5L287.1,-54.4L278.1,-57.1L267.3,-54.8L263.8,-49.6L257.1,-46.5L249.6,-48.2L240.5,-47.9L232.7,-51.6L228.5,-49.7L224.2,-49.5L223.1,-44.9L210.0,-46.0L208.1,-42.1L201.4,-42.1L196.8,-37.1L189.8,-29.4L178.9,-19.5L181.4,-17.1L179.0,-14.3L172.1,-14.5L167.5,-7.9L167.9,1.4L172.4,4.9L170.1,13.2L164.3,18.0L161.2,22.0L156.5,17.7L142.7,25.8L133.3,27.4L123.7,23.9L121.2,16.4L118.9,0.2L125.4,-4.3L143.9,-10.2L157.7,-17.4L170.5,-27.2L187.3,-40.7L199.1,-45.9L218.3,-54.7L233.6,-57.8L245.2,-57.4L255.8,-63.2L268.6,-62.9L281.2,-64.3L303.1,-59.2L294.0,-57.3L301.7,-52.9Z M275.9,-126.4L265.5,-122.6L245.2,-121.8L224.5,-123.0L223.3,-124.9L213.2,-125.0L205.6,-128.2L227.2,-130.2L237.4,-128.5L244.4,-130.6L262.1,-128.9L275.9,-126.4Z M257.1,-111.0L241.4,-108.1L229.1,-109.7L233.9,-111.5L229.7,-113.8L244.2,-115.2L247.0,-112.6L257.1,-111.0Z M-243.3,-144.4L-219.8,-148.6L-195.3,-148.3L-186.4,-150.8L-161.6,-151.5L-105.7,-150.6L-61.9,-145.1L-74.8,-142.4L-101.6,-142.1L-139.3,-141.4L-135.8,-140.2L-111.0,-140.9L-89.9,-138.5L-76.3,-140.7L-70.5,-138.1L-78.2,-134.1L-60.4,-136.7L-26.4,-139.4L-5.4,-138.0L-1.5,-135.0L-30.0,-130.1L-34.0,-128.4L-56.3,-127.2L-40.1,-126.9L-48.3,-121.8L-53.9,-117.3L-53.7,-109.5L-45.3,-104.9L-56.2,-104.6L-67.8,-102.4L-54.8,-98.7L-53.2,-92.7L-60.7,-92.1L-51.6,-86.1L-67.2,-85.6L-59.0,-82.7L-61.3,-80.3L-71.2,-79.2L-81.0,-79.1L-72.2,-74.4L-72.1,-71.3L-85.9,-74.2L-89.6,-72.3L-80.1,-70.6L-70.9,-66.3L-68.3,-60.6L-80.8,-59.3L-86.1,-62.0L-94.8,-66.0L-92.4,-61.3L-100.5,-57.6L-82.1,-57.3L-72.4,-56.9L-91.2,-50.8L-110.2,-45.3L-130.7,-42.9L-138.4,-42.8L-145.7,-40.1L-155.4,-32.8L-170.5,-27.9L-175.3,-27.6L-184.6,-25.8L-194.7,-24.2L-200.7,-19.9L-200.8,-15.0L-204.3,-10.4L-215.7,-4.8L-212.9,0.7L-216.1,6.5L-219.6,13.3L-229.5,13.7L-239.8,8.0L-253.8,8.0L-260.6,4.2L-265.3,-2.7L-277.4,-11.4L-281.0,-15.9L-281.9,-22.2L-291.6,-28.7L-289.1,-33.9L-293.8,-36.3L-286.9,-44.5L-276.3,-47.1L-273.6,-50.0L-272.1,-55.5L-280.1,-53.0L-283.9,-52.0L-290.2,-51.0L-298.8,-53.3L-299.3,-58.0L-296.5,-61.7L-290.0,-61.9L-275.7,-60.0L-287.8,-64.4L-294.0,-66.8L-301.0,-65.8L-306.8,-67.6L-299.0,-74.1L-303.3,-76.7L-308.8,-81.5L-317.3,-89.0L-326.2,-91.7L-326.1,-94.6L-344.9,-98.7L-359.7,-99.2L-378.4,-98.9L-395.5,-98.4L-403.7,-100.7L-415.8,-105.1L-397.4,-107.3L-383.3,-107.6L-413.3,-109.5L-429.1,-112.3L-428.1,-115.0L-401.6,-118.4L-376.0,-121.8L-373.3,-124.3L-392.2,-126.8L-386.1,-129.6L-361.8,-134.5L-351.6,-135.2L-354.6,-138.4L-338.0,-140.2L-316.5,-141.3L-294.9,-141.4L-287.3,-139.2L-268.7,-143.1L-252.0,-140.5L-242.2,-139.9L-227.7,-137.6L-244.3,-141.4L-243.3,-144.4Z M958.8,496.2L959.6,494.6L965.6,493.0L970.5,492.8L972.7,491.9L975.4,492.8L972.8,494.7L965.5,497.7L959.6,499.8L959.5,497.6L958.8,496.2Z M127.3,87.8L130.6,89.6L140.7,90.9L137.2,95.7L136.3,100.7L134.3,101.9L131.2,101.2L131.4,103.0L126.3,106.9L126.2,110.1L129.5,109.0L131.9,112.1L131.6,114.0L133.7,116.7L131.2,118.8L133.1,124.2L136.8,125.1L136.0,128.1L129.7,132.1L115.9,130.2L105.7,132.5L104.9,136.7L96.8,137.6L88.9,134.4L86.4,135.9L73.5,132.8L70.7,130.0L74.3,125.8L75.6,111.9L68.4,104.5L63.3,101.0L52.6,98.3L51.9,93.2L60.9,91.7L72.7,93.5L70.5,85.6L77.1,88.6L93.4,83.1L95.5,77.4L101.6,76.0L102.6,78.4L105.9,78.5L109.1,81.3L114.0,84.6L117.6,84.1L123.7,87.3L125.3,87.9L127.3,87.8Z M145.2,135.6L149.7,132.9L150.9,138.9L148.6,144.3L145.4,142.9L143.8,138.2L145.2,135.6Z M-33.0,338.8L-35.9,333.4L-39.4,330.9L-36.3,329.6L-32.9,324.6L-31.2,321.1L-28.8,318.8L-25.4,319.4L-22.0,317.9L-18.0,317.8L-14.7,319.9L-10.1,321.7L-5.8,326.9L-1.2,331.7L-0.9,336.0L0.5,340.0L3.1,342.0L3.7,344.7L3.4,346.9L2.4,347.3L-1.4,346.7L-2.0,347.5L-3.5,347.7L-8.5,346.0L-11.9,345.9L-24.8,345.6L-26.7,346.4L-29.0,346.2L-32.7,347.3L-33.9,341.9L-27.5,342.1L-25.8,341.1L-24.6,341.1L-22.0,339.4L-19.0,340.9L-15.9,341.0L-12.9,339.5L-14.3,337.4L-16.6,338.6L-18.8,338.6L-21.6,336.9L-23.8,337.0L-25.4,338.6L-33.0,338.8Z M3.4,346.9L3.7,344.7L3.1,342.0L0.5,340.0L-0.9,336.0L-1.2,331.7L1.2,330.4L2.3,326.3L4.6,326.1L9.4,328.1L13.4,326.7L16.1,327.2L17.1,325.6L45.2,325.5L46.8,320.6L45.6,319.7L42.2,289.5L38.8,259.3L49.5,259.2L73.1,274.5L96.8,289.7L98.4,293.0L102.8,295.0L106.0,296.1L106.1,300.6L113.9,299.9L113.9,316.0L110.1,320.7L109.5,325.0L103.2,326.1L93.7,326.7L91.1,329.2L86.6,329.5L82.1,329.5L80.4,328.2L76.5,329.2L70.0,332.1L68.7,334.3L63.2,337.4L62.3,339.2L59.3,340.6L56.0,339.7L54.0,341.4L53.0,346.2L47.5,352.0L47.6,354.4L45.7,357.3L46.2,361.4L43.3,362.4L41.6,363.3L40.6,360.3L38.5,361.1L37.3,361.0L36.0,363.0L30.6,363.0L28.7,361.9L27.8,362.6L25.7,360.5L26.0,358.5L25.1,357.6L23.7,358.3L23.9,356.0L25.4,354.2L22.5,351.3L21.7,349.4L20.1,347.8L18.7,347.7L17.0,348.6L14.8,349.6L12.8,351.1L9.8,350.5L7.9,348.8L6.7,348.5L4.9,349.5L3.8,349.5L3.4,346.9Z M-35.4,287.0L-33.9,284.7L-6.5,284.7L-7.8,274.6L-6.1,271.0L0.4,270.4L0.2,252.5L23.2,252.8L23.2,242.2L49.5,259.2L38.8,259.3L42.2,289.5L45.6,319.7L46.8,320.6L45.2,325.5L17.1,325.6L16.1,327.2L13.4,326.7L9.4,328.1L4.6,326.1L2.3,326.3L1.2,330.4L-1.2,331.7L-5.8,326.9L-10.1,321.7L-14.7,319.9L-18.0,317.8L-22.0,317.9L-25.4,319.4L-28.8,318.8L-31.2,321.1L-31.8,317.3L-29.9,313.8L-29.0,307.2L-29.8,300.3L-30.6,296.8L-29.9,293.4L-31.8,290.0L-35.4,287.0Z M102.8,390.2L97.1,391.0L95.3,386.2L95.7,370.1L94.2,368.7L94.0,365.2L91.5,362.8L89.4,360.7L90.3,357.0L92.7,356.2L94.1,353.2L97.6,352.5L99.1,350.4L101.4,348.4L103.9,348.4L109.3,352.4L109.0,354.7L110.6,358.9L109.2,361.7L109.9,363.6L106.5,367.9L104.4,370.0L103.1,374.5L103.2,378.9L102.8,390.2Z M188.0,274.0L189.7,284.8L192.3,286.7L192.4,288.9L195.3,291.3L193.8,294.3L191.1,308.5L190.7,317.6L181.8,324.2L178.8,333.4L181.7,336.0L181.7,340.5L186.2,340.7L185.5,344.0L183.5,344.4L183.3,346.6L182.0,346.8L177.2,339.1L175.6,338.8L170.1,342.7L164.7,340.7L160.9,340.3L158.9,341.3L154.8,341.1L150.7,344.0L147.1,344.2L138.6,340.6L135.3,342.3L131.7,342.2L129.1,339.6L122.1,336.9L114.6,337.8L112.8,339.3L111.8,343.3L109.8,346.1L109.3,352.4L103.9,348.4L101.4,348.4L99.1,350.4L99.2,345.6L91.2,344.0L91.0,340.6L87.0,336.1L86.1,332.9L86.6,329.5L91.1,329.2L93.7,326.7L103.2,326.1L109.5,325.0L110.1,320.7L113.9,316.0L113.9,299.9L123.7,296.8L144.0,283.0L168.0,269.7L179.1,272.7L183.0,276.6L188.0,274.0Z M102.8,390.2L103.2,378.9L103.1,374.5L104.4,370.0L106.5,367.9L109.9,363.6L109.2,361.7L110.6,358.9L109.0,354.7L109.3,352.4L109.8,346.1L111.8,343.3L112.8,339.3L114.6,337.8L122.1,336.9L129.1,339.6L131.7,342.2L135.3,342.3L138.6,340.6L147.1,344.2L150.7,344.0L154.8,341.1L158.9,341.3L160.9,340.3L164.7,340.7L170.1,342.7L175.6,338.8L177.2,339.1L182.0,346.8L183.3,346.6L186.0,349.4L185.3,350.7L184.9,353.0L179.0,358.4L177.2,362.9L176.2,366.5L174.7,368.1L173.3,373.0L169.5,375.9L168.4,379.4L166.9,382.2L166.2,385.1L161.4,387.5L157.5,384.6L154.8,384.7L150.7,388.8L148.6,388.9L145.3,395.6L143.5,400.6L136.2,403.1L133.6,402.7L130.9,404.3L125.3,404.2L121.5,399.8L119.2,394.7L114.3,390.1L109.0,390.2L102.8,390.2Z M185.5,344.0L188.3,348.5L188.7,353.1L188.5,357.8L192.3,364.1L188.4,364.1L186.4,364.6L183.2,363.9L181.7,367.2L185.8,371.2L188.9,372.4L189.8,375.3L192.1,380.2L191.0,382.0L187.4,389.1L185.8,390.4L185.2,395.8L185.9,398.8L185.3,400.9L188.7,404.5L189.3,407.0L191.8,410.7L195.0,412.9L195.4,416.1L196.1,418.1L195.6,421.9L190.0,420.3L184.4,418.4L175.5,418.1L174.7,417.7L170.5,418.7L166.3,417.7L162.9,418.2L151.5,418.0L152.6,412.5L149.8,407.9L146.6,406.7L145.2,403.5L143.4,402.5L143.5,400.6L145.3,395.6L148.6,388.9L150.7,388.8L154.8,384.7L157.5,384.6L161.4,387.5L166.2,385.1L166.9,382.2L168.4,379.4L169.5,375.9L173.3,373.0L174.7,368.1L176.2,366.5L177.2,362.9L179.0,358.4L184.9,353.0L185.3,350.7L186.0,349.4L183.3,346.6L183.5,344.4L185.5,344.0Z M90.3,357.0L89.4,360.7L91.5,362.8L94.0,365.2L94.2,368.7L95.7,370.1L95.3,386.2L97.1,391.0L91.4,392.5L89.9,390.0L88.0,385.6L87.4,382.1L89.0,375.8L87.2,373.3L86.6,367.7L86.6,362.7L83.7,359.1L84.2,356.9L90.3,357.0Z M84.2,356.9L83.7,359.1L86.6,362.7L86.6,367.7L87.2,373.3L89.0,375.8L87.4,382.1L88.0,385.6L89.9,390.0L91.4,392.5L80.4,396.6L76.6,399.0L70.2,401.0L64.0,399.0L64.3,396.3L61.3,390.2L63.1,382.3L66.1,376.5L64.2,366.5L63.3,361.2L63.4,357.3L75.6,356.9L78.7,357.4L80.9,356.3L84.2,356.9Z M27.8,362.6L28.7,361.9L30.6,363.0L36.0,363.0L37.3,361.0L38.5,361.1L40.6,360.3L41.6,363.3L43.3,362.4L46.2,361.4L49.3,362.9L50.5,365.2L53.7,366.7L56.1,365.0L59.4,364.7L64.2,366.5L66.1,376.5L63.1,382.3L61.3,390.2L64.3,396.3L64.0,399.0L60.8,399.1L55.9,397.7L51.5,397.8L43.2,399.0L38.3,401.1L31.4,403.6L30.0,403.4L30.6,397.7L31.2,396.8L31.0,394.0L28.0,391.1L25.8,390.6L23.8,388.7L25.3,385.6L24.6,382.2L24.9,380.2L26.0,380.2L26.4,377.1L25.9,375.8L26.6,374.8L29.2,374.0L27.4,368.4L25.8,365.5L26.4,363.1L27.8,362.6Z M-11.9,345.9L-8.5,346.0L-3.5,347.7L-2.0,347.5L-1.4,346.7L2.4,347.3L3.4,346.9L3.8,349.5L4.9,349.5L6.7,348.5L7.9,348.8L9.8,350.5L12.8,351.1L14.8,349.6L17.0,348.6L18.7,347.7L20.1,347.8L21.7,349.4L22.5,351.3L25.4,354.2L23.9,356.0L23.7,358.3L25.1,357.6L26.0,358.5L25.7,360.5L27.8,362.6L26.4,363.1L25.8,365.5L27.4,368.4L29.2,374.0L26.6,374.8L25.9,375.8L26.4,377.1L26.0,380.2L24.9,380.2L22.9,380.0L21.5,382.8L19.5,382.8L18.2,381.3L18.6,378.5L15.7,374.2L13.9,375.0L12.4,375.2L10.5,375.6L10.5,373.0L9.4,371.2L9.6,369.1L8.1,366.2L6.2,363.7L0.6,363.7L-1.1,365.0L-3.0,365.1L-4.2,366.7L-5.0,368.6L-8.7,371.7L-11.8,367.5L-14.5,364.8L-16.3,363.9L-18.1,362.5L-18.9,359.4L-19.9,357.9L-21.9,356.7L-18.8,353.3L-16.7,353.4L-14.8,352.3L-13.3,352.2L-12.2,351.3L-12.8,349.0L-12.0,348.3L-11.9,345.9Z M-32.7,347.3L-29.0,346.2L-26.7,346.4L-24.8,345.6L-11.9,345.9L-12.0,348.3L-12.8,349.0L-12.2,351.3L-13.3,352.2L-14.8,352.3L-16.7,353.4L-18.8,353.3L-21.9,356.7L-25.6,353.8L-28.6,353.3L-30.2,351.4L-30.2,350.3L-32.3,348.8L-32.7,347.3Z M24.9,380.2L24.6,382.2L25.3,385.6L23.8,388.7L25.8,390.6L28.0,391.1L31.0,394.0L31.2,396.8L30.6,397.7L30.0,403.4L28.2,403.5L21.0,400.2L14.6,394.8L8.6,391.0L3.9,386.5L5.6,384.3L6.0,382.2L9.1,378.4L12.4,375.2L13.9,375.0L15.7,374.2L18.6,378.5L18.2,381.3L19.5,382.8L21.5,382.8L22.9,380.0L24.9,380.2Z M-8.7,371.7L-5.0,368.6L-4.2,366.7L-3.0,365.1L-1.1,365.0L0.6,363.7L6.2,363.7L8.1,366.2L9.6,369.1L9.4,371.2L10.5,373.0L10.5,375.6L12.4,375.2L9.1,378.4L6.0,382.2L5.6,384.3L3.9,386.5L2.0,386.0L-3.0,383.2L-6.6,379.4L-7.9,376.9L-8.7,371.7Z M46.2,361.4L45.7,357.3L47.6,354.4L47.5,352.0L53.0,346.2L54.0,341.4L56.0,339.7L59.3,340.6L62.3,339.2L63.2,337.4L68.7,334.3L70.0,332.1L76.5,329.2L80.4,328.2L82.1,329.5L86.6,329.5L86.1,332.9L87.0,336.1L91.0,340.6L91.2,344.0L99.2,345.6L99.1,350.4L97.6,352.5L94.1,353.2L92.7,356.2L90.3,357.0L84.2,356.9L80.9,356.3L78.7,357.4L75.6,356.9L63.4,357.3L63.3,361.2L64.2,366.5L59.4,364.7L56.1,365.0L53.7,366.7L50.5,365.2L49.3,362.9L46.2,361.4Z M275.6,397.4L273.3,398.1L268.8,397.9L263.6,397.2L261.0,397.8L259.9,399.5L257.6,399.7L254.9,398.2L247.1,401.7L243.9,401.0L242.9,401.6L240.8,405.8L235.6,404.4L230.5,403.7L226.0,401.2L220.3,398.8L216.5,401.0L213.8,404.6L213.2,409.5L208.7,409.1L203.9,407.9L199.8,411.6L196.1,418.1L195.4,416.1L195.0,412.9L191.8,410.7L189.3,407.0L188.7,404.5L185.3,400.9L185.9,398.8L185.2,395.8L185.8,390.4L187.4,389.1L191.0,382.0L196.7,381.5L198.0,379.7L199.2,379.9L200.9,381.4L209.8,378.8L212.7,376.0L216.4,373.6L215.7,371.1L217.7,370.5L224.4,370.9L231.0,367.7L236.1,360.0L239.6,357.2L244.0,356.0L244.8,359.0L248.9,363.4L248.9,366.2L247.8,369.1L248.2,371.3L250.6,373.3L256.0,376.4L259.8,379.2L259.9,381.5L264.6,385.1L267.5,388.2L269.3,392.4L274.5,395.1L275.6,397.4Z M213.2,409.5L212.8,413.7L210.7,417.4L209.3,421.8L208.4,428.0L208.8,432.0L207.6,434.4L207.5,437.0L206.7,439.2L202.1,442.6L198.8,446.2L195.8,453.0L196.0,458.7L194.3,461.0L190.2,464.4L186.1,468.8L183.5,467.6L183.0,465.6L179.2,465.5L176.8,468.2L175.0,467.5L172.3,465.1L170.2,466.2L167.4,469.3L161.7,461.9L167.0,458.0L164.3,453.4L166.7,451.6L171.5,450.7L172.0,447.6L175.8,451.0L181.9,451.3L184.1,448.0L185.0,443.3L184.2,437.9L180.9,433.7L183.9,425.6L182.2,424.2L177.0,424.8L175.0,421.2L175.5,418.1L184.4,418.4L190.0,420.3L195.6,421.9L196.1,418.1L199.8,411.6L203.9,407.9L208.7,409.1L213.2,409.5Z M162.9,418.2L166.3,417.7L170.5,418.7L174.7,417.7L175.5,418.1L175.0,421.2L177.0,424.8L182.2,424.2L183.9,425.6L180.9,433.7L184.2,437.9L185.0,443.3L184.1,448.0L181.9,451.3L175.8,451.0L172.0,447.6L171.5,450.7L166.7,451.6L164.3,453.4L167.0,458.0L161.7,461.9L154.5,454.8L149.8,449.0L145.6,441.8L145.8,439.5L147.3,437.2L149.0,432.1L150.5,426.9L152.8,426.5L163.0,426.6L162.9,418.2Z M151.5,418.0L162.9,418.2L163.0,426.6L152.8,426.5L150.5,426.9L149.1,425.9L151.5,418.0Z M299.2,492.4L302.1,494.2L304.9,495.3L309.3,496.5L313.3,498.6L316.6,501.7L318.4,507.7L317.2,509.6L315.8,515.3L317.1,521.1L314.9,523.5L312.8,530.0L316.5,531.8L295.3,537.6L295.9,542.6L290.6,543.5L286.6,546.3L285.8,548.7L283.3,549.3L277.2,555.0L273.3,559.6L270.9,559.7L268.7,558.9L260.8,558.2L259.6,557.6L259.5,557.1L256.8,555.5L252.2,555.1L246.5,556.7L241.9,552.3L237.2,546.6L237.5,524.3L252.1,524.4L251.5,522.0L252.6,519.3L251.3,516.1L252.1,512.7L251.4,510.5L253.8,510.7L254.2,512.8L257.5,512.7L261.9,513.3L264.3,516.5L269.9,517.5L274.2,515.3L275.7,518.9L281.1,519.9L283.7,522.9L286.5,526.7L291.9,526.8L291.3,519.3L289.4,520.5L284.5,517.8L282.6,516.6L283.5,509.5L284.7,501.2L283.1,498.2L285.1,493.7L287.0,492.8L296.4,491.7L299.2,492.4Z M313.3,498.6L320.2,499.9L321.6,501.9L324.0,505.1L325.9,514.6L324.0,520.0L325.9,529.1L328.4,529.0L330.9,531.2L333.8,536.3L334.4,545.3L331.4,546.8L329.2,551.6L324.7,547.3L324.2,542.4L325.6,539.1L325.2,536.3L322.5,534.5L320.5,535.2L316.5,531.8L312.8,530.0L314.9,523.5L317.1,521.1L315.8,515.3L317.2,509.6L318.4,507.7L316.6,501.7L313.3,498.6Z M175.0,467.5L172.4,468.9L171.3,470.7L171.1,473.8L169.3,474.5L167.4,469.3L170.2,466.2L172.3,465.1L175.0,467.5Z M170.3,476.7L173.1,475.8L175.2,475.9L177.6,475.0L198.3,475.1L200.0,480.4L202.0,484.6L203.6,486.8L206.3,490.5L210.9,489.9L213.2,488.9L217.1,489.9L218.2,488.2L219.9,484.1L224.3,483.8L224.6,482.6L228.2,482.6L227.6,485.1L236.1,485.0L236.2,489.4L237.6,492.1L236.6,496.4L237.1,500.7L239.5,503.3L239.1,511.6L240.8,511.0L243.9,511.1L248.2,510.1L251.4,510.5L252.1,512.7L251.3,516.1L252.6,519.3L251.5,522.0L252.1,524.4L237.5,524.3L237.2,546.6L241.9,552.3L246.5,556.7L233.6,559.5L216.7,558.5L211.8,555.2L183.5,555.5L182.4,556.0L178.2,552.8L173.7,552.6L169.5,553.8L166.1,555.1L165.5,550.7L166.4,544.6L168.9,538.1L169.2,535.1L171.5,528.8L173.2,526.0L177.2,521.4L179.4,518.3L180.2,513.1L179.8,509.1L177.7,506.6L175.8,502.4L174.1,498.2L174.5,496.7L176.7,493.9L174.5,487.2L173.1,482.5L169.6,478.1L170.3,476.7Z M297.3,450.9L297.7,453.7L299.2,455.2L299.3,457.5L297.5,459.0L294.8,462.6L292.3,465.2L289.4,465.5L288.9,457.1L287.2,453.9L291.4,454.4L293.6,450.4L297.3,450.9Z M334.0,205.0L332.8,207.2L330.3,206.3L328.8,210.9L330.6,211.7L328.8,212.7L328.5,214.5L331.8,213.6L331.9,216.3L328.5,227.5L327.8,225.7L323.9,215.5L325.9,213.2L325.4,212.8L327.3,209.5L328.7,204.2L329.7,202.4L329.9,202.4L332.2,202.4L332.9,201.2L334.7,201.1L334.9,203.9L333.9,205.0L334.0,205.0Z M334.7,201.1L332.9,201.2L332.2,202.4L329.9,202.4L332.4,196.7L335.9,191.7L336.0,191.5L339.1,191.8L340.3,194.6L336.5,197.2L334.7,201.1Z M331.8,213.6L328.5,214.5L328.8,212.7L330.6,211.7L328.8,210.9L330.3,206.3L332.8,207.2L332.8,211.5L331.8,213.6Z M-33.0,338.8L-25.4,338.6L-23.8,337.0L-21.6,336.9L-18.8,338.6L-16.6,338.6L-14.3,337.4L-12.9,339.5L-15.9,341.0L-19.0,340.9L-22.0,339.4L-24.6,341.1L-25.8,341.1L-27.5,342.1L-33.9,341.9L-33.0,338.8Z M150.4,221.8L147.4,209.3L143.1,206.5L143.0,204.8L137.3,200.6L136.7,195.3L141.0,191.4L142.6,185.6L141.5,179.0L142.9,175.4L150.6,172.6L155.5,173.4L155.3,176.9L161.2,174.4L161.7,175.7L158.2,179.1L158.2,182.4L160.6,184.1L159.7,190.2L155.0,193.7L156.4,197.5L160.0,197.6L161.8,200.9L164.4,202.0L164.0,207.4L160.6,209.4L158.5,211.7L153.7,214.4L154.4,217.3L153.8,220.2L150.4,221.8Z M23.2,242.2L23.3,240.9L23.3,240.4L23.3,232.1L34.6,226.9L41.6,225.9L47.3,224.0L50.0,220.5L58.2,217.7L58.5,212.5L62.5,211.9L65.7,209.3L74.8,208.2L76.1,205.4L74.3,204.0L71.9,196.6L71.4,192.3L68.8,187.8L75.5,184.0L83.1,182.8L87.5,179.9L94.3,177.8L106.1,176.5L117.7,175.9L121.2,177.0L127.8,174.2L135.3,174.2L138.2,175.8L142.9,175.4L141.5,179.0L142.6,185.6L141.0,191.4L136.7,195.3L137.3,200.6L143.0,204.8L143.1,206.5L147.4,209.3L150.4,221.8L152.6,228.0L153.0,231.3L151.8,237.0L152.3,240.2L151.4,244.0L152.0,248.4L149.2,251.3L153.4,256.4L153.6,259.4L156.1,263.3L159.4,262.1L164.9,265.3L168.0,269.7L144.0,283.0L123.7,296.8L113.9,299.9L106.1,300.6L106.0,296.1L102.8,295.0L98.4,293.0L96.8,289.7L73.1,274.5L49.5,259.2L23.2,242.2Z M332.8,207.2L334.0,205.0L341.8,207.8L355.5,200.3L358.4,208.9L357.0,209.9L343.0,213.4L350.0,220.4L347.7,221.6L346.5,224.0L341.2,224.9L339.5,227.5L336.5,229.6L328.7,228.5L328.5,227.5L331.9,216.3L331.8,213.6L332.8,211.5L332.8,207.2Z M445.1,264.3L446.3,263.9L446.6,265.9L452.0,264.8L457.8,264.9L462.1,265.1L466.9,260.4L472.1,255.9L476.5,251.6L477.8,254.0L478.8,259.5L475.2,259.6L474.6,264.1L475.9,265.1L472.7,266.5L472.7,269.3L470.6,272.2L470.5,275.0L469.0,276.5L448.0,273.0L445.3,265.9L445.1,264.3Z M439.7,260.7L439.2,255.6L441.1,252.0L443.0,251.2L445.1,253.4L445.2,257.5L443.7,261.6L441.8,262.1L439.7,260.7Z M419.8,224.2L421.3,227.3L420.7,228.9L422.9,234.1L418.0,234.3L416.2,231.0L410.0,230.3L415.1,223.6L419.8,224.2Z M358.4,208.9L355.5,200.3L371.0,193.1L373.7,184.6L373.0,179.5L376.9,177.8L380.4,173.4L383.5,172.3L391.6,173.2L394.1,175.0L397.4,173.8L401.9,182.2L406.5,184.3L407.1,188.3L403.5,190.8L401.9,196.2L406.8,202.9L415.3,206.7L418.9,212.0L417.8,217.1L420.0,217.1L420.1,220.8L424.0,224.5L419.8,224.2L415.1,223.6L410.0,230.3L397.0,229.7L377.2,215.7L366.8,210.8L358.4,208.9Z M470.5,275.0L470.6,272.2L472.7,269.3L472.7,266.5L475.9,265.1L474.6,264.1L475.2,259.6L478.8,259.5L481.9,264.3L485.8,266.8L491.0,267.8L495.1,269.0L498.3,273.1L500.2,275.4L502.7,276.3L502.6,277.8L500.1,282.0L499.0,284.0L496.0,286.2L493.4,291.0L490.2,290.6L488.8,292.3L487.7,295.8L488.5,300.5L487.9,301.4L484.6,301.4L480.3,304.0L479.6,307.4L478.0,308.9L473.6,308.8L470.9,310.6L470.9,313.4L467.5,315.3L463.7,314.7L459.0,317.0L455.8,317.4L453.5,312.6L448.0,301.0L469.0,294.0L473.7,280.0L470.5,275.0Z M477.8,254.0L476.5,251.6L478.5,249.2L479.4,249.8L478.7,252.7L477.8,254.0Z M802.1,348.7L800.4,340.2L804.9,334.4L814.0,333.1L820.5,334.1L826.3,336.8L829.5,332.0L835.7,334.6L837.3,339.3L836.4,347.6L824.7,353.0L827.7,357.3L820.4,357.8L814.3,360.6L808.5,359.6L805.6,355.9L802.1,348.7Z M820.5,334.1L814.0,333.1L804.9,334.4L800.4,340.2L802.1,348.7L795.8,345.5L789.8,345.6L790.8,340.1L784.7,340.2L784.1,347.9L780.4,358.1L778.1,364.3L778.6,369.3L783.1,369.5L786.0,375.9L787.2,382.0L791.1,386.0L795.4,386.8L799.0,390.4L796.7,393.3L792.1,394.2L791.5,390.6L785.8,387.5L784.6,388.7L781.8,386.1L780.6,382.6L776.9,378.6L773.5,375.3L772.4,379.4L771.1,375.5L771.8,371.2L773.9,364.5L777.3,357.3L781.1,350.8L778.4,344.4L778.5,341.1L777.7,337.2L773.0,331.6L771.3,328.1L773.8,326.8L776.3,320.8L773.5,316.1L769.0,311.0L765.6,304.9L768.6,303.6L771.8,296.0L776.7,295.7L780.8,292.7L784.8,291.1L787.8,293.2L788.2,297.4L793.0,297.8L791.3,305.1L791.4,311.4L798.8,307.2L800.9,308.5L805.0,308.3L806.4,305.8L811.7,306.3L817.0,312.0L817.5,318.9L823.1,325.0L822.8,330.9L820.5,334.1Z M835.7,334.6L829.5,332.0L826.3,336.8L820.5,334.1L822.8,330.9L823.1,325.0L817.5,318.9L817.0,312.0L811.7,306.3L806.4,305.8L805.0,308.3L800.9,308.5L798.8,307.2L791.4,311.4L791.3,305.1L793.0,297.8L788.2,297.4L787.8,293.2L784.8,291.1L786.3,288.5L792.3,283.9L792.9,285.6L796.6,285.8L795.6,277.8L799.2,276.7L803.3,282.3L806.4,288.6L815.0,288.7L817.8,294.8L813.3,296.6L811.3,299.1L819.7,303.3L825.5,311.6L829.9,317.8L835.2,322.6L837.0,327.6L835.7,334.6Z M784.8,291.1L780.8,292.7L776.7,295.7L771.8,296.0L768.6,303.6L765.6,304.9L769.0,311.0L773.5,316.1L776.3,320.8L773.8,326.8L771.3,328.1L773.0,331.6L777.7,337.2L778.5,341.1L778.4,344.4L781.1,350.8L777.3,357.3L773.9,364.5L773.2,359.3L775.4,353.9L773.0,349.8L773.6,342.1L770.7,338.5L768.4,330.1L767.2,321.3L764.2,315.5L759.5,319.0L751.6,324.0L747.7,323.4L743.3,321.7L745.7,313.1L744.3,306.5L738.8,298.4L739.6,295.9L735.5,295.0L730.6,289.3L730.1,283.7L732.6,284.7L732.7,279.7L736.2,278.1L735.4,275.1L737.0,272.7L737.3,265.5L742.7,267.0L745.9,261.3L746.2,257.9L750.1,252.0L749.9,248.0L758.9,243.1L763.9,244.4L763.4,240.1L765.8,238.8L765.3,236.2L769.4,235.6L771.7,239.8L774.8,241.4L775.0,246.8L774.7,252.6L768.1,258.4L767.2,266.7L774.6,265.6L776.3,272.0L780.7,273.4L778.7,279.2L783.9,281.8L786.9,283.1L792.1,281.1L792.3,283.9L786.3,288.5L784.8,291.1Z M814.3,360.6L820.4,357.8L827.7,357.3L824.7,353.0L836.4,347.6L837.3,339.3L835.7,334.6L837.0,327.6L835.2,322.6L829.9,317.8L825.5,311.6L819.7,303.3L811.3,299.1L813.3,296.6L817.8,294.8L815.0,288.7L806.4,288.6L803.3,282.3L799.2,276.7L802.9,275.0L808.5,275.1L815.3,274.3L821.3,270.5L824.7,273.2L831.1,274.4L830.0,278.5L833.3,281.3L840.4,283.1L831.0,289.1L825.2,295.7L823.6,300.6L829.0,308.0L835.5,317.1L841.9,321.4L846.1,327.1L849.3,340.0L848.4,352.3L842.6,356.9L834.5,361.4L828.8,367.3L820.1,373.8L817.6,369.3L819.5,364.6L814.3,360.6Z M998.5,137.2L999.5,138.5L996.8,138.0L993.8,140.4L991.7,142.8L991.9,147.8L988.3,149.4L987.1,150.6L984.4,152.7L979.8,153.8L976.7,155.7L976.5,158.7L975.7,159.5L978.5,160.6L982.4,163.7L981.4,165.4L978.5,165.9L973.5,166.2L970.8,169.4L967.7,169.1L967.2,169.8L963.8,168.4L963.0,169.7L960.9,170.3L960.7,169.0L958.9,168.4L957.0,167.2L958.9,164.2L960.6,163.3L959.9,162.1L961.7,158.3L961.2,157.1L957.2,156.4L953.9,154.5L959.6,150.0L967.3,146.2L972.1,141.3L975.4,143.5L981.5,143.7L980.4,140.0L991.2,137.0L994.0,133.1L998.5,137.2Z M967.2,169.8L967.7,169.1L970.8,169.4L973.5,166.2L978.5,165.9L981.4,165.4L982.4,163.7L988.5,172.0L990.2,176.5L990.3,184.6L987.6,188.4L981.3,189.8L975.7,192.7L969.4,193.3L968.6,189.5L969.9,184.2L966.8,176.9L972.0,175.7L967.2,169.8Z M698.3,88.9L705.6,87.7L719.0,81.7L729.6,78.4L735.7,80.5L743.0,80.6L747.7,83.9L754.7,84.2L764.8,85.9L771.6,81.0L768.8,76.9L776.0,69.7L783.9,72.6L790.2,73.4L798.5,75.2L799.8,80.4L809.7,83.4L816.4,82.1L825.2,81.2L832.2,82.1L839.1,85.4L843.3,89.0L849.8,88.9L858.6,90.1L865.1,88.4L874.3,87.2L884.5,82.3L888.7,83.0L892.4,85.4L900.8,84.8L897.3,90.1L892.4,97.1L894.2,99.9L898.2,99.0L905.1,100.1L910.4,97.5L916.1,99.8L922.4,104.7L921.6,107.2L916.1,106.4L906.0,107.3L901.0,109.3L895.9,113.9L885.2,116.6L878.2,120.3L871.1,118.9L867.1,118.3L863.4,122.8L865.7,125.5L866.8,127.8L861.9,130.2L856.9,133.9L848.7,136.4L838.2,136.6L826.9,139.1L818.8,142.8L815.7,140.6L807.2,140.6L796.8,136.4L789.9,135.4L780.6,136.3L766.2,134.8L758.4,134.9L754.3,130.8L751.1,124.3L746.8,123.5L738.4,119.2L728.9,118.2L720.6,117.0L718.1,114.0L720.8,105.8L716.0,100.1L706.0,97.5L700.1,93.8L698.3,88.9Z M765.3,236.2L765.8,238.8L763.4,240.1L763.9,244.4L758.9,243.1L749.9,248.0L750.1,252.0L746.2,257.9L745.9,261.3L742.7,267.0L737.3,265.5L737.0,272.7L735.4,275.1L736.2,278.1L732.7,279.7L729.0,268.6L727.1,268.6L725.9,273.1L722.1,269.5L724.3,265.5L727.4,265.1L730.6,259.2L726.6,258.0L720.1,258.1L713.4,257.1L712.8,252.2L709.5,251.9L703.9,248.9L701.5,253.6L706.5,257.3L702.1,259.9L700.6,262.5L704.9,264.4L703.7,268.6L706.1,273.8L707.2,279.6L706.2,282.2L701.5,282.1L692.8,283.5L693.2,288.8L689.5,292.9L679.4,297.6L671.6,305.9L666.3,310.3L659.3,314.9L659.3,318.1L655.8,319.8L649.5,322.3L646.3,322.7L644.2,328.0L645.6,337.1L646.0,343.0L643.0,349.6L643.0,361.5L639.4,361.8L636.2,367.2L638.3,369.5L631.9,371.5L629.6,376.2L626.8,378.2L620.2,371.7L616.9,361.9L614.2,354.8L611.8,351.5L608.1,344.8L606.3,336.1L605.1,331.7L598.7,322.1L595.8,308.5L593.7,299.5L593.8,291.1L592.4,284.5L582.2,288.7L577.3,287.9L568.1,279.4L571.5,276.8L569.4,274.1L561.2,268.2L565.9,263.5L581.3,263.5L579.9,257.5L576.0,253.9L575.2,248.6L570.6,245.4L578.3,238.1L586.4,238.6L593.8,231.3L598.2,224.2L604.9,217.1L604.8,212.2L610.8,208.1L605.2,204.6L602.7,199.9L600.2,193.8L603.7,190.8L614.3,192.5L622.1,191.4L628.9,185.5L636.4,193.7L635.7,199.5L638.5,203.0L638.2,206.6L633.2,205.7L635.2,213.4L642.0,217.8L651.8,222.7L647.3,225.9L644.6,232.4L651.4,235.1L658.0,238.5L667.1,242.4L676.7,243.4L680.8,246.9L686.2,247.6L694.6,249.2L700.4,249.1L701.2,246.3L700.3,241.9L700.8,238.9L705.1,237.4L705.7,242.9L705.8,244.3L712.2,247.0L716.6,245.9L722.5,246.3L728.2,246.1L728.7,241.8L725.9,239.6L731.5,238.7L737.9,233.5L746.0,229.1L751.8,230.8L756.8,227.8L760.1,232.2L757.7,235.1L765.3,236.2Z M732.7,279.7L732.6,284.7L730.1,283.7L730.6,289.3L728.6,285.7L728.2,282.1L726.8,278.7L723.9,274.6L717.5,274.4L718.1,277.3L715.9,281.1L712.9,279.7L711.9,281.0L709.9,280.2L707.2,279.6L706.1,273.8L703.7,268.6L704.9,264.4L700.6,262.5L702.1,259.9L706.5,257.3L701.5,253.6L703.9,248.9L709.5,251.9L712.8,252.2L713.4,257.1L720.1,258.1L726.6,258.0L730.6,259.2L727.4,265.1L724.3,265.5L722.1,269.5L725.9,273.1L727.1,268.6L729.0,268.6L732.7,279.7Z M725.9,239.6L728.7,241.8L728.2,246.1L722.5,246.3L716.6,245.9L712.2,247.0L705.8,244.3L705.7,242.9L710.3,237.7L714.1,235.9L719.1,237.5L722.8,237.7L725.9,239.6Z M700.8,238.9L700.3,241.9L701.2,246.3L700.4,249.1L694.6,249.2L686.2,247.6L680.8,246.9L676.7,243.4L667.1,242.4L658.0,238.5L651.4,235.1L644.6,232.4L647.3,225.9L651.8,222.7L654.7,221.0L660.3,223.2L667.4,227.8L671.3,228.8L673.6,232.1L679.1,233.5L684.8,236.6L692.7,238.2L700.8,238.9Z M628.9,185.5L622.1,191.4L614.3,192.5L603.7,190.8L600.2,193.8L602.7,199.9L605.2,204.6L610.8,208.1L604.8,212.2L604.9,217.1L598.2,224.2L593.8,231.3L586.4,238.6L578.3,238.1L570.6,245.4L575.2,248.6L576.0,253.9L579.9,257.5L581.3,263.5L565.9,263.5L561.2,268.2L556.1,266.4L554.0,261.4L548.6,256.0L535.7,257.3L524.3,257.5L514.5,258.5L517.1,250.3L527.2,246.7L526.6,243.5L523.3,242.3L523.1,236.2L516.4,233.1L513.6,228.9L510.1,225.2L521.8,228.8L528.9,227.7L533.0,228.6L534.5,227.1L539.3,227.7L548.4,224.8L548.7,218.8L552.6,214.9L557.8,214.9L558.5,212.9L563.9,212.0L566.5,212.7L569.2,210.7L568.8,206.5L571.8,202.3L576.3,200.5L573.5,195.9L580.2,196.1L582.1,193.6L581.8,190.9L585.3,187.9L584.5,184.4L582.8,181.5L586.9,178.4L594.4,177.0L602.5,176.1L606.0,174.9L610.1,174.1L615.3,177.3L617.3,182.7L628.9,185.5Z M549.6,172.5L553.5,172.5L558.8,174.0L560.9,174.8L566.0,172.6L568.4,173.9L570.6,170.7L574.8,170.9L575.9,169.9L576.6,167.0L579.6,164.6L583.4,166.2L582.7,168.3L584.8,168.7L584.1,174.5L586.9,176.8L589.4,175.4L592.5,174.7L596.8,171.5L601.6,172.0L608.9,172.1L610.1,174.1L606.0,174.9L602.5,176.1L594.4,177.0L586.9,178.4L582.8,181.5L584.5,184.4L585.3,187.9L581.8,190.9L582.1,193.6L580.2,196.1L573.5,195.9L576.3,200.5L571.8,202.3L568.8,206.5L569.2,210.7L566.5,212.7L563.9,212.0L558.5,212.9L557.8,214.9L552.6,214.9L548.7,218.8L548.4,224.8L539.3,227.7L534.5,227.1L533.0,228.6L528.9,227.7L521.8,228.8L510.1,225.2L516.5,218.8L515.9,214.3L510.6,213.2L510.0,208.7L507.8,203.1L510.7,199.3L507.7,198.3L509.6,193.2L512.5,184.4L519.6,187.1L524.9,186.2L526.4,183.0L531.9,181.9L535.8,179.8L537.2,174.2L543.1,172.9L544.2,170.4L547.5,172.2L549.6,172.5Z M558.8,174.0L562.7,166.9L561.2,161.7L556.1,160.0L557.9,156.9L563.8,157.3L567.1,153.4L569.3,148.9L578.7,147.3L577.2,150.5L578.2,152.5L581.1,152.3L578.5,154.4L570.9,153.3L570.3,157.3L577.8,156.8L586.5,159.0L599.7,158.0L601.5,164.5L603.8,163.8L608.1,165.3L607.8,168.1L608.9,172.1L601.6,172.0L596.8,171.5L592.5,174.7L589.4,175.4L586.9,176.8L584.1,174.5L584.8,168.7L582.7,168.3L583.4,166.2L579.6,164.6L576.6,167.0L575.9,169.9L574.8,170.9L570.6,170.7L568.4,173.9L566.0,172.6L560.9,174.8L558.8,174.0Z M580.7,138.1L582.3,135.1L586.9,134.1L598.4,136.5L599.5,132.4L603.5,130.9L613.5,133.9L616.0,133.1L627.6,133.3L638.0,134.0L641.5,136.5L645.8,137.6L644.8,139.1L633.8,142.9L631.3,145.7L622.3,146.5L619.7,151.0L612.3,150.1L607.4,151.4L600.8,154.7L601.7,156.4L599.7,158.0L586.5,159.0L577.8,156.8L570.3,157.3L570.9,153.3L578.5,154.4L581.1,152.3L586.4,153.0L595.4,147.9L587.1,144.2L582.1,146.0L576.9,143.4L582.8,138.8L580.7,138.1Z M451.5,141.5L454.6,139.2L462.6,137.7L467.3,139.7L472.2,145.2L475.8,144.8L483.7,144.7L482.5,141.2L488.5,138.8L494.4,134.7L503.8,138.4L504.6,144.0L507.3,145.5L514.8,145.1L517.2,146.4L520.6,153.6L528.6,158.5L533.2,161.8L540.5,165.2L549.8,168.2L549.6,172.5L547.5,172.2L544.2,170.4L543.1,172.9L537.2,174.2L535.8,179.8L531.9,181.9L526.4,183.0L524.9,186.2L519.6,187.1L512.5,184.4L511.9,178.6L506.6,178.3L498.6,172.1L493.1,171.3L485.3,167.8L480.3,167.2L477.3,168.5L472.6,168.3L467.6,172.3L461.5,173.6L460.1,168.7L461.2,161.3L455.7,159.0L457.5,154.2L452.9,153.8L454.4,147.9L461.0,149.6L467.2,147.3L462.1,143.1L460.1,139.1L454.4,140.9L453.7,146.1L451.5,141.5Z M424.0,224.5L420.1,220.8L420.0,217.1L417.8,217.1L418.9,212.0L415.3,206.7L406.8,202.9L401.9,196.2L403.5,190.8L407.1,188.3L406.5,184.3L401.9,182.2L397.4,173.8L393.6,168.2L394.9,166.0L392.8,158.0L397.6,156.0L398.7,158.6L402.2,161.9L407.0,162.8L409.5,162.6L417.8,157.4L420.4,156.9L422.5,159.0L420.1,162.4L424.4,166.1L426.2,165.8L428.4,170.9L435.0,172.4L439.9,175.9L449.8,177.1L460.8,175.2L461.5,173.6L467.6,172.3L472.6,168.3L477.3,168.5L480.3,167.2L485.3,167.8L493.1,171.3L498.6,172.1L506.6,178.3L511.9,178.6L512.5,184.4L509.6,193.2L507.7,198.3L510.7,199.3L507.8,203.1L510.0,208.7L510.6,213.2L515.9,214.3L516.5,218.8L510.1,225.2L513.6,228.9L516.4,233.1L523.1,236.2L523.3,242.3L526.6,243.5L527.2,246.7L517.1,250.3L514.5,258.5L501.3,256.3L493.7,254.7L485.8,253.8L482.8,245.2L479.4,244.0L474.1,245.2L467.0,248.6L458.5,246.3L451.4,240.9L444.6,238.9L440.0,232.3L434.8,223.0L431.0,224.1L426.6,221.8L424.0,224.5Z M334.0,205.0L333.9,205.0L334.9,203.9L334.7,201.1L336.5,197.2L340.3,194.6L339.1,191.8L336.0,191.5L335.3,186.1L337.0,183.2L338.9,181.7L340.8,180.2L341.2,176.3L343.5,177.6L351.2,175.7L354.9,177.0L360.7,177.0L368.7,174.4L372.5,174.5L380.4,173.4L376.9,177.8L373.0,179.5L373.7,184.6L371.0,193.1L355.5,200.3L341.8,207.8L334.0,205.0Z M409.5,162.6L407.0,162.8L404.1,158.8L404.2,157.7L401.1,157.7L399.0,155.8L397.6,156.0L394.8,154.0L389.6,152.2L390.3,148.8L389.1,146.4L398.8,145.3L400.3,147.1L402.9,148.3L401.5,150.1L405.2,152.5L403.3,154.7L406.2,156.6L409.4,157.8L409.5,162.6Z M161.2,22.0L164.3,18.0L170.1,13.2L172.4,4.9L167.9,1.4L167.5,-7.9L172.1,-14.5L179.0,-14.3L181.4,-17.1L178.9,-19.5L189.8,-29.4L196.8,-37.1L201.4,-42.1L208.1,-42.1L210.0,-46.0L223.1,-44.9L224.2,-49.5L228.5,-49.7L237.8,-46.3L248.8,-41.6L249.0,-30.8L251.3,-28.0L239.3,-26.1L232.5,-21.2L233.6,-16.9L222.5,-11.3L208.9,-5.2L203.8,4.6L208.8,9.5L215.5,13.4L209.1,21.3L201.8,23.0L199.1,34.7L195.2,41.3L186.7,40.6L182.7,46.1L174.6,46.5L172.4,39.9L166.5,31.9L161.2,22.0Z M281.2,40.8L288.6,42.6L289.6,44.3L293.3,43.5L300.1,45.1L300.8,48.4L299.3,50.3L303.7,54.9L306.5,56.2L306.1,57.4L310.8,58.7L312.9,60.5L310.1,62.1L304.5,61.8L303.1,62.5L304.8,64.8L306.5,69.3L300.5,69.7L298.3,71.2L297.9,74.8L295.1,74.1L288.8,74.4L286.9,72.8L284.3,74.0L281.7,73.0L276.2,72.9L268.4,71.2L261.3,70.6L255.9,70.8L252.0,72.7L248.7,73.0L248.6,69.8L246.4,66.6L250.6,65.2L250.6,62.4L248.7,59.7L248.4,56.6L255.2,56.7L262.8,54.0L264.4,50.1L270.1,47.8L269.5,44.7L273.7,43.5L281.2,40.8Z M306.5,69.3L309.1,69.6L310.9,68.0L313.0,68.3L320.3,67.7L324.7,71.6L323.0,73.0L323.6,75.2L329.2,75.5L331.6,78.6L331.5,80.0L340.4,82.4L345.8,81.3L350.1,84.6L354.2,84.5L364.5,86.8L364.6,88.8L361.7,92.5L363.3,96.4L362.2,98.7L355.4,99.2L351.8,101.2L351.6,104.3L346.0,104.8L341.3,107.1L334.8,107.5L328.7,110.1L329.1,113.8L328.0,113.6L327.1,112.2L324.9,112.0L319.9,110.5L318.1,112.2L317.1,111.4L306.2,109.7L305.7,107.1L299.2,107.9L296.6,111.8L291.2,116.9L288.0,115.7L284.8,116.9L281.6,115.6L283.4,114.8L284.6,112.4L286.5,110.2L286.0,108.9L287.5,108.4L288.2,109.3L292.3,109.6L294.2,109.0L292.9,108.3L293.4,107.3L290.9,105.5L289.9,102.6L287.4,101.4L287.9,99.1L284.7,97.2L281.8,96.9L276.7,94.7L272.0,95.4L270.3,96.5L267.4,96.5L265.6,98.1L260.5,98.8L258.1,99.8L254.8,98.1L250.3,98.1L246.0,97.3L243.0,98.8L242.5,96.9L238.6,95.0L240.0,92.2L241.9,90.4L243.4,90.8L241.6,87.7L248.0,81.8L251.5,81.0L252.2,79.1L248.7,73.0L252.0,72.7L255.9,70.8L261.3,70.6L268.4,71.2L276.2,72.9L281.7,73.0L284.3,74.0L286.9,72.8L288.8,74.4L295.1,74.1L297.9,74.8L298.3,71.2L300.5,69.7L306.5,69.3Z M248.4,56.6L248.7,59.7L250.6,62.4L250.6,65.2L246.4,66.6L248.6,69.8L248.7,73.0L252.2,79.1L251.5,81.0L248.0,81.8L241.6,87.7L243.4,90.8L241.9,90.4L235.3,87.7L230.2,88.7L226.9,88.0L222.8,89.5L219.2,87.0L216.4,87.9L216.0,87.5L212.8,84.1L207.5,83.7L206.9,81.5L202.1,80.7L201.0,82.5L197.2,81.0L197.7,79.1L192.4,78.5L189.1,76.3L186.2,71.8L186.8,69.4L185.1,65.6L182.5,63.1L184.5,61.3L182.8,57.7L187.6,55.6L198.5,52.4L207.4,50.0L214.3,51.2L214.9,52.9L221.6,53.0L230.2,53.8L243.1,53.7L246.7,54.5L248.4,56.6Z M202.9,97.1L202.3,100.0L198.4,100.0L199.7,101.5L197.4,106.0L196.1,107.2L190.0,107.4L186.4,109.0L180.6,108.4L170.6,106.6L169.1,104.2L162.2,105.4L161.3,106.7L157.1,105.7L153.5,105.6L150.4,104.3L151.4,102.6L151.2,101.3L153.3,100.9L156.8,102.9L157.8,101.0L164.0,101.3L169.0,100.1L172.3,100.3L174.5,101.7L175.2,100.5L174.2,96.0L176.7,95.1L179.2,91.9L184.4,94.1L188.3,91.2L190.8,90.7L196.2,92.9L199.5,92.5L202.7,93.8L202.2,94.7L202.9,97.1Z M238.6,95.0L242.5,96.9L243.0,98.8L238.7,100.3L235.4,105.0L231.2,109.8L225.5,111.1L221.2,110.8L215.8,112.6L213.2,113.7L207.4,112.3L202.2,109.3L200.0,108.5L198.6,106.1L197.4,106.0L199.7,101.5L198.4,100.0L202.3,100.0L202.9,97.1L206.4,98.9L209.0,99.7L214.9,98.8L215.4,97.4L218.2,97.2L221.6,96.1L222.4,96.6L225.7,95.7L227.3,94.1L229.6,93.6L237.1,95.8L238.6,95.0Z M270.3,96.5L272.0,95.4L276.7,94.7L281.8,96.9L284.7,97.2L287.9,99.1L287.4,101.4L289.9,102.6L290.9,105.5L293.4,107.3L292.9,108.3L294.2,109.0L292.3,109.6L288.2,109.3L287.5,108.4L286.0,108.9L286.5,110.2L284.6,112.4L283.4,114.8L281.6,115.6L280.4,112.4L281.1,109.4L280.9,106.3L276.9,102.2L274.6,99.2L272.5,97.1L270.3,96.5Z M281.6,115.6L284.8,116.9L288.0,115.7L291.2,116.9L291.4,118.8L288.0,120.3L285.9,119.6L283.9,128.0L279.8,127.3L274.7,124.8L266.5,126.4L263.0,128.2L252.7,127.8L247.3,126.7L244.6,127.2L242.6,124.4L241.3,123.1L242.9,122.0L241.2,121.1L239.0,122.7L234.9,120.6L234.4,117.7L230.1,116.1L229.3,113.9L225.5,111.1L231.2,109.8L235.4,105.0L238.7,100.3L243.0,98.8L246.0,97.3L250.3,98.1L254.8,98.1L258.1,99.8L260.5,98.8L265.6,98.1L267.4,96.5L270.3,96.5L272.5,97.1L274.6,99.2L276.9,102.2L280.9,106.3L281.1,109.4L280.4,112.4L281.6,115.6Z M269.5,44.7L270.1,47.8L264.4,50.1L262.8,54.0L255.2,56.7L248.4,56.6L246.7,54.5L243.1,53.7L242.6,51.9L243.3,50.0L240.2,48.9L232.9,47.7L231.4,41.8L239.4,39.6L251.1,40.1L258.0,39.4L259.0,40.8L262.7,41.3L269.5,44.7Z M275.0,31.7L278.4,33.3L279.0,36.7L281.2,40.8L273.7,43.5L269.5,44.7L262.7,41.3L259.0,40.8L258.0,39.4L251.1,40.1L239.4,39.6L231.4,41.8L231.6,36.5L235.1,32.1L241.7,29.7L247.2,35.0L252.8,34.8L254.2,29.4L260.2,28.2L263.2,29.1L269.2,31.7L275.0,31.7Z M279.9,17.7L280.9,18.9L275.9,22.9L278.0,29.5L275.0,31.7L269.2,31.7L263.2,29.1L260.2,28.2L254.2,29.4L255.0,25.3L252.4,26.2L248.0,23.7L247.4,19.7L256.2,17.7L265.0,16.7L272.6,17.9L279.9,17.7Z M182.8,57.7L184.5,61.3L182.5,63.1L185.1,65.6L186.8,69.4L186.2,71.8L189.1,76.3L186.0,77.0L184.1,76.2L182.4,77.5L177.4,78.9L174.8,80.6L169.7,82.1L170.9,84.2L171.6,87.2L175.2,88.9L179.2,91.9L176.7,95.1L174.2,96.0L175.2,100.5L174.5,101.7L172.3,100.3L169.0,100.1L164.0,101.3L157.8,101.0L156.8,102.9L153.3,100.9L151.2,101.3L143.7,99.2L142.2,100.7L136.3,100.7L137.2,95.7L140.7,90.9L130.6,89.6L127.3,87.8L127.7,84.7L126.3,83.1L127.1,78.4L125.9,71.0L130.1,71.0L131.9,68.4L133.6,62.0L132.3,59.6L133.7,58.1L139.6,57.8L140.9,59.3L145.6,55.9L144.0,53.2L143.7,49.3L149.0,50.2L153.5,49.1L153.6,51.8L160.7,53.5L160.6,55.9L167.7,54.6L171.6,52.7L179.5,55.5L182.8,57.7Z M242.6,124.4L244.6,127.2L247.3,126.7L252.7,127.8L263.0,128.2L266.5,126.4L274.7,124.8L279.8,127.3L283.9,128.0L280.3,130.9L277.7,136.0L280.0,139.9L274.0,139.0L266.8,141.2L266.7,144.7L260.4,145.4L255.4,142.9L249.8,144.8L244.7,144.6L244.2,140.0L240.7,137.8L241.8,136.8L241.1,135.9L242.2,133.7L244.9,131.5L241.5,128.5L240.9,125.9L242.6,124.4Z M268.0,186.9L267.2,189.0L257.1,189.6L257.1,188.4L248.6,187.0L249.9,184.1L253.7,186.4L259.2,186.0L264.4,186.5L264.2,187.7L268.0,186.9Z M244.7,144.6L249.8,144.8L255.4,142.9L260.4,145.4L266.7,144.7L266.8,141.2L270.2,143.1L268.1,147.4L266.4,148.2L262.1,148.0L258.5,147.4L250.0,149.2L254.9,153.1L251.3,154.3L247.4,154.3L243.7,150.7L242.4,152.2L243.9,156.4L247.5,159.7L244.8,161.2L248.7,164.4L252.2,166.5L252.3,170.4L245.8,168.6L247.9,172.1L243.4,172.9L246.1,179.0L241.4,179.1L235.7,176.1L233.1,170.5L231.8,165.8L229.1,162.6L225.5,158.6L225.1,156.6L228.3,153.2L228.7,151.0L231.0,149.9L231.1,148.1L235.7,147.5L238.4,146.0L242.2,146.1L243.3,144.9L244.7,144.6Z M397.4,173.8L394.1,175.0L391.6,173.2L383.5,172.3L380.4,173.4L372.5,174.5L368.7,174.4L360.7,177.0L354.9,177.0L351.2,175.7L343.5,177.6L341.2,176.3L340.8,180.2L338.9,181.7L337.0,183.2L334.5,180.1L337.1,177.4L332.9,178.0L327.0,176.4L322.2,180.5L311.6,181.2L305.9,177.5L298.4,177.3L296.7,180.2L291.9,181.0L285.1,177.3L277.5,177.4L273.3,170.4L268.2,166.5L271.6,161.1L267.2,157.8L275.0,151.1L285.7,150.8L288.7,145.5L302.0,146.4L310.4,141.8L318.6,139.9L330.2,139.7L342.4,144.7L352.4,147.4L360.6,146.3L366.6,146.9L374.9,143.3L382.3,142.9L389.1,146.4L390.3,148.8L389.6,152.2L394.8,154.0L397.6,156.0L392.8,158.0L394.9,166.0L393.6,168.2L397.4,173.8Z M266.8,141.2L274.0,139.0L280.0,139.9L280.8,142.6L286.9,144.9L285.6,146.6L277.3,147.0L274.3,149.2L268.5,152.9L266.3,149.7L266.4,148.2L268.1,147.4L270.2,143.1L266.8,141.2Z M231.1,148.1L231.0,149.9L228.7,151.0L228.3,153.2L225.1,156.6L223.9,156.1L223.7,154.6L219.8,152.2L219.2,148.9L219.8,144.1L220.8,142.0L219.6,140.9L219.1,138.6L222.2,135.2L222.6,136.5L224.5,135.9L226.0,137.8L227.7,138.5L228.1,141.0L227.2,143.4L228.2,146.4L231.1,148.1Z M200.0,108.5L202.2,109.3L207.4,112.3L213.2,113.7L215.8,112.6L217.5,115.3L219.7,117.3L217.0,120.0L213.9,118.4L209.0,118.5L203.0,117.4L199.7,117.5L198.2,119.0L195.7,117.4L194.3,120.3L197.7,123.5L199.2,125.7L202.4,128.3L205.1,129.9L207.7,132.8L213.9,135.5L213.2,136.6L206.6,134.1L202.5,131.5L196.1,129.4L190.2,124.3L191.6,123.8L188.4,120.8L188.3,118.5L183.8,117.4L181.7,120.4L179.6,118.0L179.8,115.6L180.0,115.5L184.9,115.7L186.2,114.6L188.5,115.7L191.3,115.8L191.3,113.9L193.7,113.2L194.4,110.3L200.0,108.5Z M151.2,101.3L151.4,102.6L150.4,104.3L153.5,105.6L157.1,105.7L156.5,108.6L153.5,109.8L148.3,108.9L146.8,111.7L143.4,112.0L142.2,110.9L138.3,113.2L134.9,113.6L131.9,112.1L129.5,109.0L126.2,110.1L126.3,106.9L131.4,103.0L131.2,101.2L134.3,101.9L136.3,100.7L142.2,100.7L143.7,99.2L151.2,101.3Z M126.3,83.1L127.7,84.7L127.3,87.8L125.3,87.9L123.7,87.3L124.5,83.4L126.3,83.1Z M127.1,78.4L126.3,83.1L124.5,83.4L123.7,87.3L117.6,84.1L114.0,84.6L109.1,81.3L105.9,78.5L102.6,78.4L101.6,76.0L107.2,74.6L112.3,75.1L118.8,73.7L123.2,76.7L127.1,78.4Z M132.3,59.6L133.6,62.0L131.9,68.4L130.1,71.0L125.9,71.0L127.1,78.4L123.2,76.7L118.8,73.7L112.3,75.1L107.2,74.6L110.8,72.7L116.9,62.4L126.5,59.4L132.3,59.6Z M20.8,140.8L23.3,139.1L26.2,138.0L27.9,141.5L32.0,141.5L33.2,140.6L37.3,140.8L39.3,144.3L36.0,146.2L36.0,151.7L34.8,152.7L34.5,156.0L31.5,156.6L34.3,160.8L32.4,165.4L34.8,167.5L33.8,169.4L31.2,172.0L31.8,174.3L29.0,176.1L25.3,175.1L21.7,175.9L22.8,170.4L22.1,166.1L19.0,165.5L17.3,162.8L17.9,158.3L20.7,155.7L21.2,152.9L22.6,148.7L22.5,145.7L21.1,143.2L20.8,140.8Z M31.8,174.3L31.2,172.0L33.8,169.4L34.8,167.5L32.4,165.4L34.3,160.8L31.5,156.6L34.5,156.0L34.8,152.7L36.0,151.7L36.0,146.2L39.3,144.3L37.3,140.8L33.2,140.6L32.0,141.5L27.9,141.5L26.2,138.0L23.3,139.1L20.8,140.8L21.1,135.9L18.2,132.8L28.2,127.8L36.7,129.0L46.1,129.0L53.6,130.2L59.4,129.8L70.7,130.0L73.5,132.8L86.4,135.9L88.9,134.4L96.8,137.6L104.9,136.7L105.3,140.8L98.6,145.4L89.7,146.9L89.0,149.3L84.7,153.1L82.0,158.8L84.8,162.8L80.7,166.0L79.2,170.5L73.9,171.9L69.0,177.3L60.1,177.4L53.4,177.3L49.0,179.7L46.4,182.4L42.9,181.8L40.3,179.4L38.4,175.4L31.8,174.3Z M40.6,56.9L41.8,61.9L36.5,68.2L24.1,72.3L14.2,71.3L19.8,63.9L16.2,56.8L25.7,51.3L31.0,48.1L32.4,51.8L31.0,55.6L35.3,55.5L40.6,56.9Z M656.5,381.3L655.5,388.6L652.5,390.6L646.4,392.2L643.1,386.7L641.9,376.6L645.0,365.2L649.9,369.1L653.1,374.1L656.5,381.3Z M850.3,306.6L844.6,304.4L844.4,298.4L847.8,295.3L855.5,293.3L859.5,293.5L861.1,296.1L858.0,299.2L856.4,303.3L850.3,306.6Z M645.8,137.6L645.3,133.6L650.1,131.7L643.8,119.6L657.6,116.8L661.2,115.2L666.3,102.7L680.2,105.0L684.0,101.8L684.4,94.8L690.2,94.2L695.5,89.5L698.3,88.9L700.1,93.8L706.0,97.5L716.0,100.1L720.8,105.8L718.1,114.0L720.6,117.0L728.9,118.2L738.4,119.2L746.8,123.5L751.1,124.3L754.3,130.8L758.4,134.9L766.2,134.8L780.6,136.3L789.9,135.4L796.8,136.4L807.2,140.6L815.7,140.6L818.8,142.8L826.9,139.1L838.2,136.6L848.7,136.4L856.9,133.9L861.9,130.2L866.8,127.8L865.7,125.5L863.4,122.8L867.1,118.3L871.1,118.9L878.2,120.3L885.2,116.6L895.9,113.9L901.0,109.3L906.0,107.3L916.1,106.4L921.6,107.2L922.4,104.7L916.1,99.8L910.4,97.5L905.1,100.1L898.2,99.0L894.2,99.9L892.4,97.1L897.3,90.1L900.8,84.8L909.2,87.4L919.0,83.0L919.0,79.9L925.3,72.5L929.2,70.3L929.1,66.4L925.2,64.7L931.0,61.2L939.7,60.0L949.0,59.8L959.5,61.9L965.6,64.5L970.0,71.5L972.6,74.5L975.0,78.8L977.6,85.7L989.8,87.9L998.1,92.9L1000.9,99.5L1011.5,99.5L1017.6,96.7L1029.2,94.7L1025.5,101.0L1022.8,103.5L1020.4,111.2L1015.7,118.0L1007.2,116.8L1001.2,119.2L1003.0,125.2L1002.0,133.5L998.4,133.7L998.5,137.2L994.0,133.1L991.2,137.0L980.4,140.0L981.5,143.7L975.4,143.5L972.1,141.3L967.3,146.2L959.6,150.0L953.9,154.5L944.1,156.5L938.9,159.8L931.4,161.7L935.1,158.5L933.6,155.7L939.2,151.0L935.5,147.4L929.4,149.8L921.5,154.7L917.2,159.2L910.3,159.6L906.7,162.8L910.4,167.6L916.1,168.7L916.4,171.9L921.9,173.9L929.8,168.9L936.0,171.6L940.5,171.8L941.6,175.5L931.7,177.4L928.5,181.2L921.7,184.7L918.1,189.6L925.6,193.5L928.3,200.4L932.6,206.8L937.4,212.2L937.2,217.4L932.8,219.3L934.5,223.0L938.6,225.2L937.6,230.9L935.8,236.4L931.9,237.1L926.8,244.6L921.1,253.8L914.6,262.2L905.0,268.6L895.2,274.5L887.3,275.3L883.1,278.4L880.6,276.2L876.7,279.6L866.9,283.1L859.5,284.2L857.1,291.6L853.2,292.0L851.4,286.9L853.1,284.2L843.7,282.0L840.4,283.1L833.3,281.3L830.0,278.5L831.1,274.4L824.7,273.2L821.3,270.5L815.3,274.3L808.5,275.1L802.9,275.0L799.2,276.7L795.6,277.8L796.6,285.8L792.9,285.6L792.3,283.9L792.1,281.1L786.9,283.1L783.9,281.8L778.7,279.2L780.7,273.4L776.3,272.0L774.6,265.6L767.2,266.7L768.1,258.4L774.7,252.6L775.0,246.8L774.8,241.4L771.7,239.8L769.4,235.6L765.3,236.2L757.7,235.1L760.1,232.2L756.8,227.8L751.8,230.8L746.0,229.1L737.9,233.5L731.5,238.7L725.9,239.6L722.8,237.7L719.1,237.5L714.1,235.9L710.3,237.7L705.7,242.9L705.1,237.4L700.8,238.9L692.7,238.2L684.8,236.6L679.1,233.5L673.6,232.1L671.3,228.8L667.4,227.8L660.3,223.2L654.7,221.0L651.8,222.7L642.0,217.8L635.2,213.4L633.2,205.7L638.2,206.6L638.5,203.0L635.7,199.5L636.4,193.7L628.9,185.5L617.3,182.7L615.3,177.3L610.1,174.1L608.9,172.1L607.8,168.1L608.1,165.3L603.8,163.8L601.5,164.5L599.7,158.0L601.7,156.4L600.8,154.7L607.4,151.4L612.3,150.1L619.7,151.0L622.3,146.5L631.3,145.7L633.8,142.9L644.8,139.1L645.8,137.6Z M936.4,263.2L932.2,274.5L929.2,280.2L925.5,274.3L924.7,269.1L928.9,262.2L934.5,256.9L937.7,259.0L936.4,263.2Z M157.1,105.7L161.3,106.7L162.2,105.4L169.1,104.2L170.6,106.6L180.6,108.4L179.9,111.9L181.6,114.9L176.0,113.8L170.3,116.3L170.7,119.8L169.8,121.8L172.1,125.4L178.7,128.9L182.2,134.7L190.0,140.3L195.5,140.3L197.2,141.8L195.2,143.2L201.5,145.7L206.6,147.9L212.6,151.5L213.4,152.8L212.1,155.3L208.2,152.1L202.1,150.9L199.1,155.4L204.2,158.0L203.4,161.7L200.4,162.1L196.7,168.1L193.8,168.6L193.8,166.5L195.2,162.7L196.8,161.2L194.0,157.2L191.9,153.7L189.0,152.8L186.9,149.8L182.4,148.5L179.4,145.7L174.2,145.2L168.7,142.1L162.3,137.5L157.6,133.5L155.4,126.6L151.9,125.7L146.2,123.4L143.0,124.4L139.0,127.6L136.0,128.1L136.8,125.1L133.1,124.2L131.2,118.8L133.7,116.7L131.6,114.0L131.9,112.1L134.9,113.6L138.3,113.2L142.2,110.9L143.4,112.0L146.8,111.7L148.3,108.9L153.5,109.8L156.5,108.6L157.1,105.7Z M187.3,167.0L192.6,166.4L190.1,171.9L191.2,174.1L189.7,177.7L184.3,175.0L180.8,174.3L171.0,170.7L172.0,167.1L180.2,167.8L187.3,167.0Z M145.0,147.7L148.5,145.5L152.7,150.5L151.7,159.8L148.5,159.3L145.6,161.7L143.0,159.8L142.7,151.4L141.1,147.3L145.0,147.7Z M153.5,49.1L149.0,50.2L143.7,49.3L140.8,45.4L140.6,38.2L141.8,36.3L143.8,34.2L150.0,33.8L152.4,31.9L158.1,29.9L157.8,33.5L155.8,35.8L156.6,37.7L160.4,38.8L158.7,41.4L156.6,40.7L151.5,45.7L153.5,49.1Z M170.6,41.2L172.8,44.7L168.6,50.4L161.3,46.4L160.3,43.5L170.6,41.2Z M40.6,56.9L35.3,55.5L31.0,55.6L32.4,51.8L31.0,48.1L36.9,47.8L44.4,52.1L40.6,56.9Z M62.3,60.2L62.4,60.2L63.4,56.1L58.7,51.8L58.6,51.7L50.1,50.5L48.4,48.6L51.0,45.4L48.7,43.5L44.9,46.8L44.5,40.1L41.0,36.5L43.5,29.3L48.9,23.6L54.5,24.1L63.0,23.6L55.5,31.1L62.6,30.2L70.3,30.2L68.5,35.9L62.2,42.2L69.4,42.6L70.0,43.4L76.2,51.6L81.0,52.7L85.3,60.7L87.3,63.5L95.8,64.8L94.9,69.3L91.4,71.4L94.1,75.0L87.9,78.6L78.5,78.6L66.6,80.5L63.3,79.1L58.7,82.4L52.2,81.6L47.3,84.3L43.6,82.9L53.8,75.5L60.1,74.0L60.0,74.0L49.1,72.8L47.1,70.1L54.4,67.9L50.6,64.1L51.9,59.5L62.3,60.2Z M-17.6,-31.2L-19.2,-26.7L-11.3,-21.9L-20.4,-16.5L-40.6,-11.8L-46.6,-10.5L-55.8,-11.5L-75.3,-13.7L-68.4,-16.8L-83.7,-20.2L-71.3,-21.6L-71.6,-23.7L-86.3,-25.3L-81.6,-29.8L-70.9,-30.9L-60.0,-26.1L-49.4,-29.9L-40.6,-28.0L-29.2,-31.7L-17.6,-31.2Z M408.8,141.0L410.8,141.2L415.6,145.5L418.7,145.9L419.9,144.2L424.1,141.3L427.8,145.0L431.3,150.0L434.6,150.3L436.7,152.2L431.0,152.8L429.8,158.2L428.6,160.7L426.0,162.3L426.2,165.8L424.4,166.1L420.1,162.4L422.5,159.0L420.4,156.9L417.8,157.4L409.5,162.6L409.4,157.8L406.2,156.6L403.3,154.7L405.2,152.5L401.5,150.1L402.9,148.3L400.3,147.1L398.8,145.3L400.5,144.1L405.7,146.1L409.5,146.5L410.5,145.7L407.0,141.9L408.8,141.0Z M407.0,162.8L402.2,161.9L398.7,158.6L397.6,156.0L399.0,155.8L401.1,157.7L404.2,157.7L404.1,158.8L407.0,162.8Z M363.7,130.0L364.5,129.1L370.5,130.3L380.8,131.5L390.3,134.8L391.5,136.1L395.8,135.0L402.3,136.5L404.4,139.4L408.8,141.0L407.0,141.9L410.5,145.7L409.5,146.5L405.7,146.1L400.5,144.1L398.8,145.3L389.1,146.4L382.3,142.9L374.9,143.3L375.9,140.3L374.2,135.5L370.1,132.9L366.2,132.1L363.7,130.0Z M929.8,345.1L926.3,339.7L932.3,340.0L934.7,342.5L932.8,348.6L929.8,345.1Z M942.1,364.1L943.9,362.2L944.6,357.8L948.5,357.4L947.4,362.1L952.5,355.4L951.9,362.0L949.4,364.3L947.2,368.8L945.0,370.8L940.7,366.0L942.1,364.1Z M968.6,375.1L969.3,379.7L969.8,383.7L967.4,390.1L964.8,382.9L961.5,386.5L963.8,391.7L961.8,394.9L953.5,390.9L951.6,385.8L953.7,382.5L949.3,379.2L947.1,382.1L943.8,381.8L938.6,385.7L937.4,383.7L940.2,377.8L944.6,375.8L948.4,373.1L950.9,376.3L956.2,374.4L957.4,371.3L962.3,371.1L961.9,365.7L967.6,369.0L968.1,372.5L968.6,375.1Z M913.5,368.8L904.2,375.4L907.7,370.5L912.7,366.2L916.9,361.4L920.6,354.4L921.8,360.1L917.2,364.0L913.5,368.8Z M940.4,306.4L939.2,309.3L941.6,314.3L939.8,320.2L935.6,322.5L934.5,328.1L936.1,333.7L939.8,334.5L942.9,333.6L951.7,337.5L951.0,341.3L953.3,343.0L952.5,346.2L947.1,342.8L944.5,339.1L942.7,341.7L938.2,337.5L931.9,338.5L928.4,337.0L928.8,334.1L930.9,332.3L928.9,330.7L927.9,333.2L924.5,329.2L923.4,326.2L923.2,319.5L926.0,321.8L926.7,310.8L929.0,304.5L933.2,304.5L937.6,306.5L939.7,304.6L940.4,306.4Z M938.3,354.1L937.2,350.8L941.4,352.9L945.8,352.9L945.7,355.8L942.5,358.8L938.0,360.9L937.8,357.7L938.3,354.1Z M962.5,348.9L964.5,356.7L959.1,354.8L959.2,357.2L960.9,361.5L957.6,363.1L957.3,358.1L955.2,357.8L954.1,353.5L958.2,354.1L958.1,351.4L953.9,346.1L960.6,346.2L962.5,348.9Z M784.6,388.7L785.8,387.5L791.5,390.6L792.1,394.2L796.7,393.3L799.0,390.4L800.6,391.1L804.7,395.3L807.7,400.0L808.1,404.7L807.3,407.9L808.0,410.3L808.5,414.5L811.0,416.4L813.7,422.6L813.6,424.9L808.6,425.4L802.0,420.2L793.7,414.7L792.9,411.1L788.9,406.4L787.9,400.6L785.4,396.8L786.1,391.7L784.6,388.7Z M909.2,405.0L903.1,403.9L895.1,403.9L892.6,411.8L889.9,414.2L886.3,424.0L880.6,425.5L874.0,423.5L870.7,424.1L866.6,427.7L862.1,427.2L857.6,428.6L852.8,424.6L851.6,420.0L856.8,422.4L862.2,421.0L863.6,415.1L866.6,413.8L875.0,412.3L880.0,406.7L883.4,402.3L886.6,405.9L888.1,403.6L891.4,403.8L891.8,399.3L892.2,395.9L897.5,391.0L901.1,385.5L903.9,385.5L907.5,389.0L907.8,392.1L912.4,394.0L918.3,396.1L917.8,398.9L913.1,399.2L914.3,402.7L909.2,405.0Z M892.2,395.9L891.8,399.3L891.4,403.8L888.1,403.6L886.6,405.9L883.4,402.3L886.2,399.7L892.2,395.9Z M180.6,108.4L186.4,109.0L190.0,107.4L196.1,107.2L197.4,106.0L198.6,106.1L200.0,108.5L194.4,110.3L193.7,113.2L191.3,113.9L191.3,115.8L188.5,115.7L186.2,114.6L184.9,115.7L180.0,115.5L181.6,114.9L179.9,111.9L180.6,108.4Z M284.1,-49.5L283.1,-44.6L293.8,-39.9L287.4,-34.6L295.5,-26.6L290.8,-20.6L297.1,-15.4L294.3,-10.9L304.6,-6.1L302.0,-2.5L295.5,1.5L280.5,10.5L267.8,11.0L255.5,13.6L244.1,15.1L240.0,11.3L233.3,9.0L234.8,2.1L231.4,-4.3L234.8,-8.3L241.1,-12.7L257.1,-20.3L261.8,-21.8L261.1,-24.7L251.3,-28.0L249.0,-30.8L248.8,-41.6L237.8,-46.3L228.5,-49.7L232.7,-51.6L240.5,-47.9L249.6,-48.2L257.1,-46.5L263.8,-49.6L267.3,-54.8L278.1,-57.1L287.1,-54.4L284.1,-49.5Z M241.9,90.4L240.0,92.2L238.6,95.0L237.1,95.8L229.6,93.6L227.3,94.1L225.7,95.7L222.4,96.6L221.6,96.1L218.2,97.2L215.4,97.4L214.9,98.8L209.0,99.7L206.4,98.9L202.9,97.1L202.2,94.7L202.7,93.8L203.7,92.3L206.8,92.4L209.2,91.7L209.4,91.0L210.7,90.7L211.2,89.1L212.8,88.8L213.9,87.5L216.0,87.5L216.4,87.9L219.2,87.0L222.8,89.5L226.9,88.0L230.2,88.7L235.3,87.7L241.9,90.4Z M189.1,76.3L192.4,78.5L197.7,79.1L197.2,81.0L201.0,82.5L202.1,80.7L206.9,81.5L207.5,83.7L212.8,84.1L216.0,87.5L213.9,87.5L212.8,88.8L211.2,89.1L210.7,90.7L209.4,91.0L209.2,91.7L206.8,92.4L203.7,92.3L202.7,93.8L199.5,92.5L196.2,92.9L190.8,90.7L188.3,91.2L184.4,94.1L179.2,91.9L175.2,88.9L171.6,87.2L170.9,84.2L169.7,82.1L174.8,80.6L177.4,78.9L182.4,77.5L184.1,76.2L186.0,77.0L189.1,76.3Z M339.0,333.0L338.3,330.2L341.3,320.0L342.0,315.3L344.2,313.2L349.3,312.0L352.9,308.0L356.9,316.1L358.9,322.5L362.7,326.0L372.3,332.6L376.1,336.6L379.9,340.6L382.1,343.0L385.6,345.1L383.5,346.8L380.5,346.2L378.1,343.9L375.2,339.8L372.1,337.6L370.3,335.2L364.2,332.4L359.4,332.3L357.7,330.8L353.6,332.5L349.3,329.3L347.2,334.5L339.0,333.0Z M1077.2,159.7L1070.7,166.8L1070.8,174.0L1068.2,179.6L1069.4,183.1L1065.8,188.0L1056.8,191.3L1044.5,191.8L1034.6,199.7L1029.8,197.1L1029.6,191.8L1017.4,193.4L1009.1,196.7L1000.9,196.8L1008.0,202.0L1003.3,213.8L998.8,216.8L995.4,214.1L997.1,207.8L992.7,205.7L989.9,200.9L996.5,198.8L1000.1,194.4L1007.2,190.8L1012.3,186.0L1026.3,183.9L1033.7,185.3L1041.1,172.9L1045.7,176.2L1056.0,169.2L1060.0,166.5L1064.4,157.9L1063.2,150.1L1066.1,145.6L1073.6,144.4L1077.4,154.1L1077.2,159.7Z M1096.3,126.3L1101.2,123.3L1102.8,131.2L1092.4,133.1L1086.3,140.0L1075.3,135.2L1071.5,142.9L1063.7,143.0L1062.7,136.1L1066.2,130.7L1073.7,130.3L1075.7,120.6L1077.8,115.1L1086.0,122.4L1091.4,124.8L1096.3,126.3Z M1010.6,199.8L1014.5,195.6L1018.5,196.4L1021.3,193.4L1026.5,195.0L1027.4,197.4L1023.4,201.6L1020.6,199.3L1017.0,201.0L1015.1,205.1L1010.5,203.1L1010.6,199.8Z M448.0,301.0L453.5,312.6L455.8,317.4L450.7,319.3L449.3,322.4L449.2,324.8L442.2,327.8L431.0,331.0L424.8,336.0L421.7,336.4L419.6,335.9L415.5,338.9L411.0,340.2L405.1,340.6L403.4,341.0L401.8,342.8L400.0,343.3L398.9,345.1L395.5,344.9L393.2,345.9L388.4,345.5L386.6,341.5L386.8,337.6L385.6,335.6L384.2,330.4L382.2,327.5L383.6,327.2L382.9,324.0L383.8,322.6L383.5,319.6L386.5,317.3L385.8,314.4L387.7,310.9L390.5,312.8L392.4,312.1L400.5,312.0L401.8,312.7L408.6,313.4L411.2,313.0L413.0,315.4L416.3,314.2L421.3,306.8L427.8,303.7L448.0,301.0Z M328.7,228.5L336.5,229.6L339.5,227.5L341.2,224.9L346.5,224.0L347.7,221.6L350.0,220.4L343.0,213.4L357.0,209.9L358.4,208.9L366.8,210.8L377.2,215.7L397.0,229.7L410.0,230.3L416.2,231.0L418.0,234.3L422.9,234.1L425.7,240.2L429.1,241.8L430.3,244.2L435.1,247.2L435.5,250.1L434.8,252.4L435.7,254.7L437.7,256.7L438.6,259.0L439.7,260.7L441.8,262.1L443.7,261.6L445.1,264.3L445.3,265.9L448.0,273.0L469.0,276.5L470.5,275.0L473.7,280.0L469.0,294.0L448.0,301.0L427.8,303.7L421.3,306.8L416.3,314.2L413.0,315.4L411.2,313.0L408.6,313.4L401.8,312.7L400.5,312.0L392.4,312.1L390.5,312.8L387.7,310.9L385.8,314.4L386.5,317.3L383.5,319.6L382.5,316.6L380.4,314.5L379.9,311.7L376.3,309.2L372.5,303.3L370.6,297.6L365.7,292.8L362.6,291.6L358.0,285.0L357.2,280.1L357.5,275.9L353.4,268.2L350.2,265.4L346.4,264.0L344.1,260.0L344.5,258.4L342.5,254.8L340.5,253.2L337.7,248.0L333.5,242.4L329.9,237.6L326.4,237.6L327.5,233.7L327.8,231.3L328.7,228.5Z M313.1,188.0L313.6,188.0L314.6,186.3L319.7,186.4L326.0,184.3L321.3,187.3L321.8,188.6L321.1,188.3L319.7,188.9L318.7,188.7L318.3,189.0L318.2,188.3L317.7,187.9L316.3,187.8L314.4,188.4L313.1,188.0Z M313.1,188.0L314.4,188.4L316.3,187.8L317.7,187.9L318.2,188.3L318.3,189.0L318.7,188.7L319.7,188.9L321.1,188.3L321.8,188.6L322.0,189.2L314.9,192.0L311.4,191.1L309.8,188.3L313.1,188.0Z M68.8,187.8L71.4,192.3L71.9,196.6L74.3,204.0L76.1,205.4L74.8,208.2L65.7,209.3L62.5,211.9L58.5,212.5L58.2,217.7L50.0,220.5L47.3,224.0L41.6,225.9L34.6,226.9L23.3,232.1L23.3,240.4L22.3,240.4L22.4,244.2L18.1,244.4L15.9,246.0L12.7,246.0L10.1,245.1L4.3,245.8L2.0,251.3L-0.2,251.8L-3.5,260.6L-13.2,268.2L-15.5,277.8L-18.4,281.0L-19.3,283.5L-35.0,284.1L-35.1,284.0L-34.8,280.8L-32.1,278.9L-29.8,275.2L-30.3,272.9L-27.9,267.9L-24.0,263.5L-21.6,262.4L-19.8,258.3L-19.6,254.5L-17.1,250.2L-12.4,247.7L-8.0,240.5L-7.9,240.4L-4.3,237.7L2.2,237.0L7.7,232.2L11.2,230.3L17.0,224.5L15.3,215.8L18.0,209.7L18.9,206.0L23.4,201.3L30.4,198.1L35.6,195.2L40.3,188.0L42.5,183.7L47.6,183.7L51.9,186.7L58.5,186.2L65.8,187.7L68.8,187.8Z M342.1,280.0L314.3,280.0L287.1,280.0L259.0,280.0L259.0,254.2L259.0,229.3L256.9,223.7L258.7,219.4L257.6,216.4L260.2,213.0L269.5,212.9L276.2,214.8L283.2,216.8L286.4,217.9L291.8,215.7L294.7,213.7L300.8,213.1L305.8,214.0L307.7,217.5L309.3,215.2L315.0,216.8L320.4,217.2L323.9,215.5L327.8,225.7L328.5,227.5L326.5,230.3L325.0,235.6L323.1,239.2L321.4,240.5L319.1,238.2L316.0,235.1L311.0,225.0L310.2,225.7L313.1,233.1L317.4,240.1L322.7,251.0L325.3,254.8L327.6,258.8L333.8,266.5L332.5,267.7L332.7,272.3L340.8,278.6L342.1,280.0Z M259.0,280.0L259.0,294.0L251.0,294.0L250.9,296.9L222.9,283.5L195.0,270.1L188.0,274.0L183.0,276.6L179.1,272.7L168.0,269.7L164.9,265.3L159.4,262.1L156.1,263.3L153.6,259.4L153.4,256.4L149.2,251.3L152.0,248.4L151.4,244.0L152.3,240.2L151.8,237.0L153.0,231.3L152.6,228.0L150.4,221.8L153.8,220.2L154.4,217.3L153.7,214.4L158.5,211.7L160.6,209.4L164.0,207.4L164.4,202.0L172.6,204.5L175.6,203.8L181.4,205.0L190.7,208.1L194.0,214.4L200.3,215.7L210.1,218.7L217.6,222.1L221.0,220.3L224.4,217.1L222.7,211.7L224.9,208.3L230.0,205.1L234.8,204.1L244.3,205.5L246.7,208.7L249.3,208.7L251.5,209.9L258.4,210.7L260.2,213.0L257.6,216.4L258.7,219.4L256.9,223.7L259.0,229.3L259.0,254.2L259.0,280.0Z M418.5,378.0L398.7,399.0L389.6,399.3L383.4,404.2L378.9,404.4L377.0,406.6L372.2,406.6L369.4,404.2L363.0,407.1L360.9,410.0L356.2,409.5L354.7,408.7L353.1,408.9L350.8,408.8L342.0,402.9L337.1,402.9L334.7,400.6L334.7,396.6L331.1,395.5L326.9,387.8L323.8,386.2L322.5,383.4L319.0,380.0L314.7,379.5L317.1,375.5L320.8,375.3L321.8,373.2L321.7,366.9L323.8,359.6L327.1,357.6L327.8,354.8L330.8,349.4L335.0,346.0L337.9,339.1L339.0,333.0L347.2,334.5L349.3,329.3L353.6,332.5L357.7,330.8L359.4,332.3L364.2,332.4L370.3,335.2L372.1,337.6L375.2,339.8L378.1,343.9L380.5,346.2L378.0,349.3L375.6,352.6L376.2,354.5L376.3,356.6L380.2,356.8L381.9,356.3L383.4,357.5L381.9,360.0L384.5,363.8L387.1,367.2L389.8,369.7L412.6,378.0L418.5,378.0Z M380.5,346.2L383.5,346.8L385.6,345.1L387.2,347.3L387.0,350.2L383.0,351.9L386.0,353.8L383.4,357.5L381.9,356.3L380.2,356.8L376.3,356.6L376.2,354.5L375.6,352.6L378.0,349.3L380.5,346.2Z M426.6,354.1L426.6,354.2L426.6,357.1L426.6,364.2L426.6,367.8L423.4,372.1L418.5,378.0L412.6,378.0L389.8,369.7L387.1,367.2L384.5,363.8L381.9,360.0L383.4,357.5L386.0,353.8L388.3,355.1L389.7,358.0L392.8,360.9L396.3,360.9L402.9,359.1L410.5,358.3L416.7,356.1L420.2,355.6L422.7,354.4L426.6,354.1Z M321.3,440.7L307.1,441.2L299.4,441.1L296.9,441.9L292.8,444.1L291.1,443.4L291.1,438.1L292.7,435.4L293.1,429.8L294.6,426.6L297.3,422.9L300.0,421.1L302.2,418.6L299.4,417.6L299.8,409.4L302.7,407.5L307.2,409.1L312.8,407.5L317.7,407.5L322.0,404.3L325.4,409.1L326.2,412.6L329.3,420.7L326.7,425.8L323.3,430.4L321.3,433.2L321.3,440.7Z M296.9,441.9L299.7,445.9L299.3,450.0L297.3,450.9L293.6,450.4L291.4,454.4L287.2,453.9L287.8,450.0L288.8,449.5L289.0,445.3L291.1,443.4L292.8,444.1L296.9,441.9Z M213.9,135.5L207.7,132.8L205.1,129.9L202.4,128.3L199.2,125.7L197.7,123.5L194.3,120.3L195.7,117.4L198.2,119.0L199.7,117.5L203.0,117.4L209.0,118.5L213.9,118.4L217.0,120.0L219.6,120.0L217.8,123.0L221.2,125.7L220.2,129.0L218.5,129.3L217.2,130.0L214.9,131.6L213.9,135.5Z M240.7,137.8L244.2,140.0L244.7,144.6L243.3,144.9L242.2,146.1L238.4,146.0L235.7,147.5L231.1,148.1L228.2,146.4L227.2,143.4L228.1,141.0L229.0,141.1L229.3,139.6L233.5,138.6L235.0,138.3L237.4,137.9L240.7,137.8Z M215.8,112.6L221.2,110.8L225.5,111.1L229.3,113.9L230.1,116.1L234.4,117.7L234.9,120.6L239.0,122.7L241.2,121.1L242.9,122.0L241.3,123.1L242.6,124.4L240.9,125.9L241.5,128.5L244.9,131.5L242.2,133.7L241.1,135.9L241.8,136.8L240.7,137.8L237.4,137.9L235.0,138.3L234.8,137.8L235.6,136.9L236.4,135.2L235.4,135.3L234.1,134.0L232.9,133.6L232.0,132.5L230.7,132.1L229.7,131.1L228.4,131.5L227.5,133.8L225.8,134.3L226.4,133.7L223.7,132.3L221.4,131.5L220.4,130.5L218.5,129.3L220.2,129.0L221.2,125.7L217.8,123.0L219.6,120.0L217.0,120.0L219.7,117.3L217.5,115.3L215.8,112.6Z M224.5,135.9L222.6,136.5L222.2,135.2L219.1,138.6L219.6,140.9L218.1,140.3L216.2,138.0L213.2,136.6L213.9,135.5L214.9,131.6L217.2,130.0L218.5,129.3L220.4,130.5L221.4,131.5L223.7,132.3L226.4,133.7L225.8,134.3L224.5,135.9Z M228.1,141.0L227.7,138.5L226.0,137.8L224.5,135.9L225.8,134.3L227.5,133.8L228.4,131.5L229.7,131.1L230.7,132.1L232.0,132.5L232.9,133.6L234.1,134.0L235.4,135.3L236.4,135.2L235.6,136.9L234.8,137.8L235.0,138.3L233.5,138.6L229.3,139.6L229.0,141.1L228.1,141.0Z M299.8,409.4L293.7,404.8L292.0,401.8L288.1,403.3L284.9,402.8L283.0,404.0L279.9,403.1L275.6,397.4L274.5,395.1L269.3,392.4L267.5,388.2L264.6,385.1L259.9,381.5L259.8,379.2L256.0,376.4L251.2,373.7L253.4,372.9L255.8,371.6L257.6,365.3L259.5,362.1L264.5,361.1L265.7,363.0L269.3,367.1L271.3,367.7L273.8,366.5L278.8,366.8L279.8,368.2L286.8,368.2L287.0,366.8L290.6,365.4L291.3,363.4L294.0,362.0L299.9,366.0L303.5,365.3L307.0,360.3L310.8,356.4L310.2,352.2L308.5,350.2L312.7,349.8L313.2,348.3L316.4,348.7L315.6,353.9L316.4,359.0L320.1,361.7L320.9,364.1L320.8,367.6L321.7,367.8L321.8,373.2L320.8,375.3L317.1,375.5L314.7,379.5L319.0,380.0L322.5,383.4L323.8,386.2L326.9,387.8L331.1,395.5L326.3,400.1L322.0,404.3L317.7,407.5L312.8,407.5L307.2,409.1L302.7,407.5L299.8,409.4Z"/></g><g class="geomap_arcs"><path class="geomap_arc" d="M568.7,144.8 Q458.0,50.5 347.3,43.7"/><path class="geomap_arc" d="M568.7,144.8 Q422.8,45.9 276.9,56.7"/><path class="geomap_arc" d="M568.7,144.8 Q595.5,128.1 622.2,131.3"/><path class="geomap_arc" d="M568.7,144.8 Q500.9,123.5 433.1,151.1"/><path class="geomap_arc" d="M568.7,144.8 Q373.2,33.8 177.8,66.4"/><path class="geomap_arc" d="M568.7,144.8 Q313.4,56.0 58.1,151.1"/><path class="geomap_arc" d="M568.7,144.8 Q580.6,185.0 592.5,271.5"/><path class="geomap_arc" d="M568.7,144.8 Q751.5,113.1 934.3,215.4"/><path class="geomap_arc" d="M568.7,144.8 Q770.8,85.0 972.9,171.0"/></g><g class="geomap_pins"><g class="geomap_pin geomap_pin--hub"><circle class="geomap_halo" cx="568.7" cy="144.8" r="16"/><circle class="geomap_dot" cx="568.7" cy="144.8" r="5.6"/><text class="geomap_label" x="583.7" y="149.8" text-anchor="start">Ташкент</text></g><g class="geomap_pin geomap_pin--office"><circle class="geomap_halo" cx="347.3" cy="43.7" r="12"/><circle class="geomap_dot" cx="347.3" cy="43.7" r="4.4"/><text class="geomap_label" x="360.3" y="48.7" text-anchor="start">Москва</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="276.9" cy="56.7" r="9"/><circle class="geomap_dot" cx="276.9" cy="56.7" r="3.4"/><text class="geomap_label" x="276.9" y="44.7" text-anchor="middle">Минск</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="622.2" cy="131.3" r="9"/><circle class="geomap_dot" cx="622.2" cy="131.3" r="3.4"/><text class="geomap_label" x="633.2" y="125.3" text-anchor="start">Алматы</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="433.1" cy="151.1" r="9"/><circle class="geomap_dot" cx="433.1" cy="151.1" r="3.4"/><text class="geomap_label" x="433.1" y="169.1" text-anchor="middle">Баку</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="177.8" cy="66.4" r="9"/><circle class="geomap_dot" cx="177.8" cy="66.4" r="3.4"/><text class="geomap_label" x="177.8" y="54.4" text-anchor="middle">Берлин</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="58.1" cy="151.1" r="9"/><circle class="geomap_dot" cx="58.1" cy="151.1" r="3.4"/><text class="geomap_label" x="69.1" y="156.1" text-anchor="start">Мадрид</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="592.5" cy="271.5" r="9"/><circle class="geomap_dot" cx="592.5" cy="271.5" r="3.4"/><text class="geomap_label" x="592.5" y="289.5" text-anchor="middle">Индия</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="934.3" cy="215.4" r="9"/><circle class="geomap_dot" cx="934.3" cy="215.4" r="3.4"/><text class="geomap_label" x="934.3" y="233.4" text-anchor="middle">Шанхай</text></g><g class="geomap_pin geomap_pin--point"><circle class="geomap_halo" cx="972.9" cy="171.0" r="9"/><circle class="geomap_dot" cx="972.9" cy="171.0" r="3.4"/><text class="geomap_label" x="961.9" y="165.0" text-anchor="end">Сеул</text></g></g></svg></div>
+            </div>
+        </section>
+
+        <section class="sec guar_sec" id="guarantees">
+            <div class="guar_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Вы&nbsp;можете нам</span>
+                        <span class="xhead_bold is_ink">довериться</span>
+                    </h2>
+                    <p class="lede" style="margin-top:32px">Спокойны за&nbsp;качество и&nbsp;сроки застройки&nbsp;— всё закреплено в&nbsp;договоре.</p>
+                </div>
+                <div class="guar_grid">
+                    <div class="guar_card reveal">
+                        <div class="guar_card_ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+                        <h3 class="guar_card_title">Сроки зафиксированы в&nbsp;договоре</h3>
+                        <p class="guar_card_text">Дата сдачи прописывается до&nbsp;запуска производства. Вы точно знаете, когда стенд будет готов.</p>
+                    </div>
+                    <div class="guar_card reveal">
+                        <div class="guar_card_ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 4h16v12H4z"/><path d="M4 20h16M9 8l2 2 4-4"/></svg></div>
+                        <h3 class="guar_card_title">Рендер прикреплён к&nbsp;договору</h3>
+                        <p class="guar_card_text">Утверждённая 3D-визуализация&nbsp;— часть договора. Без расхождений между ожиданием и&nbsp;реальностью.</p>
+                    </div>
+                    <div class="guar_card reveal">
+                        <div class="guar_card_ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 3l8 3v5c0 5-3.5 8-8 10-4.5-2-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+                        <h3 class="guar_card_title">100% замена брака</h3>
+                        <p class="guar_card_text">Если что-то повреждено или не&nbsp;соответствует качеству&nbsp;— меняем за&nbsp;свой счёт. Без выяснений и&nbsp;согласований.</p>
+                    </div>
+                    <div class="guar_card reveal">
+                        <div class="guar_card_ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg></div>
+                        <h3 class="guar_card_title">Полное оснащение стенда</h3>
+                        <p class="guar_card_text">Мебель, ресепшн, кофемашина, кулер, холодильник входят в&nbsp;комплектацию. Стенд сдаётся готовым к&nbsp;работе.</p>
+                    </div>
+                    <div class="guar_card reveal">
+                        <div class="guar_card_ic"><svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M4 3h16v18H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></div>
+                        <h3 class="guar_card_title">Смета детализирована по&nbsp;позициям</h3>
+                        <p class="guar_card_text">Конструкции, материалы, монтаж, логистика расписаны отдельной строкой. Сумма после подписания не&nbsp;меняется.</p>
+                    </div>
+                    <div class="guar_card reveal" style="display:flex;flex-direction:column;justify-content:center;background:var(--blue);border-color:var(--blue)">
+                        <h3 class="guar_card_title" style="color:#fff">Разберём вашу задачу за&nbsp;48&nbsp;часов</h3>
+                        <p class="guar_card_text" style="color:rgba(255,255,255,0.8);margin-bottom:22px">3D-визуализация, детализированная смета и&nbsp;консультация по&nbsp;срокам&nbsp;— бесплатно.</p>
+                        <a class="btn btn_light" href="#contacts" style="align-self:flex-start">Получить расчёт →</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec process_sec" id="process">
+            <div class="process_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">От&nbsp;заявки до&nbsp;сдачи&nbsp;—</span>
+                        <span class="xhead_bold">прозрачный&nbsp;процесс</span>
+                    </h2>
+                </div>
+                <div class="steps_tabs reveal">
+                    <div class="steps_nav" role="tablist" aria-label="Этапы работы">
+                        <button class="steps_tab is_active" type="button" role="tab" aria-selected="true" data-step="1">
+                            <span class="steps_tab_num">1</span>
+                            <span class="steps_tab_label">Бриф и расчёт</span>
+                        </button>
+                        <button class="steps_tab" type="button" role="tab" aria-selected="false" data-step="2">
+                            <span class="steps_tab_num">2</span>
+                            <span class="steps_tab_label">3D-визуализация</span>
+                        </button>
+                        <button class="steps_tab" type="button" role="tab" aria-selected="false" data-step="3">
+                            <span class="steps_tab_num">3</span>
+                            <span class="steps_tab_label">Договор</span>
+                        </button>
+                        <button class="steps_tab" type="button" role="tab" aria-selected="false" data-step="4">
+                            <span class="steps_tab_num">4</span>
+                            <span class="steps_tab_label">Производство</span>
+                        </button>
+                        <button class="steps_tab" type="button" role="tab" aria-selected="false" data-step="5">
+                            <span class="steps_tab_num">5</span>
+                            <span class="steps_tab_label">Монтаж</span>
+                        </button>
+                        <button class="steps_tab" type="button" role="tab" aria-selected="false" data-step="6">
+                            <span class="steps_tab_num">6</span>
+                            <span class="steps_tab_label">Сдача и сервис</span>
+                        </button>
+                    </div>
+                    <div class="steps_panels">
+                        <div class="steps_panel is_active" role="tabpanel" data-step="1">
+                            <span class="steps_panel_dur">День 1</span>
+                            <h3 class="steps_panel_title">Бриф и расчёт</h3>
+                            <p class="steps_panel_text">Выясняем задачи, бюджет, сроки. Даём предварительную смету.</p>
+                        </div>
+                        <div class="steps_panel" role="tabpanel" data-step="2">
+                            <span class="steps_panel_dur">1–3 дня</span>
+                            <h3 class="steps_panel_title">3D-визуализация</h3>
+                            <p class="steps_panel_text">Вы видите будущий стенд до&nbsp;старта производства. Корректируем до&nbsp;согласования.</p>
+                        </div>
+                        <div class="steps_panel" role="tabpanel" data-step="3">
+                            <span class="steps_panel_dur">Согласование</span>
+                            <h3 class="steps_panel_title">Договор</h3>
+                            <p class="steps_panel_text">Фиксируем финальную смету. Берём на&nbsp;себя согласование с&nbsp;площадкой.</p>
+                        </div>
+                        <div class="steps_panel" role="tabpanel" data-step="4">
+                            <span class="steps_panel_dur">1–2 недели</span>
+                            <h3 class="steps_panel_title">Производство</h3>
+                            <p class="steps_panel_text">Изготавливаем конструкции в&nbsp;своём цеху. Вы получаете фотоотчёты.</p>
+                        </div>
+                        <div class="steps_panel" role="tabpanel" data-step="5">
+                            <span class="steps_panel_dur">2–3 дня</span>
+                            <h3 class="steps_panel_title">Монтаж</h3>
+                            <p class="steps_panel_text">Собираем на&nbsp;площадке, работаем в&nbsp;ночные смены при&nbsp;необходимости.</p>
+                        </div>
+                        <div class="steps_panel" role="tabpanel" data-step="6">
+                            <span class="steps_panel_dur">Сервис</span>
+                            <h3 class="steps_panel_title">Сдача и сервис</h3>
+                            <p class="steps_panel_text">Клининг, кофемашины, дежурный персонал. Вы занимаетесь бизнесом&nbsp;— мы стендом.</p>
+                        </div>
+                        <!--
+                            ФОН В ТЕЛЕ ТАБА: под каждый этап можно подобрать своё фоновое изображение.
+                            По правилам проекта картинка подключается через <img>, а не background-image,
+                            чтобы её можно было менять из админки (ACF). В нужный .steps_panel первым элементом:
+                                <img class="steps_panel_bg" src="…" alt="">
+                            CSS-хук (панель уже position: relative):
+                                .steps_panel_bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; opacity: .14; }
+                                .steps_panel > :not(.steps_panel_bg) { position: relative; z-index: 1; }
+                            При ярком фото добавить затемняющий оверлей через .steps_panel::before (z-index: 0).
+                        -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec letters_sec">
+            <div class="letters_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Официальные</span>
+                        <span class="xhead_bold is_ink">благодарности</span>
+                    </h2>
+                </div>
+                <div class="letters_slider reveal">
+                    <div class="letters_stage">
+                        <div class="letters_left">
+                        <div class="letters_thumbs" id="letters_thumbs">
+                            <a class="letter_thumb is_active" href="img1/letter_1.webp" target="_blank" rel="noopener" data-i="0">
+                                <img src="img1/letter_1.webp" alt="Благодарственное письмо ПКП «ТЕХЭНЕРГОПРОМ»" loading="lazy">
+                            </a>
+                            <a class="letter_thumb" href="img1/letter_2.webp" target="_blank" rel="noopener" data-i="1">
+                                <img src="img1/letter_2.webp" alt="Благодарственное письмо AVANTAGE" loading="lazy">
+                            </a>
+                            <a class="letter_thumb" href="img1/letter_3.webp" target="_blank" rel="noopener" data-i="2">
+                                <img src="img1/letter_3.webp" alt="Рекомендательное письмо INORA IMPEX" loading="lazy">
+                            </a>
+                        </div>
+                        <div class="letters_nav">
+                            <button class="roulette_arrow" type="button" data-letter="prev" aria-label="Предыдущее письмо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg></button>
+                            <div class="letters_dots" id="letters_dots"></div>
+                            <button class="roulette_arrow" type="button" data-letter="next" aria-label="Следующее письмо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+                        </div>
+                        </div>
+                        <div class="letters_detail" id="letters_detail">
+                            <div class="letter_content is_active" data-i="0">
+                                <h3 class="letter_company">ПКП «ТЕХЭНЕРГОПРОМ»</h3>
+                                <div class="letter_body">
+                                    <p>Выражаем искреннюю благодарность коллективу SAYS за&nbsp;профессиональный подход в&nbsp;подготовке дизайна и&nbsp;застройке стенда на&nbsp;выставке UzMetalMashExpo&nbsp;2021. Наш стенд был одним из&nbsp;самых интересных на&nbsp;выставке&nbsp;— яркий, удобный для работы и&nbsp;деловых встреч.</p>
+                                </div>
+                                <div class="letter_sign">
+                                    <div><div class="letter_name">Савушкин В.В.</div><div class="letter_role">Директор</div></div>
+                                    <span class="letter_date">01.07.2021</span>
+                                </div>
+                            </div>
+                            <div class="letter_content" data-i="1">
+                                <h3 class="letter_company">AVANTAGE Event Agency</h3>
+                                <div class="letter_body">
+                                    <p>За&nbsp;период нашей совместной работы SAYS проявил себя надёжным и&nbsp;компетентным партнёром. Высокая оперативность и&nbsp;своевременное выполнение обязательств соответствуют нашим требованиям. С&nbsp;уверенностью рекомендуем SAYS как надёжного партнёра.</p>
+                                </div>
+                                <div class="letter_sign">
+                                    <div><div class="letter_name">Улугбек Акбаров</div><div class="letter_role">Директор ООО «AVANTAGE»</div></div>
+                                    <span class="letter_date">01.03.2021</span>
+                                </div>
+                            </div>
+                            <div class="letter_content" data-i="2">
+                                <h3 class="letter_company">INORA IMPEX</h3>
+                                <div class="letter_body">
+                                    <p>Более 10&nbsp;лет на&nbsp;рынке Узбекистана, не&nbsp;раз участвовали в&nbsp;специализированных выставках. С&nbsp;SAYS организаторы не&nbsp;раз награждали нас призовыми местами за&nbsp;стенды. Рекомендуем SAYS как надёжного партнёра в&nbsp;изготовлении и&nbsp;монтаже выставочных конструкций любой сложности.</p>
+                                </div>
+                                <div class="letter_sign">
+                                    <div><div class="letter_name">Акрамходжаев Е.А.</div><div class="letter_role">Директор ООО «INORA IMPEX»</div></div>
+                                    <span class="letter_date">26.02.2021</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec faq_sec" id="faq">
+            <div class="faq_sec_inner">
+                <div class="sec_head reveal">
+                    <h2 class="xhead">
+                        <span class="xhead_thin">Частые</span>
+                        <span class="xhead_bold is_ink">вопросы</span>
+                    </h2>
+                </div>
+                <div class="faq_list">
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">За какой срок вы строите стенд?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Стандартно 2–4&nbsp;недели от&nbsp;согласования проекта. При&nbsp;горящих сроках поднимали 300&nbsp;м² за&nbsp;6&nbsp;дней&nbsp;— за&nbsp;счёт собственного производства и&nbsp;своих бригад. Точную дату сдачи фиксируем в&nbsp;договоре.</div>
+                    </details>
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">Сколько стоит застройка стенда?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Стоимость зависит от&nbsp;площади, конструкций и&nbsp;оснащения. После брифа в&nbsp;течение 48&nbsp;часов бесплатно готовим 3D-проект и&nbsp;детализированную смету по&nbsp;позициям&nbsp;— вы&nbsp;сразу видите, за&nbsp;что платите.</div>
+                    </details>
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">Можно взять стенд и&nbsp;оборудование в&nbsp;аренду?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Да. Сдаём готовые стенды, мебель, технику, LED-экраны и&nbsp;фермы&nbsp;— 1000+&nbsp;единиц на&nbsp;складе. Собираем комплект под вашу задачу, цены «от».</div>
+                    </details>
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">Берёте на&nbsp;себя аккредитацию и&nbsp;согласование с&nbsp;площадкой?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Да. Оформление, аккредитацию и&nbsp;согласование проекта с&nbsp;площадкой (Узэкспоцентр и&nbsp;другие) берём на&nbsp;себя&nbsp;— вам не&nbsp;нужно разбираться с&nbsp;регламентами.</div>
+                    </details>
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">Работаете в&nbsp;других странах?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Да. Офисы в&nbsp;Узбекистане и&nbsp;России, строили стенды в&nbsp;10&nbsp;странах. Берём на&nbsp;себя логистику, таможню и&nbsp;монтаж на&nbsp;месте.</div>
+                    </details>
+                    <details class="faq_item reveal">
+                        <summary class="faq_q">Что входит в&nbsp;стоимость стенда?<svg class="faq_chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1l5 5 5-5"/></svg></summary>
+                        <div class="faq_a">Проектирование, производство, монтаж и&nbsp;демонтаж, оснащение (мебель, ресепшн, техника), а&nbsp;также вывоз после выставки. Стенд сдаётся готовым к&nbsp;работе.</div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="sec contact_sec" id="contacts">
+            <div class="contact_sec_inner">
+                <div class="contact_grid">
+                    <div class="contact_left reveal">
+                        <h2 class="xhead">
+                            <span class="xhead_thin">Свяжитесь</span>
+                            <span class="xhead_bold">с&nbsp;нами</span>
+                        </h2>
+                        <p class="contact_subhead">3D-визуализация и&nbsp;смета</p>
+                        <span class="time_badge"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2"/><path d="M9 2h6M12 5V2"/></svg>за&nbsp;48&nbsp;часов</span>
+                        <p class="contact_lede">Оставьте заявку&nbsp;— ответим и&nbsp;предложим оптимальное решение под&nbsp;ваш проект. Бесплатно.</p>
+                        <div class="contact_direct">
+                            <a class="contact_phone" href="tel:+998917851632">+998 91 785 16 32</a>
+                            <div class="contact_socials">
+                                <a class="contact_social" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+                                <a class="contact_social" href="https://wa.me/998917851632" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.17c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.15-.19-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.03.89 2.18.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.68-.17 1.36z"/></svg></a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Прототип формы. На WP заменить на шорткод CF7 с той же структурой классов. -->
+                    <form class="contact_form reveal" action="#" method="post" enctype="multipart/form-data">
+                        <div class="contact_form_head">
+                            <div class="contact_form_title">Рассчитать стоимость стенда</div>
+                            <div class="contact_form_sub">Ответим в рабочее время</div>
+                        </div>
+
+                        <label class="form_field">
+                            <span class="form_label">Как к вам обращаться <span class="req">*</span></span>
+                            <input type="text" name="name" placeholder="Имя" required>
+                        </label>
+
+                        <label class="form_field">
+                            <span class="form_label">Телефон или мессенджер <span class="req">*</span></span>
+                            <input type="tel" name="phone" placeholder="+998 (__) ___-__-__" required>
+                        </label>
+
+                        <label class="form_field">
+                            <span class="form_label">Коротко о задаче</span>
+                            <textarea name="message" rows="2" placeholder="Выставка, площадь стенда, сроки"></textarea>
+                        </label>
+
+                        <label class="form_file">
+                            <span class="form_file_btn">
+                                <svg viewBox="0 0 24 24" stroke-width="1.8"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>
+                                <span class="form_file_label">Загрузить дизайн стенда</span>
+                                <span class="form_file_name" id="form_file_name"></span>
+                            </span>
+                            <input type="file" name="design" accept="image/*,.pdf,.zip">
+                        </label>
+
+                        <div class="form_actions">
+                            <input type="submit" value="Получить расчёт →" class="form_submit">
+                            <p class="form_note">Нажимая «Получить расчёт», вы соглашаетесь на&nbsp;обработку персональных данных.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site_footer">
+        <div class="footer_top">
+            <div class="footer_top_inner">
+                <div class="footer_brand">
+                    <img class="footer_logo" src="img1/sayslogo3.png" alt="SAYS" width="112" height="30">
+                    <p class="footer_tag">Проектирование и застройка выставочных стендов «под ключ». Собственное производство в&nbsp;Ташкенте.</p>
+                </div>
+                <nav class="footer_nav" aria-label="Навигация в подвале">
+                    <div class="footer_col_title">Разделы</div>
+                    <a class="footer_nav_link" href="#projects">Проекты</a>
+                    <a class="footer_nav_link" href="#why">Почему мы</a>
+                    <a class="footer_nav_link" href="#process">Как работаем</a>
+                    <a class="footer_nav_link" href="#guarantees">Гарантии</a>
+                    <a class="footer_nav_link" href="#contacts">Контакты</a>
+                </nav>
+                <div class="footer_contacts">
+                    <div class="footer_col_title">Офисы</div>
+                    <div class="footer_office">
+                        <div class="footer_office_city">Узбекистан · Ташкент</div>
+                        <div class="footer_office_addr">Собственное производство и склад, 1500&nbsp;м²</div>
+                        <a class="footer_office_link" href="tel:+998917851632">+998 91 785 16 32</a>
+                    </div>
+                    <div class="footer_office">
+                        <div class="footer_office_city">Россия · Москва</div>
+                        <a class="footer_office_link" href="mailto:info@exposays.com">info@exposays.com</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footer_bottom">
+            <div class="footer_bottom_inner">
+                <span class="footer_copy">© 2026 SAYS · Проектирование и застройка выставочных стендов</span>
+                <span class="footer_copy">success at your stand</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="float_contacts" aria-label="Быстрая связь">
+        <a class="float_contact float_tg" href="https://t.me/" target="_blank" rel="noopener" aria-label="Telegram"><img src="img1/tg.svg" alt="" width="28" height="28"></a>
+        <a class="float_contact float_wa" href="https://wa.me/998917851632" target="_blank" rel="noopener" aria-label="WhatsApp">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0012.04 2zm5.8 14.17c-.24.68-1.42 1.3-1.95 1.38-.5.07-1.13.1-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.8-4.17-4.94-4.36-.15-.19-1.19-1.58-1.19-3.02 0-1.43.75-2.14 1.02-2.43.27-.29.58-.37.78-.37.19 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.82 2.03.89 2.18.07.15.12.32.02.51-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.35 1.46.29.15.46.12.63-.07.17-.2.73-.85.92-1.14.19-.29.39-.24.66-.15.27.1 1.71.81 2 .96.29.15.49.22.56.34.07.12.07.68-.17 1.36z"/></svg>
+        </a>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
