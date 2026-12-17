@@ -131,18 +131,20 @@ input, textarea { font: inherit; }
     display: block;
     font-weight: 200;
     letter-spacing: 0.01em;
-    font-size: clamp(34px, 6vw, 74px);
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.12;
+    margin-bottom: 14px;
     color: var(--ink);
 }
 .xhead_bold {
     display: block;
     font-family: var(--ff_disp);
     font-weight: 700;
-    font-size: clamp(40px, 7.4vw, 96px);
+    font-size: clamp(30px, 4vw, 48px);
     letter-spacing: 0.005em;
-    color: var(--muted);
+    color: #111318;
 }
-.xhead_bold.is_ink { color: var(--ink); }
+.xhead_bold.is_ink { color: #111318; }
 .sec_eyebrow { color: var(--blue); margin-bottom: 26px; }
 
 /* Одинарный заголовок поменьше */
@@ -156,7 +158,7 @@ input, textarea { font: inherit; }
 }
 
 .lede {
-    color: var(--muted);
+    color: #111318;
     font-size: clamp(15px, 1.4vw, 18px);
     max-width: 560px;
 }
@@ -175,10 +177,11 @@ input, textarea { font: inherit; }
 }
 .site_header.is_scrolled {
     height: 66px;
-    background: rgba(255, 255, 255, 0.5);
-    backdrop-filter: blur(24px) saturate(140%);
-    -webkit-backdrop-filter: blur(24px) saturate(140%);
-    border-bottom-color: rgba(0, 0, 0, 0.06);
+    /* светлее — как плашки статистики stat_cell в hero (та же прозрачность) */
+    background: rgba(10, 22, 46, 0.24);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom-color: rgba(255, 255, 255, 0.16);
 }
 /* Пока «крутятся» слайды первого экрана — шапка в минимальном виде: виден только
    логотип (как на самом верху), всё остальное скрыто. Идёт после .is_scrolled,
@@ -211,6 +214,18 @@ input, textarea { font: inherit; }
 @media (min-width: 851px) {
     .site_header:not(.is_scrolled) .main_nav_link { color: rgba(255, 255, 255, 0.8); }
     .site_header:not(.is_scrolled) .main_nav_link:hover { color: #fff; }
+}
+
+/* В скролле шапка — тёмное стекло, поэтому элементы светлые */
+.site_header.is_scrolled .brand_logo { filter: brightness(0) invert(1); }
+.site_header.is_scrolled .header_phone,
+.site_header.is_scrolled .lang_current { color: #fff; }
+.site_header.is_scrolled .lang_current:hover { background: rgba(255, 255, 255, 0.14); }
+.site_header.is_scrolled .burger { background: rgba(255, 255, 255, 0.16); }
+.site_header.is_scrolled .burger_bar { background: #fff; }
+@media (min-width: 851px) {
+    .site_header.is_scrolled .main_nav_link { color: rgba(255, 255, 255, 0.9); }
+    .site_header.is_scrolled .main_nav_link:hover { color: #fff; }
 }
 /* заглушка от «дырки» встроенного браузера Telegram.
    Видна только над самым верхом страницы — там всегда тёмный hero, поэтому фон тёмный, а не светлый. */
@@ -302,10 +317,15 @@ input, textarea { font: inherit; }
     right: 0;
     min-width: 180px;
     padding: 6px;
-    background: #fff;
-    border: 1px solid var(--line);
+    /* стекло, как у шапки в скролле (не белый фон) */
+    background:
+        linear-gradient(rgba(10, 22, 46, 0.42), rgba(10, 22, 46, 0.42)),
+        rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
     border-radius: 14px;
-    box-shadow: 0 18px 44px rgba(0,8,24,0.16);
+    box-shadow: 0 18px 44px rgba(0,8,24,0.28);
     opacity: 0;
     visibility: hidden;
     transform: translateY(-6px);
@@ -326,12 +346,12 @@ input, textarea { font: inherit; }
     width: 100%;
     padding: 9px 10px;
     border-radius: 9px;
-    color: var(--ink);
+    color: #fff;
     transition: background-color .15s;
 }
-.lang_menu .lang_opt:hover { background: var(--bg); }
-.lang_menu .lang_opt.is_active { background: rgba(0,47,108,0.08); }
-.lang_menu .lang_code { color: var(--muted); }
+.lang_menu .lang_opt:hover { background: rgba(255,255,255,0.14); }
+.lang_menu .lang_opt.is_active { background: rgba(255,255,255,0.2); }
+.lang_menu .lang_code { color: rgba(255,255,255,0.7); }
 .lang_menu .lang_name { margin-left: 11px; font-weight: 500; font-size: 14px; }
 
 .header_phone {
@@ -383,16 +403,15 @@ input, textarea { font: inherit; }
 /* ============================================================
    HERO
    ============================================================ */
-/* Первый экран: «пин-трек» (высокий) + залипающая сцена .hero_stage.
-   Фон и заголовки-кадры сменяются по прогрессу скролла (js/main.js). */
+/* Первый экран: обычный экран на 100dvh.
+   Фон и заголовки-кадры переключаются стрелками справа снизу (js/main.js). */
 .hero_sec {
     position: relative;
-    height: 300vh;              /* высота проматывания первого экрана (3 кадра) */
+    height: 100dvh;
     background: var(--blue_deep);
 }
 .hero_stage {
-    position: sticky;
-    top: 0;
+    position: relative;
     height: 100dvh;
     overflow: hidden;
     background: var(--blue_deep);
@@ -467,8 +486,52 @@ input, textarea { font: inherit; }
     margin-bottom: 26px;
 }
 .hero_title { margin-bottom: 26px; }
-.hero_title .xhead_thin { color: rgba(255,255,255,0.92); }
-.hero_title .xhead_bold { color: #fff; }
+.hero_title .xhead_thin { color: rgba(255,255,255,0.92); font-size: clamp(26px, 4.2vw, 50px); margin-bottom: 0; }
+.hero_title .xhead_bold { color: #fff; font-size: clamp(30px, 5.2vw, 64px); }
+/* Воздух между толстой и тонкой строками заголовка */
+.hero_title .xhead_bold + .xhead_thin,
+.hero_title .xhead_thin + .xhead_bold { margin-top: 18px; }
+
+/* Стрелки переключения слайдов первого экрана — справа, по центру по вертикали */
+.hero_nav {
+    position: absolute;
+    right: 28px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    display: flex;
+}
+.hero_arrow + .hero_arrow { margin-left: 14px; }
+.hero_arrow {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.14);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 12px 30px rgba(0, 20, 60, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .2s, border-color .2s, transform .2s;
+}
+.hero_arrow:hover { background: rgba(255, 255, 255, 0.26); border-color: rgba(255, 255, 255, 0.7); transform: scale(1.07); }
+.hero_arrow svg { width: 28px; height: 28px; }
+/* правая стрелка: кольцо-таймер до автопереключения (--ring задаёт JS) */
+.hero_arrow_next { position: relative; }
+.hero_arrow_next::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    border-radius: 50%;
+    background: conic-gradient(#fff var(--ring, 0deg), rgba(255, 255, 255, 0.28) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 3px));
+    pointer-events: none;
+}
 .hero_text { color: rgba(255,255,255,0.82); font-size: clamp(15px, 1.5vw, 18px); max-width: 540px; }
 .hero_actions { display: flex; align-items: center; flex-wrap: wrap; margin-top: 50px; }
 .hero_actions > * { margin: 10px 16px 0 0; }
@@ -550,7 +613,6 @@ input, textarea { font: inherit; }
 .projects_sec { background: var(--bg); overflow: hidden; }
 .projects_top { display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
 .projects_top > * { margin-top: 16px; }
-.projects_top + .lede { margin-top: 32px; }
 .projects_top_right { text-align: right; max-width: 320px; }
 .projects_note { color: var(--blue); font-weight: 600; font-size: 14px; margin-bottom: 22px; }
 
@@ -559,7 +621,7 @@ input, textarea { font: inherit; }
 .roulette_track {
     display: flex;
     align-items: flex-end;
-    height: 520px; /* = высота активного слайда → строка не меняет высоту при переключении, нет вертикального скачка */
+    height: 360px; /* = высота активного слайда → строка не меняет высоту при переключении, нет вертикального скачка */
     transition: transform .5s cubic-bezier(.4,0,.1,1);
     will-change: transform;
 }
@@ -567,13 +629,13 @@ input, textarea { font: inherit; }
     position: relative;
     flex: none;
     width: 230px;
-    height: 300px;
+    height: 165px; /* превью ниже активного слайда → сидят в нижней полосе, верх свободен под боковые блоки */
     margin: 0 10px;
     border-radius: var(--radius);
     overflow: hidden;
     background: var(--tile);
     cursor: pointer;
-    transition: width .5s cubic-bezier(.4,0,.1,1), height .5s cubic-bezier(.4,0,.1,1);
+    transition: width .5s cubic-bezier(.4,0,.1,1), height .5s cubic-bezier(.4,0,.1,1), box-shadow .3s;
 }
 .roulette_item img {
     width: 100%; height: 100%;
@@ -581,7 +643,7 @@ input, textarea { font: inherit; }
     filter: grayscale(1) contrast(0.96);
     transition: filter .45s, transform .6s;
 }
-.roulette_item.is_active { width: 720px; height: 520px; }
+.roulette_item.is_active { width: 400px; height: 360px; }
 .roulette_item.is_active img { filter: none; }
 
 /* Галерея фото внутри слайда проекта (слайдер в слайдере) */
@@ -611,7 +673,8 @@ input, textarea { font: inherit; }
 }
 .rgal_dot + .rgal_dot { margin-left: 13px; }
 .rgal_dot.is_active { background: #fff; transform: scale(1.3); }
-.roulette_item:hover img { filter: none; }
+/* наведение: фото остаётся ч/б, сзади — синяя подсветка */
+.roulette_item:hover { box-shadow: 0 14px 46px rgba(0, 47, 108, 0.55); }
 .roulette_item_cap {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -629,8 +692,8 @@ input, textarea { font: inherit; }
 .roulette_desc {
     position: absolute;
     top: 0; /* верх плашки по верхней границе активного слайда */
-    left: calc(50% + 384px); /* полностью правее правого края активного слайда (50%+360) */
-    width: 256px;
+    left: calc(50% + 214px); /* правее правого края активного слайда (половина 400 + зазор) */
+    width: 200px;
     padding: 0;
     z-index: 5;
     opacity: 0;
@@ -639,10 +702,22 @@ input, textarea { font: inherit; }
     pointer-events: none;
 }
 .roulette_desc.is_show { opacity: 1; transform: none; }
+/* Блок «Смотреть все» — слева от активного слайда, зеркально к .roulette_desc справа */
+.roulette > .projects_top_right {
+    position: absolute;
+    top: 0;
+    right: calc(50% + 214px);
+    width: 200px;
+    max-width: none;
+    text-align: right;
+    z-index: 5;
+}
+.roulette > .projects_top_right .circle_link { justify-content: flex-end; }
+/* кружок чуть меньше — примерно в высоту кнопки «Подробнее» (≈41px) */
+.roulette > .projects_top_right .circle_btn { width: 41px; height: 41px; }
+.roulette > .projects_top_right .circle_btn svg { width: 17px; height: 17px; }
 .roulette_desc_name { font-family: var(--ff_disp); font-weight: 700; text-transform: uppercase; font-size: 21px; line-height: 1.05; color: var(--ink); }
 .roulette_desc_meta { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--blue); }
-.roulette_desc_text { margin-top: 13px; font-size: 14px; line-height: 1.55; color: var(--muted); }
-.roulette_desc_text:empty { display: none; }
 .roulette_desc_more {
     display: inline-flex;
     align-items: center;
@@ -659,12 +734,25 @@ input, textarea { font: inherit; }
 .roulette_desc.is_show .roulette_desc_more { pointer-events: auto; }
 .roulette_desc_more:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 .roulette_desc_more svg { width: 14px; height: 14px; margin-left: 7px; stroke: currentColor; fill: none; stroke-width: 2; }
-/* выносную карточку показываем только на широких экранах (есть место справа), иначе — нижняя подпись */
-@media (min-width: 1381px) {
+/* активный слайд компактный → боковые блоки (описание справа, «Смотреть все»
+   слева) помещаются вплоть до 851px. Подпись на самом слайде при этом прячем. */
+@media (min-width: 851px) {
     .roulette_item.is_active .roulette_item_cap { display: none; }
 }
-@media (max-width: 1380px) {
+/* мобильный (≤850): места по бокам нет — описание скрыто, «Смотреть все» под рулеткой */
+@media (max-width: 850px) {
+    .projects_top { justify-content: center; }
+    .projects_top .xhead { text-align: center; }
     .roulette_desc { display: none; }
+    .roulette > .projects_top_right {
+        position: static;
+        right: auto;
+        width: 100%;
+        max-width: 620px;
+        text-align: left;
+        margin-top: 30px;
+    }
+    .roulette > .projects_top_right .circle_link { justify-content: flex-start; }
 }
 
 .roulette_arrows { display: flex; justify-content: center; margin-top: 34px; }
@@ -686,7 +774,7 @@ input, textarea { font: inherit; }
 /* ============================================================
    БОЛИ / РЕШЕНИЯ  (80% клиентов обожглись)
    ============================================================ */
-.pains_sec { background: var(--paper); }
+.pains_sec { background: var(--bg); }
 .pains_sec .sec_head { text-align: center; }
 .pains_grid {
     position: relative;
@@ -767,9 +855,29 @@ input, textarea { font: inherit; }
 .why_grid {
     margin-top: 48px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(5, 1fr);
     gap: 20px;
 }
+/* первая карточка — заголовок секции */
+.why_card.is_head { display: flex; flex-direction: column; justify-content: center; }
+/* 0 — сетка-клетка (свой паттерн для карточки-заголовка) */
+.why_card.is_head::before {
+    background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 26px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 26px);
+}
+/* заголовок оформлен как why_card_num (крупная строка) + why_card_unit (мелкая),
+   чтобы первая карточка не отличалась от остальных */
+.why_card.is_head .xhead_thin {
+    font-family: var(--ff); font-weight: 500; font-size: 17px;
+    letter-spacing: normal; color: rgba(255,255,255,0.68);
+    margin-bottom: 0;
+}
+.why_card.is_head .xhead_bold {
+    font-family: var(--ff_disp); font-weight: 700; font-size: 40px;
+    line-height: 1; letter-spacing: normal; color: #fff;
+}
+.why_card.is_head .lede { max-width: none; margin-top: 18px; font-size: 14px; color: rgba(255,255,255,0.72); }
 .why_card {
     position: relative;
     overflow: hidden;
@@ -789,29 +897,27 @@ input, textarea { font: inherit; }
     opacity: 0.7;
 }
 .why_card > * { position: relative; z-index: 1; }
-/* 1 — диагональный */
-.why_card:nth-child(1)::before {
-    background: repeating-linear-gradient(135deg,
-        rgba(255,255,255,0.06) 0 18px,
-        rgba(0,0,0,0.07) 18px 36px);
-}
-/* 2 — круговой */
+/* 1 — диагональные тонкие линии */
 .why_card:nth-child(2)::before {
+    background: repeating-linear-gradient(135deg,
+        rgba(255,255,255,0.09) 0 1px,
+        transparent 1px 22px);
+}
+/* 2 — круговой (радиусы) */
+.why_card:nth-child(3)::before {
     background: repeating-radial-gradient(circle at 80% 28%,
         rgba(255,255,255,0.07) 0 2px,
         transparent 2px 24px);
 }
-/* 3 — шевроны */
-.why_card:nth-child(3)::before {
-    background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.06) 0 12px, transparent 12px 24px),
-        repeating-linear-gradient(-45deg, rgba(0,0,0,0.06) 0 12px, transparent 12px 24px);
-}
-/* 4 — вертикальный */
+/* 3 — точечная сетка */
 .why_card:nth-child(4)::before {
-    background: repeating-linear-gradient(90deg,
-        rgba(255,255,255,0.05) 0 6px,
-        rgba(0,0,0,0.06) 6px 20px);
+    background: radial-gradient(rgba(255,255,255,0.18) 1.6px, transparent 1.7px) 0 0 / 22px 22px;
+}
+/* 4 — диагональная тонкая клетка */
+.why_card:nth-child(5)::before {
+    background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 1.5px, transparent 1.5px 18px),
+        repeating-linear-gradient(-45deg, rgba(255,255,255,0.14) 0 1.5px, transparent 1.5px 18px);
 }
 .why_card_num { font-family: var(--ff_disp); font-weight: 700; font-size: 40px; color: #fff; line-height: 1; }
 .why_card_unit { font-family: var(--ff); font-weight: 500; font-size: 17px; color: rgba(255,255,255,0.68); }
@@ -823,11 +929,17 @@ input, textarea { font: inherit; }
 /* ============================================================
    КЛИЕНТЫ — плитки
    ============================================================ */
-.clients_sec { background: var(--paper); }
+.clients_sec { background: var(--bg); }
 .clients_grid { display: grid; grid-template-columns: 1fr 1.25fr; gap: 56px; align-items: center; }
-.clients_kicker { display: block; color: var(--blue); margin-bottom: 18px; }
+.clients_kicker { display: block; color: var(--blue); margin-bottom: 18px; font-size: 20px; font-weight: 700; }
 .clients_text .lede { margin-top: 32px; }
-.clients_tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.clients_tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+/* новые лого — закреплены в первой колонке (desktop) */
+.client_tile.is_lead { grid-column: 1; }
+.client_tile.is_lead:nth-child(1) { grid-row: 1; }
+.client_tile.is_lead:nth-child(2) { grid-row: 2; }
+.client_tile.is_lead:nth-child(3) { grid-row: 3; }
+.client_tile.is_lead:nth-child(4) { grid-row: 4; }
 .client_tile {
     /* матовое «стекло»: полупрозрачный фон + блюр + тонкая рамка */
     background: rgba(236, 236, 238, 0.4);
@@ -840,7 +952,8 @@ input, textarea { font: inherit; }
     align-items: center;
     justify-content: center;
     padding: 24px;
-    transition: background-color .25s, border-color .25s, box-shadow .25s;
+    box-shadow: 0 16px 42px rgba(0,47,108,0);
+    transition: background-color .3s ease, border-color .3s ease, box-shadow .35s ease;
 }
 .client_tile img {
     max-width: 82%;
@@ -852,7 +965,7 @@ input, textarea { font: inherit; }
     opacity: 0.66;
     transition: opacity .3s, filter .3s;
 }
-.client_tile:hover { background: #fff; box-shadow: 0 12px 30px rgba(0,30,70,0.08); }
+.client_tile:hover { background: #fff; box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
 .client_tile:hover img { filter: none; opacity: 1; }
 
 /* Поочерёдное появление плиток снизу вверх */
@@ -872,6 +985,10 @@ input, textarea { font: inherit; }
 .clients_tiles.is_in .client_tile:nth-child(10) { animation-delay: .63s; }
 .clients_tiles.is_in .client_tile:nth-child(11) { animation-delay: .70s; }
 .clients_tiles.is_in .client_tile:nth-child(12) { animation-delay: .77s; }
+.clients_tiles.is_in .client_tile:nth-child(13) { animation-delay: .84s; }
+.clients_tiles.is_in .client_tile:nth-child(14) { animation-delay: .91s; }
+.clients_tiles.is_in .client_tile:nth-child(15) { animation-delay: .98s; }
+.clients_tiles.is_in .client_tile:nth-child(16) { animation-delay: 1.05s; }
 @media (prefers-reduced-motion: reduce) {
     .client_tile { opacity: 1; }
     .clients_tiles.is_in .client_tile { animation: none; }
@@ -880,7 +997,7 @@ input, textarea { font: inherit; }
 /* ============================================================
    ГЕОГРАФИЯ — тёмно-синяя секция с текстурой
    ============================================================ */
-.geo_sec { background: var(--blue_deep); color: #fff; position: relative; overflow: hidden; }
+.geo_sec { background: var(--blue_deep); color: #fff; position: relative; overflow: hidden; padding: 0; display: flex; align-items: center; }
 /* декор как у второй service_card — круги, центром свг в левом верхнем углу секции */
 .geo_orn {
     position: absolute; top: 0; left: 0;
@@ -891,10 +1008,14 @@ input, textarea { font: inherit; }
 /* свой transform должен победить .reveal.is_in { transform: none } */
 .geo_orn.reveal,
 .geo_orn.reveal.is_in { opacity: 1; transform: translate(-50%, -50%); }
-/* декор центром на правой границе, на всю высоту секции (правая часть за краем, не видна) */
-.geo_orn.geo_orn_br { top: 0; left: auto; right: 0; bottom: auto; width: auto; height: 100%; }
-.geo_orn.geo_orn_br.reveal,
-.geo_orn.geo_orn_br.reveal.is_in { transform: translateX(50%); }
+/* декор — по центру левого края секции (по вертикали), левая часть за краем, не видна */
+.geo_orn.geo_orn_bl { top: 50%; left: 0; right: auto; bottom: auto; width: 420px; height: auto; }
+.geo_orn.geo_orn_bl.reveal,
+.geo_orn.geo_orn_bl.reveal.is_in { transform: translate(-50%, -50%); }
+
+/* заголовок — по центру по вертикали слева; абсолютный, чтобы высоту секции задавала карта */
+.geo_sec_inner { position: absolute; top: 0; bottom: 0; left: 0; right: 0; display: flex; flex-direction: column; justify-content: center; }
+.geo_sec .sec_head { max-width: 34%; margin-bottom: 0; }
 .geo_orn.is_in .orn_ln {
     stroke-opacity: var(--orn_op); stroke-dashoffset: 0;
     animation: orn_draw .8s ease both;
@@ -903,10 +1024,12 @@ input, textarea { font: inherit; }
 @media (prefers-reduced-motion: reduce) {
     .geo_orn.is_in .orn_ln { animation: none; }
 }
-.geo_sec .xhead_thin { color: rgba(255,255,255,0.65); }
-.geo_sec .xhead_bold { color: #fff; }
-.geo_lede { color: rgba(255,255,255,0.72); margin-top: 32px; max-width: 560px; }
-.geo_map { position: relative; z-index: 2; margin-top: 40px; border-radius: var(--radius); overflow: hidden; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 70px rgba(0,8,24,0.4); background: var(--blue_deep); }
+/* лёгкая тень — держит читаемость заголовка там, где он заходит на карту */
+.geo_sec .xhead_thin { color: rgba(255,255,255,0.65); line-height: 1.15; margin-bottom: 12px; text-shadow: 0 2px 16px rgba(0,8,24,0.55); }
+.geo_sec .xhead_bold { color: #fff; text-shadow: 0 2px 16px rgba(0,8,24,0.55); }
+.geo_lede { color: rgba(255,255,255,0.72); margin-top: 32px; max-width: 560px; text-shadow: 0 2px 14px rgba(0,8,24,0.5); }
+/* карта — в потоке справа: задаёт высоту секции и касается её верхнего и нижнего края */
+.geo_map { position: relative; z-index: 1; width: 62%; margin: 0 0 0 auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
 .geomap_svg { display: block; width: 100%; height: auto; }
 .geomap_land path { fill: #0B3063; stroke: rgba(170,200,245,0.22); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
 .geomap_arc { fill: none; stroke: rgba(125,175,240,0.26); stroke-width: 1.3; stroke-linecap: round; }
@@ -924,31 +1047,59 @@ input, textarea { font: inherit; }
    ============================================================ */
 .guar_sec { background: var(--bg); }
 .guar_grid { margin-top: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
-.guar_card:first-child { grid-column: span 2; }
-.guar_card:last-child { grid-column: 4; grid-row: 1 / span 2; position: relative; overflow: hidden; }
-.guar_card:last-child::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0.7; background: repeating-radial-gradient(circle at 80% 28%, rgba(255,255,255,0.07) 0 2px, transparent 2px 24px); }
-.guar_card:last-child > * { position: relative; z-index: 1; }
-.guar_card { background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 34px; }
+.guar_card { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; box-shadow: 0 16px 42px rgba(0,47,108,0); }
+/* .reveal (ниже в файле) задаёт свой transition — повышаем специфичность, чтобы
+   сохранить плавное появление (opacity/transform) и добавить плавную синюю тень */
+.guar_card.reveal { transition: opacity .7s ease, transform .7s ease, box-shadow .35s ease; }
+.guar_card:hover { box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
+/* серый прочерчивающийся декор-линии (как на карточках услуг), центром по вертикали на правой границе */
+.guar_card_orn {
+    position: absolute; top: 0; right: 0;
+    height: 100%; aspect-ratio: 1;
+    transform: translateX(50%) scale(0.85);
+    z-index: 0; color: var(--ink); pointer-events: none;
+    --orn_op: 0.12;
+}
+/* сдвиг старта прорисовки по карточкам — слева направо */
+.guar_grid .guar_card:nth-child(2) .guar_card_orn { --cd: .3s; }
+.guar_grid .guar_card:nth-child(3) .guar_card_orn { --cd: .6s; }
+.guar_grid .guar_card:nth-child(4) .guar_card_orn { --cd: .9s; }
+.guar_card.is_in .orn_ln {
+    stroke-opacity: var(--orn_op); stroke-dashoffset: 0;
+    animation: orn_draw .8s ease both;
+    animation-delay: calc(var(--cd, 0s) + var(--i) * .3s);
+}
+/* при наведении — линии перечерчиваются заново по очереди (как на карточках услуг);
+   orn_draw держит финал, поэтому при уходе курсора декор не сбрасывается */
+.guar_card.is_in:hover .orn_ln {
+    animation: orn_draw .8s ease both, orn_redraw .8s ease backwards;
+    animation-delay: calc(var(--cd, 0s) + var(--i) * .3s), calc(var(--i) * .3s);
+}
+@media (prefers-reduced-motion: reduce) {
+    .guar_card.is_in .orn_ln,
+    .guar_card.is_in:hover .orn_ln { animation: none; }
+}
+.guar_card_ic, .guar_card_title, .guar_card_text { position: relative; z-index: 1; }
 .guar_card_ic { width: 46px; height: 46px; border-radius: 12px; background: rgba(0,47,108,0.08); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
 .guar_card_ic svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; }
-.guar_card_title { font-weight: 600; font-size: 19px; margin-bottom: 10px; }
+.guar_card_title { font-weight: 600; font-size: 19px; margin-bottom: 10px; color: var(--blue); }
 .guar_card_text { color: var(--muted); font-size: 15px; }
 
 /* ============================================================
    ПРОЦЕСС
    ============================================================ */
-.process_sec { background: var(--paper); }
+.process_sec { background: var(--bg); }
 .steps_tabs { margin-top: 50px; display: grid; grid-template-columns: minmax(280px, 1fr) 1.6fr; gap: 24px; align-items: stretch; }
 
 .steps_nav { display: flex; flex-direction: column; }
-.steps_tab + .steps_tab { margin-top: 12px; }
+.steps_tab + .steps_tab { margin-top: 10px; }
 .steps_tab {
     display: flex;
     align-items: center;
     width: 100%;
     text-align: left;
-    padding: 20px 24px;
-    background: var(--bg);
+    padding: 13px 22px;
+    background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     color: var(--ink);
@@ -967,10 +1118,10 @@ input, textarea { font: inherit; }
     position: relative;
     overflow: hidden;
     height: 100%;
-    padding: 48px 48px;
+    padding: 32px 44px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
-    background: var(--bg);
+    background: var(--paper);
 }
 .steps_panel.is_active { display: flex; flex-direction: column; justify-content: center; animation: steps_fade .35s ease both; }
 @keyframes steps_fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -998,17 +1149,14 @@ input, textarea { font: inherit; }
     margin-right: -100px;         /* наложение картинок друг на друга */
     cursor: pointer;
     opacity: 0.6;
-    filter: grayscale(0.35);
-    transition: opacity .3s, filter .3s;
+    filter: grayscale(1);
     order: 0;
+    transition: opacity .45s ease, filter .45s ease;
 }
 .letter_thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 14px 34px rgba(0,0,0,0.14); }
 .letter_thumb.is_active { order: 1; margin-right: 0; opacity: 1; filter: none; cursor: default; z-index: 3; }
-/* уголки-фокус на активном письме — вынесены ЗА пределы изображения (слева-сверху и справа-снизу) */
-.letter_thumb.is_active::before,
-.letter_thumb.is_active::after { content: ""; position: absolute; width: 30px; height: 30px; border: 3px solid var(--blue); z-index: 2; pointer-events: none; }
-.letter_thumb.is_active::before { top: -8px; left: -8px; border-right: 0; border-bottom: 0; border-top-left-radius: var(--radius); }
-.letter_thumb.is_active::after { bottom: -8px; right: -8px; border-left: 0; border-top: 0; border-bottom-right-radius: var(--radius); }
+/* акцент активного письма — синяя тень сзади (вместо уголков-фокуса) */
+.letter_thumb.is_active img { box-shadow: 0 18px 46px rgba(0,47,108,0.4); }
 .letters_detail { flex: 1 1 auto; min-width: 0; padding-left: 48px; }
 .letter_content { display: none; max-width: 680px; }
 .letter_content.is_active { display: block; animation: steps_fade .5s ease both; }
@@ -1016,7 +1164,7 @@ input, textarea { font: inherit; }
 .letter_body p { color: var(--muted); font-size: 15px; }
 .letter_body p + p { margin-top: 12px; }
 .letter_sign { margin-top: 22px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px; }
-.letter_name { font-weight: 600; }
+.letter_name { font-weight: 600; color: var(--blue_deep); }
 .letter_role { font-size: 13px; color: var(--muted); }
 .letter_date { font-size: 13px; color: var(--muted); }
 .letters_nav { display: flex; align-items: center; justify-content: center; margin-top: 28px; }
@@ -1156,7 +1304,7 @@ input, textarea { font: inherit; }
 /* ============================================================
    НАПРАВЛЕНИЯ УСЛУГ
    ============================================================ */
-.services_sec { background: var(--paper); }
+.services_sec { background: var(--bg); }
 .services_sec .sec_head { text-align: center; }
 .services_sec .sec_head .lede { margin-left: auto; margin-right: auto; }
 .services_sec, .production_sec, .faq_sec { scroll-margin-top: 80px; }
@@ -1165,11 +1313,12 @@ input, textarea { font: inherit; }
     position: relative;
     overflow: hidden;
     display: flex; flex-direction: column;
-    background: var(--bg);
+    background: var(--paper);
     border: 1px solid var(--line);
     border-radius: var(--radius);
     padding: 34px;
-    transition: box-shadow .25s, border-color .25s;
+    box-shadow: 0 16px 42px rgba(0,47,108,0);
+    transition: box-shadow .35s ease, border-color .3s ease;
 }
 /* насыщенность декора по типу карточки (серая / синяя) */
 .service_card { --orn_op: 0.14; }
@@ -1178,10 +1327,9 @@ input, textarea { font: inherit; }
 .service_card_orn {
     position: absolute; top: 0; right: 0;
     height: 100%; aspect-ratio: 1;
-    transform: translateX(50%);
+    transform: translateX(50%) scale(0.85);
     z-index: 0; color: #002F6C; pointer-events: none;
 }
-.service_card.is_lead .service_card_orn { color: #fff; }
 /* сдвиг старта прорисовки по карточкам — слева направо */
 .services_grid .service_card { --cd: 0s; }
 .services_grid .service_card:nth-child(2) { --cd: .6s; }
@@ -1216,15 +1364,10 @@ input, textarea { font: inherit; }
     .service_card.is_in:hover .orn_ln { animation: none; }
 }
 .service_card_title, .service_card_text, .service_card_more { position: relative; z-index: 1; max-width: 72%; }
-.service_card:hover { box-shadow: 0 18px 40px rgba(0,30,70,0.1); border-color: rgba(0,47,108,0.2); }
+.service_card:hover { box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
 .service_card_title { font-weight: 600; font-size: 21px; margin-bottom: 12px; }
 .service_card_text { color: var(--muted); font-size: 15px; flex: 1 1 auto; }
 .service_card_more { margin-top: 22px; font-weight: 600; font-size: 14px; color: var(--blue); }
-.service_card.is_lead { background: var(--blue); border-color: var(--blue); }
-.service_card.is_lead .service_card_title { color: #fff; }
-.service_card.is_lead .service_card_text { color: rgba(255,255,255,0.82); }
-.service_card.is_lead .service_card_more { color: #fff; }
-.service_card.is_lead:hover { box-shadow: 0 18px 44px rgba(0,47,108,0.35); }
 
 /* ============================================================
    ПРОИЗВОДСТВО / ЦЕХ
@@ -1271,45 +1414,103 @@ input, textarea { font: inherit; }
 /* ============================================================
    FAQ
    ============================================================ */
-.faq_sec { background: var(--paper); }
+.faq_sec { background: var(--bg); position: relative; overflow: hidden; }
+/* светло-серый прочерчивающийся декор на правой границе секции, по центру по вертикали */
+.faq_orn { position: absolute; top: 50%; right: 0; height: 108%; aspect-ratio: 1; z-index: 0; color: var(--ink); pointer-events: none; --orn_op: 0.12; }
+.faq_orn.reveal, .faq_orn.reveal.is_in { opacity: 1; transform: translate(50%, -50%); }
+.faq_orn.is_in .orn_ln {
+    stroke-opacity: var(--orn_op); stroke-dashoffset: 0;
+    animation: orn_draw .8s ease both;
+    animation-delay: calc(var(--i) * .3s);
+}
+@media (prefers-reduced-motion: reduce) {
+    .faq_orn.is_in .orn_ln { animation: none; }
+}
 .faq_list { margin-top: 48px; max-width: 1200px; display: grid; grid-template-columns: 1fr 1fr; column-gap: 56px; }
 .faq_item { border-bottom: 1px solid var(--line); }
 .faq_item:nth-child(1), .faq_item:nth-child(2) { border-top: 1px solid var(--line); }
-.faq_q { display: flex; align-items: center; justify-content: space-between; padding: 24px 0; font-weight: 600; font-size: clamp(17px, 2vw, 20px); cursor: pointer; list-style: none; transition: color .2s; }
+.faq_q { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; font-weight: 600; font-size: clamp(15px, 1.5vw, 17px); cursor: pointer; list-style: none; transition: color .2s; }
 .faq_q::-webkit-details-marker { display: none; }
-.faq_q:hover { color: var(--blue); }
+.faq_q:hover { color: var(--blue_bright); }
 .faq_chev { flex: none; width: 15px; height: 10px; margin-left: 24px; stroke: var(--blue); stroke-width: 2; fill: none; transition: transform .25s; }
 .faq_item[open] .faq_chev { transform: rotate(180deg); }
-.faq_a { padding: 0 44px 26px 0; color: var(--muted); font-size: 16px; max-width: 760px; }
+.faq_a { padding: 0 44px 18px 0; color: var(--muted); font-size: 14px; line-height: 1.55; max-width: 760px; }
+
+/* ============================================================
+   ШИРОКИЕ ЭКРАНЫ (>1400): не даём 2-колоночным секциям «расползаться»
+   по краям — ограничиваем ширину контента и центрируем, чтобы не
+   образовывались пустоты в середине/по бокам.
+   ============================================================ */
+@media (min-width: 1401px) {
+    /* «Было → SAYS»: колонки-пластины держим рядом со стрелками по центру */
+    .pains_grid { max-width: 1120px; margin-left: auto; margin-right: auto; }
+    /* Контакты: форма и текст рядом, без широкого разрыва */
+    .contact_grid { max-width: 1200px; margin-left: auto; margin-right: auto; }
+    /* Благодарности: письма и текст не разъезжаются к краям */
+    .letters_slider { max-width: 1240px; margin-left: auto; margin-right: auto; }
+    /* заголовок секции — по центру (под центрированный слайдер) */
+    .letters_sec .sec_head { text-align: center; }
+    /* FAQ: заголовок и блок вопросов по центру */
+    .faq_sec .sec_head { text-align: center; }
+    .faq_list { margin-left: auto; margin-right: auto; }
+
+    /* Секционные заголовки крупнее на больших ширинах */
+    .xhead_thin { font-size: 42px; margin-bottom: 18px; }
+    .xhead_bold { font-size: 58px; }
+    /* geo_sec — заголовок не трогаем (секция ограничена по высоте) */
+    .geo_sec .xhead_thin { font-size: 36px; }
+    .geo_sec .xhead_bold { font-size: 48px; }
+}
 
 /* ============================================================
    АДАПТИВ
    ============================================================ */
+/* «Почему мы» — ниже 1400px раскладываем в две строки: 3 карточки сверху,
+   2 снизу во всю ширину (6-колоночная сетка со спанами, без пустой ячейки),
+   отступы карточек меньше. Блок ≤850px ниже перебьёт это для мобилки. */
+@media (max-width: 1400px) {
+    .why_grid { grid-template-columns: repeat(6, 1fr); }
+    .why_card { grid-column: span 2; padding: 18px 18px; }
+    .why_card:nth-child(4),
+    .why_card:nth-child(5) { grid-column: span 3; }
+}
+
+/* География: на средних экранах (≤1750) карта коротковата для крупного заголовка —
+   делаем заголовок компактнее. Высоту секции задаёт сама карта (без min-height),
+   поэтому над и под картой не образуется пустот. */
+@media (max-width: 1750px) {
+    .geo_sec .sec_head { max-width: 42%; }
+    .geo_sec .xhead_thin { font-size: 24px; }
+    .geo_sec .xhead_bold { font-size: 34px; }
+    .geo_lede { margin-top: 20px; }
+}
+/* Ниже 1350px карта ещё короче — заголовок уменьшаем и разрешаем заходить на карту
+   (слева карта — пустой океан/запад, подложка-градиент держит читаемость). */
+@media (max-width: 1350px) {
+    .geo_sec .sec_head { max-width: 54%; }
+    .geo_sec .xhead_thin { font-size: 21px; margin-bottom: 8px; }
+    .geo_sec .xhead_bold { font-size: 29px; }
+    .geo_lede { margin-top: 14px; font-size: 14px; }
+}
 /* Ниже 1300px секционные заголовки .xhead крупноваты для средних экранов —
    уменьшаем их и перестраиваем часть сеток. Hero сохраняет крупный размер
    (переопределяем ниже). Блок ≤850px идёт позже и перебивает нужное для мобилки. */
 @media (max-width: 1300px) {
-    .xhead_thin { font-size: clamp(30px, 4.6vw, 56px); }
-    .xhead_bold { font-size: clamp(34px, 5.6vw, 70px); }
-    /* hero остаётся крупным, как и был */
-    .hero_title .xhead_thin { font-size: clamp(34px, 6vw, 74px); }
-    .hero_title .xhead_bold { font-size: clamp(40px, 7.4vw, 96px); }
-
-    /* «Почему мы» — 2 колонки вместо 4 */
-    .why_grid { grid-template-columns: repeat(2, 1fr); }
+    .hero_title .xhead_thin { font-size: clamp(26px, 4.2vw, 50px); }
+    .hero_title .xhead_bold { font-size: clamp(30px, 5.2vw, 64px); }
 
     /* Клиенты: плитки с лого — в 3 колонки, карточки компактные
        (меньше паддинг и размер лого), чтобы не вылезали за правый край. */
-    .clients_tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    /* 4 колонки лого сохраняем, вместо этого сужаем левый текстовый блок */
+    .clients_grid { grid-template-columns: 0.8fr 2fr; gap: 40px; }
+    .clients_tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .client_tile { aspect-ratio: 16 / 9; padding: 14px; }
     .client_tile img { max-height: 32px; max-width: 78%; }
 
     /* Гарантии: 4 колонки дают слишком узкие карточки (текст рвётся по словам).
-       3 колонки, сброс спец-спанов, чуть меньше внутренние отступы. */
-    .guar_grid { grid-template-columns: repeat(3, 1fr); }
-    .guar_card { padding: 26px; }
-    .guar_card:first-child { grid-column: auto; }
-    .guar_card:last-child { grid-column: auto; grid-row: auto; }
+       2 колонки (2×2), чуть меньше внутренние отступы. */
+    .guar_grid { grid-template-columns: repeat(2, 1fr); }
+    .guar_card { padding: 22px; }
 
     /* Письма: стопка миниатюр не должна сжиматься и наезжать на текст.
        Контейнер не сжимаем, сами миниатюры делаем компактнее. */
@@ -1342,12 +1543,22 @@ input, textarea { font: inherit; }
     .header_tools > .header_socials { display: none; }
 
     [class$="_inner"] { padding: 0 28px; }
+    /* География: на узких экранах — заголовок сверху, карта снизу на всю ширину.
+       Карта в разметке идёт перед заголовком — порядок возвращаем через flex-order. */
+    .geo_sec { display: flex; flex-direction: column; padding: 72px 0 0; }
+    .geo_map { order: 1; }
+    .geo_sec_inner { position: static; min-height: 0; display: block; }
+    .geo_sec .sec_head { max-width: none; }
+    /* карта — на всю ширину экрана, без рамки/скругления (edge-to-edge), под заголовком,
+       прижата к низу секции (нижний паддинг секции убран выше) */
+    .geo_map { position: relative; width: 100%; margin: 32px 0 0; padding: 0; display: block;
+        background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+    /* мягкая размытость у верхнего края карты — плавный переход от заголовка к карте */
+    .geo_map::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 80px;
+        z-index: 2; pointer-events: none; background: linear-gradient(to bottom, var(--blue_deep), rgba(0,30,70,0)); }
     .clients_grid { grid-template-columns: 1fr; gap: 36px; }
     .contact_grid { grid-template-columns: 1fr; gap: 40px; }
-    .why_grid { grid-template-columns: repeat(2, 1fr); }
     .guar_grid { grid-template-columns: repeat(2, 1fr); }
-    .guar_card:first-child { grid-column: auto; }
-    .guar_card:last-child { grid-column: auto; grid-row: auto; }
     .services_grid { grid-template-columns: 1fr; }
     .production_grid { grid-template-columns: 1fr; gap: 40px; }
     .footer_top_inner { grid-template-columns: 1fr 1fr; }
@@ -1382,27 +1593,24 @@ input, textarea { font: inherit; }
     .burger { display: block; }
 
     .sec { padding: 64px 0; }
+    /* у секции «География» нижний паддинг убран — карта прижата к низу секции */
+    .geo_sec { padding: 64px 0 0; }
+    /* декор — по центру верхней границы секции (не на всю высоту) */
+    .geo_orn.geo_orn_bl { top: 0; left: 50%; width: 280px; height: auto; }
+    .geo_orn.geo_orn_bl.reveal,
+    .geo_orn.geo_orn_bl.reveal.is_in { transform: translate(-50%, -50%); }
     /* длинные слова в заголовках секций переносятся, а не вылезают за край */
     .xhead, .xhead_thin, .xhead_bold {
         overflow-wrap: break-word;
         word-break: break-word;
         hyphens: auto;
     }
-    /* Мобилка: без залипания/параллакса — обычный экран, один фон и заголовок */
-    .hero_sec { height: auto; }
-    .hero_stage { position: static; height: auto; min-height: 100dvh; display: flex; }
-    .hero_slider { transform: none !important; }
-    .hero_slide[data-bg="1"], .hero_slide[data-bg="2"],
-    .hero_slide[data-bg="3"], .hero_slide[data-bg="4"] { display: none; }
-    .hero_content { position: relative; display: flex; flex-direction: column; justify-content: center; max-width: none; }
-    .hero_frame {
-        position: relative;
-        top: auto;
-        transform: none !important;
-        opacity: 1 !important;
-    }
-    .hero_frame[data-frame="1"], .hero_frame[data-frame="2"] { display: none; }
-    .hero_sec_inner { min-height: 100dvh; justify-content: center; padding-top: calc(var(--header_h) + 20px); padding-bottom: 20px; }
+    /* Мобилка: слайдер со стрелками, как на десктопе, но компактнее */
+    .hero_content { max-width: none; }
+    .hero_nav { right: 14px; }
+    .hero_arrow { width: 52px; height: 52px; }
+    .hero_arrow svg { width: 24px; height: 24px; }
+    .hero_sec_inner { justify-content: center; padding-top: calc(var(--header_h) + 20px); padding-bottom: 20px; }
     .stats_strip { display: none; }
     .stat_cell { padding: 18px 18px; }
     .roulette_track { height: 290px; }
@@ -1421,15 +1629,16 @@ input, textarea { font: inherit; }
     .pain_was_txt, .pain_now_txt { font-size: 13px; line-height: 1.4; }
     .pains_head { padding: 0 12px; font-size: 11px; }
     .clients_tiles { grid-template-columns: repeat(2, 1fr); }
+    .client_tile.is_lead { grid-column: auto; grid-row: auto; }
     .geo_map { margin-top: 28px; }
     .geomap_label { font-size: 20px; }
     .geomap_pin--hub .geomap_label { font-size: 24px; }
     .guar_grid { grid-template-columns: 1fr; }
-    .guar_card:first-child { grid-column: auto; }
-    .guar_card:last-child { grid-column: auto; grid-row: auto; }
     .guar_card { padding: 22px; }
     .why_grid { grid-template-columns: 1fr; }
-    .why_card { padding: 20px 18px; }
+    .why_card { padding: 20px 18px; grid-column: auto; }
+    .why_card:nth-child(4),
+    .why_card:nth-child(5) { grid-column: auto; }
     .service_card { padding: 22px; }
     .production_facts { margin-left: -24px; }
     .production_fact { margin-left: 24px; }
@@ -1459,9 +1668,6 @@ input, textarea { font: inherit; }
     .letters_stage { flex-direction: column; }
     .letter_thumb { flex-basis: 150px; margin-right: -55px; }
     .letter_thumb.is_active { margin-right: 0; }
-    .letter_thumb.is_active::before, .letter_thumb.is_active::after { width: 14px; height: 14px; }
-    .letter_thumb.is_active::before { top: 6px; left: 6px; }
-    .letter_thumb.is_active::after { bottom: 6px; right: 6px; }
     .letters_detail { padding-left: 0; margin-top: 26px; }
     .footer_top_inner { grid-template-columns: 1fr; gap: 32px; }
     .projects_top_right { text-align: left; max-width: none; }

@@ -10,29 +10,22 @@
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    /* ---------- Hero: залипающий экран, управляемый скроллом ----------
-       Пока проматывается высокий .hero_sec, сцена .hero_stage залипает. Каждый
-       кадр занимает свою треть скролла и показывается как цельное состояние —
-       без промежуточных: фон и заголовок переключаются дискретно (без наслоения
-       текста и без просвета фона). Пока кадры «крутятся» — шапка спрятана.
-       На мобилке и при prefers-reduced-motion эффект выключен. */
+    /* ---------- Hero: слайдер со стрелками + автопереключение ----------
+       Первый экран — обычный экран на 100dvh. Фон (.hero_slide) и заголовок
+       (.hero_frame) переключаются вместе по кругу: сами каждые INTERVAL мс и по
+       клику на стрелки справа. Вокруг правой стрелки растёт кольцо-прогресс
+       (--ring) — визуальный таймер до следующего слайда; клик сбрасывает его.
+       Предыдущий фон держится непрозрачным под активным — при кроссфейде нет
+       просвета синего фона. При prefers-reduced-motion автопереключение выключено. */
     (function () {
         var hero = document.querySelector('[data-hero]');
         if (!hero) return;
-        var header = document.querySelector('.site_header');
         var slides = Array.prototype.slice.call(hero.querySelectorAll('.hero_slide'));
         var frames = Array.prototype.slice.call(hero.querySelectorAll('.hero_frame'));
-        if (slides.length < 2 && frames.length < 2) return;
+        var n = Math.max(slides.length, frames.length);
+        if (n < 2) return;
 
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var mqMobile = window.matchMedia('(max-width: 850px)');
-        var raf = 0;
-        // Фон и заголовки расцеплены: фото меняются чаще (их больше), заголовки —
-        // своим шагом. Оба — чёткие шаги, без промежуточных состояний.
-        var sActive = 0, sPrev = 0;   // активный и предыдущий фон (prev держит непрозрачность → без просвета)
-        var fActive = -1;             // активный заголовок
-
-        function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+        var sActive = 0, sPrev = 0, fActive = 0, cur = 0;
 
         function setSlide(i) {
             if (i === sActive) return;
@@ -50,47 +43,43 @@
             fActive = i;
             frames.forEach(function (f, k) {
                 f.classList.toggle('is_active', k === fActive);
-                f.style.pointerEvents = k === fActive ? 'auto' : 'none';
+                f.setAttribute('aria-hidden', k === fActive ? 'false' : 'true');
             });
         }
 
-        function update() {
-            raf = 0;
-            var total = hero.offsetHeight - window.innerHeight;
-            var p = total > 0 ? clamp01(-hero.getBoundingClientRect().top / total) : 0;
-            if (slides.length) setSlide(Math.min(slides.length - 1, Math.floor(p * slides.length)));
-            if (frames.length) setFrame(Math.min(frames.length - 1, Math.floor(p * frames.length)));
-            // Шапка спрятана, пока экран залип и слайды крутятся
-            if (header) header.classList.toggle('hero_hide', p > 0.001 && p < 0.999);
+        var INTERVAL = 6000;   // мс на слайд
+        var prev = hero.querySelector('.hero_arrow_prev');
+        var next = hero.querySelector('.hero_arrow_next');
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var elapsed = 0, last = 0;
+
+        function setRing(p) {
+            if (next) next.style.setProperty('--ring', (p * 360) + 'deg');
         }
 
-        function onScroll() { if (!raf) raf = requestAnimationFrame(update); }
-
-        function disable() {
-            window.removeEventListener('scroll', onScroll);
-            hero.style.height = '100dvh';
-            if (header) header.classList.remove('hero_hide');
-            sActive = 0; sPrev = 0; fActive = 0;
-            slides.forEach(function (s, k) {
-                s.classList.toggle('is_active', k === 0);
-                s.style.opacity = k === 0 ? '1' : '0';
-                s.style.zIndex = '';
-            });
-            frames.forEach(function (f, k) {
-                f.classList.toggle('is_active', k === 0);
-                f.style.pointerEvents = k === 0 ? 'auto' : 'none';
-            });
+        function go(i) {
+            cur = (i % n + n) % n;
+            if (slides.length) setSlide(Math.min(slides.length - 1, cur));
+            if (frames.length) setFrame(Math.min(frames.length - 1, cur));
+            elapsed = 0;       // сброс таймера на любую смену слайда
+            setRing(0);
         }
 
-        function setup() {
-            if (reduce || mqMobile.matches) { disable(); return; }
-            hero.style.height = '';
-            window.addEventListener('scroll', onScroll, { passive: true });
-            update();
+        function tick(now) {
+            var dt = last ? now - last : 0;
+            last = now;
+            if (dt > 250) dt = 0;          // вкладка была скрыта / долгая пауза — не прыгаем
+            elapsed += dt;
+            if (elapsed >= INTERVAL) go(cur + 1);
+            else setRing(elapsed / INTERVAL);
+            requestAnimationFrame(tick);
         }
 
-        setup();
-        window.addEventListener('resize', setup, { passive: true });
+        if (prev) prev.addEventListener('click', function () { go(cur - 1); });
+        if (next) next.addEventListener('click', function () { go(cur + 1); });
+
+        go(0);
+        if (!reduce) requestAnimationFrame(tick);
     })();
 
     /* ---------- Счётчики в hero (рост чисел после загрузки) ---------- */
@@ -211,21 +200,6 @@
         // Ссылки на страницы проектов. На многостраничнике проставить сюда адреса вида '/proekty/huawei'.
         // Пока пусто → кнопка «Подробнее» ведёт на '#projects' (заглушка).
         var LINKS = {};
-        var DESCS = {
-            'Кейс': 'Галерея проекта — листайте фотографии по точкам внизу слайда.',
-            'Centrum': 'Стенд транспортно-логистической компании на TransLogistica Uzbekistan.',
-            'РРПК': 'Павильон Русской рыбопромышленной компании на UzFood 2025.',
-            'Yandex': 'Стенд Yandex на Tashkent International Forum.',
-            'HUAWEI': 'Технологичный стенд HUAWEI на ICTWeek 2025, 140 м².',
-            'KOC Construction': 'Корпоративный стенд KOC Construction на TIIF.',
-            'Wildberries': 'Двухэтажный стенд маркетплейса Wildberries.',
-            'EasyBooking': 'Стенд сервиса бронирования на TITF, 156 м².',
-            'Nord Minerals': 'Стенд горнодобывающей компании на MiningMetals.',
-            'ТМХ': 'Стенд Трансмашхолдинга на Иннопроме 2025.',
-            'Белнефтехим': 'Национальный павильон концерна «Белнефтехим» на Иннопроме.',
-            'Санкт-Петербург': 'Стенд Санкт-Петербурга на TITF 2023.',
-            'Chorbog': 'Стенд Chorbog на Eco Expo Central Asia.'
-        };
         var descTimer;
         function updateDesc(it) {
             if (!descBox) return;
@@ -235,7 +209,6 @@
                 var name = it.querySelector('.roulette_item_name').textContent;
                 descBox.querySelector('.roulette_desc_name').textContent = name;
                 descBox.querySelector('.roulette_desc_meta').textContent = it.querySelector('.roulette_item_meta').textContent;
-                descBox.querySelector('.roulette_desc_text').textContent = DESCS[name] || '';
                 if (moreLink) moreLink.href = LINKS[name] || '#projects';
                 descBox.classList.add('is_show'); // чуть позже — плавно появляется
             }, 380);
@@ -246,7 +219,7 @@
             return {
                 m: 10,
                 iw: mobile ? 160 : 230,
-                aw: mobile ? Math.round(window.innerWidth * 0.78) : 720
+                aw: mobile ? Math.round(window.innerWidth * 0.78) : 400
             };
         }
         function centerOf(idx) {
@@ -371,21 +344,11 @@
         var dots = Array.prototype.slice.call(dotsBox.children);
 
         function render() {
-            // FLIP: запоминаем позиции до переупорядочивания
-            var firsts = thumbs.map(function (t) { return t.getBoundingClientRect().left; });
+            // без анимации перелистывания: активный слот остаётся на месте,
+            // просто переключаем, какое изображение в нём показано
             thumbs.forEach(function (t, i) { t.classList.toggle('is_active', i === active); });
             contents.forEach(function (c, i) { c.classList.toggle('is_active', i === active); });
             dots.forEach(function (d, i) { d.classList.toggle('is_active', i === active); });
-            // проигрываем сдвиг на новые позиции
-            thumbs.forEach(function (t, i) {
-                var dx = firsts[i] - t.getBoundingClientRect().left;
-                if (!dx) return;
-                t.style.transition = 'none';
-                t.style.transform = 'translateX(' + dx + 'px)';
-                void t.offsetWidth;
-                t.style.transition = 'transform .5s cubic-bezier(.4,0,.1,1)';
-                t.style.transform = '';
-            });
         }
         thumbs.forEach(function (t, i) {
             t.addEventListener('click', function (e) {
@@ -449,9 +412,12 @@
             return chars;
         }
 
-        function type(chars) {
+        function type(chars, head) {
+            var gen = (head._gen || 0) + 1;   // отменяем незавершённую печать при повторном запуске
+            head._gen = gen;
             var i = 0;
             (function step() {
+                if (head._gen !== gen) return;   // печать перебита новым запуском
                 if (i >= chars.length) return;
                 chars[i].classList.add('is_on');
                 i++;
@@ -466,12 +432,27 @@
                 io.unobserve(h);
                 if (h.dataset.typed) return;
                 h.dataset.typed = '1';
-                type(h._chars);
+                type(h._chars, h);
             });
         }, { threshold: 0.3, rootMargin: '0px 0px -8% 0px' });
 
         heads.forEach(function (h) {
             h._chars = split(h); // сразу разбиваем → место занято скрытыми символами
+
+            // Заголовки hero-слайдера все сразу во вьюпорте, поэтому печатаем их
+            // не по появлению, а каждый раз при активации слайда (класс is_active).
+            if (h.classList.contains('hero_frame')) {
+                var retype = function () {
+                    h._chars.forEach(function (c) { c.classList.remove('is_on'); });
+                    type(h._chars, h);
+                };
+                if (h.classList.contains('is_active')) retype();
+                new MutationObserver(function () {
+                    if (h.classList.contains('is_active')) retype();
+                }).observe(h, { attributes: true, attributeFilter: ['class'] });
+                return;
+            }
+
             io.observe(h);
         });
         root.classList.remove('typing_on');
