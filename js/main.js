@@ -196,10 +196,6 @@
         var active = 3;
 
         var descBox = document.getElementById('roulette_desc');
-        var moreLink = descBox ? descBox.querySelector('.roulette_desc_more') : null;
-        // Ссылки на страницы проектов. На многостраничнике проставить сюда адреса вида '/proekty/huawei'.
-        // Пока пусто → кнопка «Подробнее» ведёт на '#projects' (заглушка).
-        var LINKS = {};
         var descTimer;
         function updateDesc(it) {
             if (!descBox) return;
@@ -209,7 +205,6 @@
                 var name = it.querySelector('.roulette_item_name').textContent;
                 descBox.querySelector('.roulette_desc_name').textContent = name;
                 descBox.querySelector('.roulette_desc_meta').textContent = it.querySelector('.roulette_item_meta').textContent;
-                if (moreLink) moreLink.href = LINKS[name] || '#projects';
                 descBox.classList.add('is_show'); // чуть позже — плавно появляется
             }, 380);
         }
@@ -218,8 +213,8 @@
             var mobile = window.matchMedia('(max-width: 850px)').matches;
             return {
                 m: 10,
-                iw: mobile ? 160 : 230,
-                aw: mobile ? Math.round(window.innerWidth * 0.78) : 400
+                iw: mobile ? 160 : 330,
+                aw: mobile ? Math.round(window.innerWidth * 0.78) : 490
             };
         }
         function centerOf(idx) {
@@ -344,8 +339,15 @@
         var dots = Array.prototype.slice.call(dotsBox.children);
 
         function render() {
-            // без анимации перелистывания: активный слот остаётся на месте,
-            // просто переключаем, какое изображение в нём показано
+            // активная миниатюра всегда в среднем слоте стопки; остальные
+            // заполняют оставшиеся слоты, сохраняя свой относительный порядок
+            var mid = Math.floor((thumbs.length - 1) / 2);
+            var slot = 0;
+            thumbs.forEach(function (t, i) {
+                if (i === active) { t.style.order = mid; return; }
+                if (slot === mid) slot++;
+                t.style.order = slot++;
+            });
             thumbs.forEach(function (t, i) { t.classList.toggle('is_active', i === active); });
             contents.forEach(function (c, i) { c.classList.toggle('is_active', i === active); });
             dots.forEach(function (d, i) { d.classList.toggle('is_active', i === active); });
@@ -363,6 +365,29 @@
                 render();
             });
         });
+
+        // листание свайпами (мобильный): горизонтальный жест переключает отзыв,
+        // вертикальный не трогаем — прокрутка страницы работает как обычно
+        var slider = document.querySelector('.letters_slider');
+        if (slider) {
+            var sx = 0, sy = 0, tracking = false;
+            slider.addEventListener('touchstart', function (e) {
+                if (e.touches.length !== 1) { tracking = false; return; }
+                sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+            }, { passive: true });
+            slider.addEventListener('touchend', function (e) {
+                if (!tracking) return;
+                tracking = false;
+                var t = e.changedTouches[0];
+                var dx = t.clientX - sx, dy = t.clientY - sy;
+                if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+                active = dx < 0
+                    ? (active + 1) % thumbs.length
+                    : (active - 1 + thumbs.length) % thumbs.length;
+                render();
+            }, { passive: true });
+        }
+
         render();
     })();
 
@@ -507,5 +532,23 @@
                 activate(tabs[next].getAttribute('data-step'));
             });
         });
+    })();
+
+    /* ---------- Плавающие контакты: скрыты на первом экране и у подвала ---------- */
+    (function () {
+        var fc = document.querySelector('.float_contacts');
+        if (!fc) return;
+        var hero = document.querySelector('.hero_sec');
+        var footer = document.querySelector('.site_footer');
+        if (!('IntersectionObserver' in window)) { fc.classList.add('is_visible'); return; }
+        var heroVisible = true, footerVisible = false;
+        function update() { fc.classList.toggle('is_visible', !heroVisible && !footerVisible); }
+        if (hero) new IntersectionObserver(function (e) {
+            heroVisible = e[0].isIntersecting; update();
+        }, { threshold: 0 }).observe(hero);
+        if (footer) new IntersectionObserver(function (e) {
+            footerVisible = e[0].isIntersecting; update();
+        }, { threshold: 0 }).observe(footer);
+        update();
     })();
 })();

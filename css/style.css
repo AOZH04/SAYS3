@@ -145,6 +145,7 @@ input, textarea { font: inherit; }
     color: #111318;
 }
 .xhead_bold.is_ink { color: #111318; }
+.geo_sec_inner .xhead_bold { line-height: 1.12; }
 .sec_eyebrow { color: var(--blue); margin-bottom: 26px; }
 
 /* Одинарный заголовок поменьше */
@@ -373,6 +374,8 @@ input, textarea { font: inherit; }
     transition: background-color .2s;
 }
 .header_social:hover { background: var(--blue_bright); }
+.header_social[aria-label="Telegram"]:hover { background: #27A7E7; }
+.header_social[aria-label="WhatsApp"]:hover { background: #25D366; }
 .header_social svg { width: 17px; height: 17px; fill: #fff; }
 
 .header_cta { height: 42px; padding: 0 22px; font-size: 14px; }
@@ -597,8 +600,8 @@ input, textarea { font: inherit; }
 /* ============================================================
    СЕКЦИИ — общий ритм
    ============================================================ */
-.sec { padding: 92px 0; }
-.sec_head { margin-bottom: 54px; }
+.sec { padding: 40px 0; }
+.sec_head { margin-bottom: 36px; }
 .sec_head_row {
     display: flex;
     align-items: flex-end;
@@ -620,18 +623,18 @@ input, textarea { font: inherit; }
 .roulette_viewport { overflow: visible; }
 .roulette_track {
     display: flex;
-    align-items: flex-end;
-    height: 360px; /* = высота активного слайда → строка не меняет высоту при переключении, нет вертикального скачка */
+    align-items: center; /* центры всех слайдов на одной горизонтальной линии */
+    height: 444px; /* = высота активного слайда → строка не меняет высоту при переключении, нет вертикального скачка */
     transition: transform .5s cubic-bezier(.4,0,.1,1);
     will-change: transform;
 }
 .roulette_item {
     position: relative;
     flex: none;
-    width: 230px;
-    height: 165px; /* превью ниже активного слайда → сидят в нижней полосе, верх свободен под боковые блоки */
+    width: 330px;
+    height: 236px; /* превью ниже активного слайда → сидят в нижней полосе, верх свободен под боковые блоки */
     margin: 0 10px;
-    border-radius: var(--radius);
+    border-radius: 0;
     overflow: hidden;
     background: var(--tile);
     cursor: pointer;
@@ -643,7 +646,7 @@ input, textarea { font: inherit; }
     filter: grayscale(1) contrast(0.96);
     transition: filter .45s, transform .6s;
 }
-.roulette_item.is_active { width: 400px; height: 360px; }
+.roulette_item.is_active { width: 490px; height: 444px; }
 .roulette_item.is_active img { filter: none; }
 
 /* Галерея фото внутри слайда проекта (слайдер в слайдере) */
@@ -674,7 +677,7 @@ input, textarea { font: inherit; }
 .rgal_dot + .rgal_dot { margin-left: 13px; }
 .rgal_dot.is_active { background: #fff; transform: scale(1.3); }
 /* наведение: фото остаётся ч/б, сзади — синяя подсветка */
-.roulette_item:hover { box-shadow: 0 14px 46px rgba(0, 47, 108, 0.55); }
+.roulette_item:hover { box-shadow: 0 26px 46px rgba(0,47,108,0.9), 0 -8px 24px rgba(0,47,108,0.5); }
 .roulette_item_cap {
     position: absolute;
     left: 0; right: 0; bottom: 0;
@@ -688,13 +691,17 @@ input, textarea { font: inherit; }
 .roulette_item_name { font-family: var(--ff_disp); font-weight: 700; text-transform: uppercase; font-size: 18px; }
 .roulette_item_meta { font-size: 12px; color: rgba(255,255,255,0.8); margin-top: 3px; }
 
-/* Выносное описание справа сверху активного слайда — прозрачная плашка, вынесена за край слайда */
+/* Описание — внутри активного слайда, в правом верхнем углу, на матовом стекле */
 .roulette_desc {
     position: absolute;
-    top: 0; /* верх плашки по верхней границе активного слайда */
-    left: calc(50% + 214px); /* правее правого края активного слайда (половина 400 + зазор) */
-    width: 200px;
-    padding: 0;
+    top: 0; /* прижата к верхнему краю слайда */
+    right: calc(50% - 245px); /* правый край плашки по правому краю слайда (490/2 = 245) */
+    width: 214px;
+    max-width: calc(50% - 24px);
+    padding: 15px 17px;
+    background: rgba(10, 22, 46, 0.24);
+    border-left: 1px solid rgba(255, 255, 255, 0.16);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     z-index: 5;
     opacity: 0;
     transform: translateY(10px);
@@ -702,38 +709,13 @@ input, textarea { font: inherit; }
     pointer-events: none;
 }
 .roulette_desc.is_show { opacity: 1; transform: none; }
-/* Блок «Смотреть все» — слева от активного слайда, зеркально к .roulette_desc справа */
-.roulette > .projects_top_right {
-    position: absolute;
-    top: 0;
-    right: calc(50% + 214px);
-    width: 200px;
-    max-width: none;
-    text-align: right;
-    z-index: 5;
-}
-.roulette > .projects_top_right .circle_link { justify-content: flex-end; }
+/* Блок «Смотреть все» — справа от заголовка секции, у правого края страницы */
+.projects_top_right .circle_link { justify-content: flex-end; }
 /* кружок чуть меньше — примерно в высоту кнопки «Подробнее» (≈41px) */
-.roulette > .projects_top_right .circle_btn { width: 41px; height: 41px; }
-.roulette > .projects_top_right .circle_btn svg { width: 17px; height: 17px; }
-.roulette_desc_name { font-family: var(--ff_disp); font-weight: 700; text-transform: uppercase; font-size: 21px; line-height: 1.05; color: var(--ink); }
-.roulette_desc_meta { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--blue); }
-.roulette_desc_more {
-    display: inline-flex;
-    align-items: center;
-    margin-top: 20px;
-    padding: 9px 17px;
-    border: 1.5px solid rgba(0, 47, 108, 0.28);
-    border-radius: var(--radius_pill);
-    font-weight: 600;
-    font-size: 13px;
-    color: var(--blue);
-    pointer-events: none; /* кликабельна только когда плашка показана */
-    transition: background-color .2s, border-color .2s, color .2s;
-}
-.roulette_desc.is_show .roulette_desc_more { pointer-events: auto; }
-.roulette_desc_more:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
-.roulette_desc_more svg { width: 14px; height: 14px; margin-left: 7px; stroke: currentColor; fill: none; stroke-width: 2; }
+.projects_top_right .circle_btn { width: 41px; height: 41px; }
+.projects_top_right .circle_btn svg { width: 17px; height: 17px; }
+.roulette_desc_name { font-family: var(--ff_disp); font-weight: 700; text-transform: uppercase; font-size: 18px; line-height: 1.08; color: #fff; }
+.roulette_desc_meta { margin-top: 8px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.8); }
 /* активный слайд компактный → боковые блоки (описание справа, «Смотреть все»
    слева) помещаются вплоть до 851px. Подпись на самом слайде при этом прячем. */
 @media (min-width: 851px) {
@@ -744,15 +726,13 @@ input, textarea { font: inherit; }
     .projects_top { justify-content: center; }
     .projects_top .xhead { text-align: center; }
     .roulette_desc { display: none; }
-    .roulette > .projects_top_right {
-        position: static;
-        right: auto;
+    .projects_top_right {
         width: 100%;
         max-width: 620px;
         text-align: left;
         margin-top: 30px;
     }
-    .roulette > .projects_top_right .circle_link { justify-content: flex-start; }
+    .projects_top_right .circle_link { justify-content: flex-start; }
 }
 
 .roulette_arrows { display: flex; justify-content: center; margin-top: 34px; }
@@ -858,14 +838,8 @@ input, textarea { font: inherit; }
     grid-template-columns: repeat(5, 1fr);
     gap: 20px;
 }
-/* первая карточка — заголовок секции */
-.why_card.is_head { display: flex; flex-direction: column; justify-content: center; }
-/* 0 — сетка-клетка (свой паттерн для карточки-заголовка) */
-.why_card.is_head::before {
-    background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0 1px, transparent 1px 26px),
-        repeating-linear-gradient(90deg, rgba(0,0,0,0.06) 0 1px, transparent 1px 26px);
-}
+/* первая карточка — заголовок секции; текст по верхнему краю, без текстуры */
+.why_card.is_head { display: flex; flex-direction: column; justify-content: flex-start; }
 /* заголовок оформлен как why_card_num (крупная строка) + why_card_unit (мелкая),
    чтобы первая карточка не отличалась от остальных */
 .why_card.is_head .xhead_thin {
@@ -897,27 +871,22 @@ input, textarea { font: inherit; }
     opacity: 0.7;
 }
 .why_card > * { position: relative; z-index: 1; }
-/* 1 — диагональные тонкие линии */
+/* у всех карточек — концентрические круги (как на угловой), центр у каждой свой угол */
 .why_card:nth-child(2)::before {
-    background: repeating-linear-gradient(135deg,
-        rgba(255,255,255,0.09) 0 1px,
-        transparent 1px 22px);
+    background: repeating-radial-gradient(circle at 0% 0%,
+        rgba(255,255,255,0.08) 0 2px, transparent 2px 24px);
 }
-/* 2 — круговой (радиусы) */
 .why_card:nth-child(3)::before {
-    background: repeating-radial-gradient(circle at 80% 28%,
-        rgba(255,255,255,0.07) 0 2px,
-        transparent 2px 24px);
+    background: repeating-radial-gradient(circle at 100% 0%,
+        rgba(255,255,255,0.08) 0 2px, transparent 2px 24px);
 }
-/* 3 — точечная сетка */
 .why_card:nth-child(4)::before {
-    background: radial-gradient(rgba(255,255,255,0.18) 1.6px, transparent 1.7px) 0 0 / 22px 22px;
+    background: repeating-radial-gradient(circle at 0% 100%,
+        rgba(255,255,255,0.08) 0 2px, transparent 2px 24px);
 }
-/* 4 — диагональная тонкая клетка */
 .why_card:nth-child(5)::before {
-    background:
-        repeating-linear-gradient(45deg, rgba(255,255,255,0.14) 0 1.5px, transparent 1.5px 18px),
-        repeating-linear-gradient(-45deg, rgba(255,255,255,0.14) 0 1.5px, transparent 1.5px 18px);
+    background: repeating-radial-gradient(circle at 100% 100%,
+        rgba(255,255,255,0.08) 0 2px, transparent 2px 24px);
 }
 .why_card_num { font-family: var(--ff_disp); font-weight: 700; font-size: 40px; color: #fff; line-height: 1; }
 .why_card_unit { font-family: var(--ff); font-weight: 500; font-size: 17px; color: rgba(255,255,255,0.68); }
@@ -952,8 +921,20 @@ input, textarea { font: inherit; }
     align-items: center;
     justify-content: center;
     padding: 24px;
+    position: relative;
     box-shadow: 0 16px 42px rgba(0,47,108,0);
     transition: background-color .3s ease, border-color .3s ease, box-shadow .35s ease;
+}
+/* слой для зацикленной подсветки (белый фон + синяя тень) — отдельно от самой плитки,
+   чтобы останавливать подсветку, не трогая входную анимацию tile_rise */
+.client_tile::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    z-index: 0;
+    pointer-events: none;
+    box-shadow: 0 16px 42px rgba(0,47,108,0);
 }
 .client_tile img {
     max-width: 82%;
@@ -964,34 +945,70 @@ input, textarea { font: inherit; }
     filter: grayscale(1);
     opacity: 0.66;
     transition: opacity .3s, filter .3s;
+    position: relative;
+    z-index: 1;
 }
 .client_tile:hover { background: #fff; box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
 .client_tile:hover img { filter: none; opacity: 1; }
+/* Наведение на ЛЮБУЮ плитку сетки прекращает фоновую подсветку у всех плиток.
+   Останавливаем только подсветку (::before и логотипы); входную анимацию плитки
+   (tile_rise) не трогаем — поэтому при уходе курсора плитки не пропадают. */
+.clients_tiles.is_in:hover .client_tile::before { animation: none; }
+.clients_tiles.is_in:hover .client_tile img { animation: none; }
+/* Плитка под курсором — полный hover-вид */
+.clients_tiles.is_in .client_tile:hover { background: #fff; box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
+.clients_tiles.is_in .client_tile:hover img { filter: none; opacity: 1; }
 
-/* Поочерёдное появление плиток снизу вверх */
+/* Фоновая подсветка по одному в хаотичном порядке: лого загорается цветом,
+   плитка в тот же момент белеет и получает синюю тень — как будто навели. */
+@keyframes client_idle_glow {
+    0%, 90%, 100% { filter: grayscale(1); opacity: 0.66; }
+    95% { filter: grayscale(0); opacity: 1; }
+}
+@keyframes client_tile_glow {
+    0%, 90%, 100% { background-color: rgba(255, 255, 255, 0); box-shadow: 0 16px 42px rgba(0,47,108,0); }
+    95% { background-color: #fff; box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
+}
+
+/* Поочерёдное появление плиток снизу вверх + зацикленная подсветка. Обе анимации
+   стартуют при is_in; плитка и её лого делят один glow-delay (--gd), поэтому синяя
+   тень и цвет лого вспыхивают синхронно. --ed — задержка входа плитки. */
 .clients_tiles.reveal { opacity: 1; transform: none; }
 .client_tile { opacity: 0; }
-.clients_tiles.is_in .client_tile { animation: tile_rise .55s ease both; }
+.clients_tiles.is_in .client_tile {
+    animation: tile_rise .55s ease both;
+    animation-delay: var(--ed, 0s);
+}
+.clients_tiles.is_in .client_tile::before {
+    animation: client_tile_glow 12s ease-in-out infinite;
+    animation-delay: var(--gd, 0s);
+}
+.clients_tiles.is_in .client_tile img {
+    animation: client_idle_glow 12s ease-in-out infinite;
+    animation-delay: var(--gd, 0s);
+}
 @keyframes tile_rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
-.clients_tiles.is_in .client_tile:nth-child(1) { animation-delay: 0s; }
-.clients_tiles.is_in .client_tile:nth-child(2) { animation-delay: .07s; }
-.clients_tiles.is_in .client_tile:nth-child(3) { animation-delay: .14s; }
-.clients_tiles.is_in .client_tile:nth-child(4) { animation-delay: .21s; }
-.clients_tiles.is_in .client_tile:nth-child(5) { animation-delay: .28s; }
-.clients_tiles.is_in .client_tile:nth-child(6) { animation-delay: .35s; }
-.clients_tiles.is_in .client_tile:nth-child(7) { animation-delay: .42s; }
-.clients_tiles.is_in .client_tile:nth-child(8) { animation-delay: .49s; }
-.clients_tiles.is_in .client_tile:nth-child(9) { animation-delay: .56s; }
-.clients_tiles.is_in .client_tile:nth-child(10) { animation-delay: .63s; }
-.clients_tiles.is_in .client_tile:nth-child(11) { animation-delay: .70s; }
-.clients_tiles.is_in .client_tile:nth-child(12) { animation-delay: .77s; }
-.clients_tiles.is_in .client_tile:nth-child(13) { animation-delay: .84s; }
-.clients_tiles.is_in .client_tile:nth-child(14) { animation-delay: .91s; }
-.clients_tiles.is_in .client_tile:nth-child(15) { animation-delay: .98s; }
-.clients_tiles.is_in .client_tile:nth-child(16) { animation-delay: 1.05s; }
+.clients_tiles.is_in .client_tile:nth-child(1)  { --ed: 0s;    --gd: -5.25s; }
+.clients_tiles.is_in .client_tile:nth-child(2)  { --ed: .07s;  --gd: -1.5s; }
+.clients_tiles.is_in .client_tile:nth-child(3)  { --ed: .14s;  --gd: -9s; }
+.clients_tiles.is_in .client_tile:nth-child(4)  { --ed: .21s;  --gd: -3.75s; }
+.clients_tiles.is_in .client_tile:nth-child(5)  { --ed: .28s;  --gd: -11.25s; }
+.clients_tiles.is_in .client_tile:nth-child(6)  { --ed: .35s;  --gd: 0s; }
+.clients_tiles.is_in .client_tile:nth-child(7)  { --ed: .42s;  --gd: -6.75s; }
+.clients_tiles.is_in .client_tile:nth-child(8)  { --ed: .49s;  --gd: -2.25s; }
+.clients_tiles.is_in .client_tile:nth-child(9)  { --ed: .56s;  --gd: -10.5s; }
+.clients_tiles.is_in .client_tile:nth-child(10) { --ed: .63s;  --gd: -4.5s; }
+.clients_tiles.is_in .client_tile:nth-child(11) { --ed: .70s;  --gd: -8.25s; }
+.clients_tiles.is_in .client_tile:nth-child(12) { --ed: .77s;  --gd: -0.75s; }
+.clients_tiles.is_in .client_tile:nth-child(13) { --ed: .84s;  --gd: -6s; }
+.clients_tiles.is_in .client_tile:nth-child(14) { --ed: .91s;  --gd: -9.75s; }
+.clients_tiles.is_in .client_tile:nth-child(15) { --ed: .98s;  --gd: -3s; }
+.clients_tiles.is_in .client_tile:nth-child(16) { --ed: 1.05s; --gd: -7.5s; }
 @media (prefers-reduced-motion: reduce) {
     .client_tile { opacity: 1; }
     .clients_tiles.is_in .client_tile { animation: none; }
+    .clients_tiles.is_in .client_tile::before { animation: none; }
+    .clients_tiles.is_in .client_tile img { animation: none; }
 }
 
 /* ============================================================
@@ -1023,13 +1040,15 @@ input, textarea { font: inherit; }
 }
 @media (prefers-reduced-motion: reduce) {
     .geo_orn.is_in .orn_ln { animation: none; }
+    .geomap_pin--point .geomap_dot,
+    .geomap_pin--point .geomap_halo { animation: none; }
 }
 /* лёгкая тень — держит читаемость заголовка там, где он заходит на карту */
 .geo_sec .xhead_thin { color: rgba(255,255,255,0.65); line-height: 1.15; margin-bottom: 12px; text-shadow: 0 2px 16px rgba(0,8,24,0.55); }
 .geo_sec .xhead_bold { color: #fff; text-shadow: 0 2px 16px rgba(0,8,24,0.55); }
 .geo_lede { color: rgba(255,255,255,0.72); margin-top: 32px; max-width: 560px; text-shadow: 0 2px 14px rgba(0,8,24,0.5); }
 /* карта — в потоке справа: задаёт высоту секции и касается её верхнего и нижнего края */
-.geo_map { position: relative; z-index: 1; width: 62%; margin: 0 0 0 auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
+.geo_map { position: relative; z-index: 1; width: 70%; margin: 0 0 0 auto; padding: 0; background: transparent; border: 0; box-shadow: none; }
 .geomap_svg { display: block; width: 100%; height: auto; }
 .geomap_land path { fill: #0B3063; stroke: rgba(170,200,245,0.22); stroke-width: 0.6; vector-effect: non-scaling-stroke; }
 .geomap_arc { fill: none; stroke: rgba(125,175,240,0.26); stroke-width: 1.3; stroke-linecap: round; }
@@ -1041,6 +1060,27 @@ input, textarea { font: inherit; }
 .geomap_pin--office .geomap_label { fill: rgba(255,255,255,0.86); font-weight: 600; }
 .geomap_pin--hub .geomap_label { font-size: 16px; font-weight: 700; fill: #FFFFFF; }
 @keyframes geomap_pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.28); } }
+/* точки городов — хаотичное мерцание по очереди (каждая загорается в свой момент) */
+.geomap_pin--point .geomap_dot { transform-box: fill-box; transform-origin: center; animation: geomap_twinkle_dot 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+.geomap_pin--point .geomap_halo { animation: geomap_twinkle_halo 7s ease-in-out infinite; animation-delay: var(--fd, 0s); }
+.geomap_pins > .geomap_pin:nth-child(3)  { --fd: -0.5s; }
+.geomap_pins > .geomap_pin:nth-child(4)  { --fd: -4.2s; }
+.geomap_pins > .geomap_pin:nth-child(5)  { --fd: -2.1s; }
+.geomap_pins > .geomap_pin:nth-child(6)  { --fd: -6.0s; }
+.geomap_pins > .geomap_pin:nth-child(7)  { --fd: -1.3s; }
+.geomap_pins > .geomap_pin:nth-child(8)  { --fd: -5.1s; }
+.geomap_pins > .geomap_pin:nth-child(9)  { --fd: -3.3s; }
+.geomap_pins > .geomap_pin:nth-child(10) { --fd: -6.6s; }
+@keyframes geomap_twinkle_dot {
+    0%, 80%, 100% { fill: #8FB4EC; opacity: .7; transform: scale(1); }
+    87% { fill: #FFFFFF; opacity: 1; transform: scale(1.55); }
+    93% { fill: #CFE0FB; opacity: .9; transform: scale(1.12); }
+}
+@keyframes geomap_twinkle_halo {
+    0%, 80%, 100% { opacity: .4; }
+    87% { opacity: 1; }
+    93% { opacity: .55; }
+}
 
 /* ============================================================
    ГАРАНТИИ
@@ -1051,7 +1091,7 @@ input, textarea { font: inherit; }
 /* .reveal (ниже в файле) задаёт свой transition — повышаем специфичность, чтобы
    сохранить плавное появление (opacity/transform) и добавить плавную синюю тень */
 .guar_card.reveal { transition: opacity .7s ease, transform .7s ease, box-shadow .35s ease; }
-.guar_card:hover { box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
+.guar_card:hover { box-shadow: 0 26px 46px rgba(0,47,108,0.9), 0 -8px 24px rgba(0,47,108,0.5); }
 /* серый прочерчивающийся декор-линии (как на карточках услуг), центром по вертикали на правой границе */
 .guar_card_orn {
     position: absolute; top: 0; right: 0;
@@ -1079,9 +1119,7 @@ input, textarea { font: inherit; }
     .guar_card.is_in .orn_ln,
     .guar_card.is_in:hover .orn_ln { animation: none; }
 }
-.guar_card_ic, .guar_card_title, .guar_card_text { position: relative; z-index: 1; }
-.guar_card_ic { width: 46px; height: 46px; border-radius: 12px; background: rgba(0,47,108,0.08); display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
-.guar_card_ic svg { width: 24px; height: 24px; stroke: var(--blue); fill: none; }
+.guar_card_title, .guar_card_text { position: relative; z-index: 1; }
 .guar_card_title { font-weight: 600; font-size: 19px; margin-bottom: 10px; color: var(--blue); }
 .guar_card_text { color: var(--muted); font-size: 15px; }
 
@@ -1137,28 +1175,43 @@ input, textarea { font: inherit; }
 /* ============================================================
    ПИСЬМА
    ============================================================ */
-.letters_sec { background: var(--bg); }
-.letters_slider { margin-top: 50px; position: relative; }
-.letters_stage { display: flex; align-items: flex-start; }
-.letters_left { flex: 0 1 auto; min-width: 0; }
-.letters_thumbs { display: flex; align-items: flex-start; }
+.letters_sec { background: var(--bg); position: relative; overflow: hidden; }
+/* декор у правого края секции — точечная сетка (как на карточках «Почему мы») */
+.letters_sec::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    right: 0;
+    width: 200px;
+    background: radial-gradient(rgba(0,47,108,0.16) 1.6px, transparent 1.7px) 0 0 / 22px 22px;
+    -webkit-mask-image: linear-gradient(to left, #000, transparent);
+    mask-image: linear-gradient(to left, #000, transparent);
+    pointer-events: none;
+    z-index: 0;
+}
+.letters_slider { margin-top: 50px; position: relative; z-index: 1; }
+.letters_stage { display: flex; align-items: center; }
+/* две равные половины: слайдер — в левой (центрируется), текст — в правой */
+.letters_left { flex: 1 1 0; min-width: 0; }
+.letters_thumbs { display: flex; align-items: flex-start; justify-content: center; }
 .letter_thumb {
     position: relative;
-    flex: 0 0 265px;
+    flex: 0 0 240px;
     aspect-ratio: 724 / 1024;     /* пропорции скана письма — не обрезает по бокам */
-    margin-right: -100px;         /* наложение картинок друг на друга */
+    margin: 0 -52px;              /* симметричное наложение картинок друг на друга */
     cursor: pointer;
     opacity: 0.6;
     filter: grayscale(1);
-    order: 0;
     transition: opacity .45s ease, filter .45s ease;
 }
 .letter_thumb img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; box-shadow: 0 14px 34px rgba(0,0,0,0.14); }
-.letter_thumb.is_active { order: 1; margin-right: 0; opacity: 1; filter: none; cursor: default; z-index: 3; }
+/* активная миниатюра — по центру стопки (порядок слота задаётся в JS), поверх остальных */
+.letter_thumb.is_active { opacity: 1; filter: none; cursor: default; z-index: 3; }
 /* акцент активного письма — синяя тень сзади (вместо уголков-фокуса) */
 .letter_thumb.is_active img { box-shadow: 0 18px 46px rgba(0,47,108,0.4); }
-.letters_detail { flex: 1 1 auto; min-width: 0; padding-left: 48px; }
-.letter_content { display: none; max-width: 680px; }
+.letters_detail { flex: 1 1 0; min-width: 0; padding-left: 40px; }
+.letter_content { display: none; max-width: 480px; }
 .letter_content.is_active { display: block; animation: steps_fade .5s ease both; }
 .letter_company { font-family: var(--ff_disp); font-weight: 700; text-transform: uppercase; font-size: 24px; color: var(--blue); margin-bottom: 18px; }
 .letter_body p { color: var(--muted); font-size: 15px; }
@@ -1286,7 +1339,24 @@ input, textarea { font: inherit; }
 /* ============================================================
    ПЛАВАЮЩИЕ КОНТАКТЫ
    ============================================================ */
-.float_contacts { position: fixed; right: 22px; bottom: 22px; z-index: 90; display: flex; flex-direction: column; }
+.float_contacts { position: fixed; right: 22px; bottom: 22px; z-index: 90; display: none; flex-direction: column; }
+/* плавающие соцсети — только на мобильном, на ПК убраны */
+@media (max-width: 850px) {
+    .float_contacts {
+        display: flex;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(12px);
+        pointer-events: none;
+        transition: opacity .3s ease, transform .3s ease, visibility .3s ease;
+    }
+    .float_contacts.is_visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        pointer-events: auto;
+    }
+}
 .float_contact { width: 56px; height: 56px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 26px rgba(0,30,70,0.25); transition: transform .2s; }
 .float_contact + .float_contact { margin-top: 14px; }
 .float_contact:hover { transform: scale(1.08); }
@@ -1364,8 +1434,8 @@ input, textarea { font: inherit; }
     .service_card.is_in:hover .orn_ln { animation: none; }
 }
 .service_card_title, .service_card_text, .service_card_more { position: relative; z-index: 1; max-width: 72%; }
-.service_card:hover { box-shadow: 0 16px 42px rgba(0,47,108,0.38); }
-.service_card_title { font-weight: 600; font-size: 21px; margin-bottom: 12px; }
+.service_card:hover { box-shadow: 0 26px 46px rgba(0,47,108,0.9), 0 -8px 24px rgba(0,47,108,0.5); }
+.service_card_title { font-weight: 600; font-size: 21px; margin-bottom: 12px; color: var(--blue); }
 .service_card_text { color: var(--muted); font-size: 15px; flex: 1 1 auto; }
 .service_card_more { margin-top: 22px; font-weight: 600; font-size: 14px; color: var(--blue); }
 
@@ -1507,16 +1577,13 @@ input, textarea { font: inherit; }
     .client_tile { aspect-ratio: 16 / 9; padding: 14px; }
     .client_tile img { max-height: 32px; max-width: 78%; }
 
-    /* Гарантии: 4 колонки дают слишком узкие карточки (текст рвётся по словам).
-       2 колонки (2×2), чуть меньше внутренние отступы. */
-    .guar_grid { grid-template-columns: repeat(2, 1fr); }
-    .guar_card { padding: 22px; }
+    /* Гарантии: держим 4 в одну строку и ниже 1300 — компактнее отступы и зазор. */
+    .guar_grid { gap: 14px; }
+    .guar_card { padding: 20px; }
 
-    /* Письма: стопка миниатюр не должна сжиматься и наезжать на текст.
-       Контейнер не сжимаем, сами миниатюры делаем компактнее. */
-    .letters_left { flex: 0 0 auto; }
-    .letter_thumb { flex-basis: 210px; margin-right: -82px; }
-    .letters_detail { padding-left: 36px; }
+    /* Письма: половины у́же — миниатюры компактнее, чтобы веер помещался в левой. */
+    .letter_thumb { flex-basis: 185px; margin: 0 -42px; }
+    .letters_detail { padding-left: 28px; }
 
     /* Переключатель языка: оставляем только флаг и стрелку (без RU/UZ/EN) */
     .lang_current .lang_code { display: none; }
@@ -1558,7 +1625,7 @@ input, textarea { font: inherit; }
         z-index: 2; pointer-events: none; background: linear-gradient(to bottom, var(--blue_deep), rgba(0,30,70,0)); }
     .clients_grid { grid-template-columns: 1fr; gap: 36px; }
     .contact_grid { grid-template-columns: 1fr; gap: 40px; }
-    .guar_grid { grid-template-columns: repeat(2, 1fr); }
+    .letter_thumb { flex-basis: 150px; margin: 0 -32px; }
     .services_grid { grid-template-columns: 1fr; }
     .production_grid { grid-template-columns: 1fr; gap: 40px; }
     .footer_top_inner { grid-template-columns: 1fr 1fr; }
@@ -1569,21 +1636,22 @@ input, textarea { font: inherit; }
     .main_nav {
         position: fixed;
         top: var(--header_h); left: 0; right: 0;
-        background: rgba(255,255,255,0.96);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
+        background: rgba(10, 22, 46, 0.24);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
         flex-direction: column;
         align-items: stretch;
         padding: 18px 28px 28px;
         transform: translateY(calc(-100% - var(--header_h) - 10px));
         transition: transform .3s;
-        border-bottom: 1px solid rgba(0,0,0,0.08);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
     }
     /* когда шапка в «залипшем» виде — меню выпадает из-под её уменьшенной высоты */
     .site_header.is_scrolled .main_nav { top: 66px; }
     .main_nav.is_open { transform: none; }
     .main_nav_link + .main_nav_link { margin-left: 0; margin-top: 16px; }
-    .main_nav_link { font-size: 17px; }
+    .main_nav_link { font-size: 17px; color: rgba(255, 255, 255, 0.92); }
+    .main_nav_link:hover { color: #fff; }
     .header_tools > .header_phone,
     .header_tools > .header_socials,
     .header_cta { display: none; }
@@ -1592,9 +1660,9 @@ input, textarea { font: inherit; }
     .header_tools { margin-left: auto; }
     .burger { display: block; }
 
-    .sec { padding: 64px 0; }
+    .sec { padding: 32px 0; }
     /* у секции «География» нижний паддинг убран — карта прижата к низу секции */
-    .geo_sec { padding: 64px 0 0; }
+    .geo_sec { padding: 32px 0 0; }
     /* декор — по центру верхней границы секции (не на всю высоту) */
     .geo_orn.geo_orn_bl { top: 0; left: 50%; width: 280px; height: auto; }
     .geo_orn.geo_orn_bl.reveal,
@@ -1602,12 +1670,24 @@ input, textarea { font: inherit; }
     /* длинные слова в заголовках секций переносятся, а не вылезают за край */
     .xhead, .xhead_thin, .xhead_bold {
         overflow-wrap: break-word;
-        word-break: break-word;
-        hyphens: auto;
     }
+    .xhead_thin { margin-bottom: 6px; }
+    /* меньше отступ под заголовками секций */
+    .sec_head { margin-bottom: 20px; }
+    .pains_grid, .why_grid, .guar_grid, .services_grid, .faq_list,
+    .steps_tabs, .letters_slider, .roulette, .contact_direct { margin-top: 24px; }
+    /* заголовки гео и процесса — компактнее */
+    .geo_sec .xhead_bold { font-size: 24px; }
+    .process_sec .xhead_bold { font-size: 24px; }
     /* Мобилка: слайдер со стрелками, как на десктопе, но компактнее */
     .hero_content { max-width: none; }
-    .hero_nav { right: 14px; }
+    .hero_nav {
+        right: auto;
+        left: 50%;
+        top: auto;
+        bottom: 20px;
+        transform: translateX(-50%);
+    }
     .hero_arrow { width: 52px; height: 52px; }
     .hero_arrow svg { width: 24px; height: 24px; }
     .hero_sec_inner { justify-content: center; padding-top: calc(var(--header_h) + 20px); padding-bottom: 20px; }
@@ -1630,7 +1710,8 @@ input, textarea { font: inherit; }
     .pains_head { padding: 0 12px; font-size: 11px; }
     .clients_tiles { grid-template-columns: repeat(2, 1fr); }
     .client_tile.is_lead { grid-column: auto; grid-row: auto; }
-    .geo_map { margin-top: 28px; }
+    .geo_map { width: 100%; margin-top: 12px; }
+    .geo_map::before { height: 40px; }
     .geomap_label { font-size: 20px; }
     .geomap_pin--hub .geomap_label { font-size: 24px; }
     .guar_grid { grid-template-columns: 1fr; }
@@ -1666,9 +1747,12 @@ input, textarea { font: inherit; }
     .steps_panel.is_active::before,
     .steps_panel.is_active::after { display: none; }
     .letters_stage { flex-direction: column; }
-    .letter_thumb { flex-basis: 150px; margin-right: -55px; }
-    .letter_thumb.is_active { margin-right: 0; }
+    .letters_sec::after { width: 120px; }
+    .letter_thumb { flex-basis: 150px; margin: 0 -28px; }
     .letters_detail { padding-left: 0; margin-top: 26px; }
+    .contact_direct { flex-direction: column; align-items: center; }
+    .contact_phone { margin: 0; }
+    .contact_socials { margin-top: 14px; }
     .footer_top_inner { grid-template-columns: 1fr; gap: 32px; }
     .projects_top_right { text-align: left; max-width: none; }
     .projects_note { display: none; }
